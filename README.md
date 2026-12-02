@@ -31,7 +31,7 @@ Per averli uguali ovunque:
 
 ## Lezioni
 
-Le lezioni stanno in `lezioni/<materia>.js` (per ora `cdm.js`). L'app le carica solo quando apri una lezione, quindi `index.html` resta leggero.
+Le lezioni stanno in `lezioni/<materia>.js` e i quiz in `lezioni/quiz-<materia>.js`. L'app le carica solo quando apri una lezione, quindi `index.html` resta leggero.
 Per aggiornare una materia basta sostituire il suo file nella cartella `lezioni/`. Se manca, l'app lo segnala con un messaggio, senza bloccarsi.
 
 Struttura del repository:
@@ -40,5 +40,12 @@ Struttura del repository:
 index.html
 README.md
 lezioni/
-  cdm.js
+  cdm.js            lezioni di Costruzione di Macchine
+  quiz-cdm.js       quiz di CdM
+  quiz-inglese.js   quiz di Inglese
 ```
+
+## Prestazioni
+
+Su tablet e telefono l'app usa in automatico la grafica **Leggera** (sfocatura ridotta, niente animazioni pesanti).
+Si può cambiare da ⚙ → Prestazioni grafiche: Alta, Leggera o Minima.
