@@ -1362,6 +1362,85 @@ body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05)
   .study-player { min-width: 100%; order: 3; }
 }
 
+/* ============================================================================
+   PRESTAZIONI: modalità grafica Leggera / Minima (tablet e telefoni)
+   Il costo vero è il backdrop-filter ANNIDATO (ogni cella, bottone, blocco
+   sfoca ciò che ha dietro) + gli orb animati enormi con filter: blur.
+   ============================================================================ */
+body.gfx-lite, body.gfx-min { --glass-sat: 140%; }
+body.gfx-lite .orb, body.gfx-min .orb { animation: none !important; will-change: auto; filter: blur(40px); }
+body.gfx-lite .glass-noise, body.gfx-min .glass-noise { display: none; }
+body.gfx-lite .glass-interactive::before, body.gfx-min .glass-interactive::before,
+body.gfx-lite .glass-sheen::after, body.gfx-min .glass-sheen::after { display: none !important; }
+/* niente layer forzati: su tablet consumano memoria video */
+body.gfx-lite .glass, body.gfx-lite .glass-heavy, body.gfx-lite .cal-cell, body.gfx-lite .block-item, body.gfx-lite .g-btn, body.gfx-lite .toast-pill, body.gfx-lite .modal-backdrop,
+body.gfx-min .glass, body.gfx-min .glass-heavy, body.gfx-min .cal-cell, body.gfx-min .block-item, body.gfx-min .g-btn, body.gfx-min .toast-pill, body.gfx-min .modal-backdrop { transform: none; }
+/* solo i pannelli principali sfocano; gli elementi interni usano un colore pieno traslucido */
+body.gfx-lite .cal-cell, body.gfx-lite .block-item, body.gfx-lite .g-btn, body.gfx-lite .glass-input, body.gfx-lite .glass-select,
+body.gfx-lite .glass-textarea, body.gfx-lite .live-clock-pill, body.gfx-lite .glass-table td, body.gfx-lite .adapt-banner, body.gfx-lite .lesson,
+body.gfx-lite .modal-backdrop, body.gfx-lite .quiz-opt,
+body.gfx-min .cal-cell, body.gfx-min .block-item, body.gfx-min .g-btn, body.gfx-min .glass-input, body.gfx-min .glass-select,
+body.gfx-min .glass-textarea, body.gfx-min .live-clock-pill, body.gfx-min .glass-table td, body.gfx-min .adapt-banner, body.gfx-min .lesson,
+body.gfx-min .modal-backdrop, body.gfx-min .quiz-opt {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+body.gfx-lite .cal-cell, body.gfx-min .cal-cell { background: rgba(255,255,255,0.55); }
+body.gfx-lite .block-item, body.gfx-min .block-item { background: rgba(255,255,255,0.62); }
+body.gfx-lite .lesson, body.gfx-min .lesson { background: rgba(255,255,255,0.82); }
+body.gfx-lite .modal-backdrop, body.gfx-min .modal-backdrop { background: rgba(15,23,42,0.55); }
+body[data-theme="midnight"].gfx-lite .cal-cell, body[data-theme="midnight"].gfx-min .cal-cell,
+body[data-theme="midnight"].gfx-lite .block-item, body[data-theme="midnight"].gfx-min .block-item { background: rgba(30,41,59,0.7); }
+body[data-theme="midnight"].gfx-lite .lesson, body[data-theme="midnight"].gfx-min .lesson { background: rgba(15,23,42,0.88); }
+/* transizioni di vista senza filter: blur (molto costoso) */
+body.gfx-lite .view-section.active, body.gfx-min .view-section.active { animation: fadeSlideUp 0.3s ease both; }
+body.gfx-lite .stagger, body.gfx-min .stagger { animation-duration: 0.3s; animation-delay: 0s; }
+body.gfx-lite .cal-cell:not(.empty):hover, body.gfx-min .cal-cell:not(.empty):hover { transform: none; }
+/* Minima: nessuna sfocatura, pannelli quasi opachi, niente animazioni continue */
+body.gfx-min .glass, body.gfx-min .glass-heavy, body.gfx-min .toast-pill, body.gfx-min .study-top, body.gfx-min .study-bar {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  background: rgba(255,255,255,0.86);
+}
+body[data-theme="midnight"].gfx-min .glass, body[data-theme="midnight"].gfx-min .glass-heavy,
+body[data-theme="midnight"].gfx-min .toast-pill { background: rgba(15,23,42,0.9); }
+body.gfx-min .orb { display: none; }
+body.gfx-min .aurora-bg { background: radial-gradient(circle at 15% 10%, var(--orb-1), transparent 55%), radial-gradient(circle at 85% 20%, var(--orb-2), transparent 55%), radial-gradient(circle at 50% 95%, var(--orb-3), transparent 60%); opacity: .55; }
+body.gfx-min .pulse-dot, body.gfx-min .brand-logo, body.gfx-min .live-progress-fill::after { animation: none !important; }
+
+/* ============================================================================
+   QUIZ
+   ============================================================================ */
+.quiz-subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.quiz-subj { border-top: 5px solid var(--qc, var(--accent)); }
+.quiz-subj.selected { box-shadow: 0 0 0 3px var(--accent-glow), var(--glass-shadow); }
+.quiz-prep { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 6px; }
+.quiz-prep-val { font-size: 38px; font-weight: 900; letter-spacing: -.03em; color: var(--qc, var(--accent)); font-variant-numeric: tabular-nums; }
+.quiz-prep-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.quiz-bar { height: 10px; border-radius: 99px; background: rgba(15,23,42,.12); overflow: hidden; }
+body[data-theme="midnight"] .quiz-bar { background: rgba(255,255,255,.12); }
+.quiz-bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ef4444, #f59e0b 45%, #10b981); background-size: 300px 100%; transition: width .5s ease; }
+.quiz-bar-sm { height: 8px; flex: 1; min-width: 80px; }
+.quiz-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: 10px; font-size: 12.5px; color: var(--text-muted); }
+.quiz-topic { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--glass-border-subtle); }
+.quiz-topic-name { flex: 1.4; font-size: 13px; font-weight: 700; min-width: 140px; }
+.quiz-topic-pct { width: 44px; text-align: right; font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.quiz-card { max-width: 760px; }
+.quiz-topic-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent-2); background: rgba(99,102,241,.12); padding: 3px 9px; border-radius: 8px; margin-bottom: 8px; }
+.quiz-q { font-size: 16.5px; font-weight: 600; }
+.quiz-opts { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+.quiz-opt {
+  display: flex; align-items: flex-start; gap: 10px; text-align: left; cursor: pointer;
+  padding: 12px 14px; border-radius: 14px; font-family: inherit; font-size: 15px; color: var(--text-main);
+  background: rgba(255,255,255,.55); border: 1.5px solid var(--glass-border);
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+body[data-theme="midnight"] .quiz-opt { background: rgba(255,255,255,.07); }
+.quiz-opt:hover:not([disabled]) { transform: translateX(3px); border-color: var(--accent); }
+.quiz-opt[disabled] { cursor: default; }
+.quiz-opt.right { border-color: #10b981; background: rgba(16,185,129,.18); }
+.quiz-opt.wrong { border-color: #ef4444; background: rgba(239,68,68,.15); }
+.quiz-key { flex-shrink: 0; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 900; background: rgba(99,102,241,.15); color: var(--accent-2); }
+@media (max-width: 600px) { .quiz-kpis { grid-template-columns: 1fr; } .quiz-prep-val { font-size: 32px; } }
+
 </style>
 </head>
 <body data-theme="arctic">
@@ -1402,6 +1481,7 @@ body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05)
         <div id="navPillSlider" class="nav-pill-slider"></div>
         <button class="nav-btn active" data-view="calendar" onclick="window.RM.switchView('calendar')">📅 Calendario</button>
         <button class="nav-btn" data-view="lessons" onclick="window.RM.switchView('lessons')">📚 Lezioni</button>
+        <button class="nav-btn" data-view="quiz" onclick="window.RM.switchView('quiz')">🧠 Quiz</button>
         <button class="nav-btn" data-view="focus" onclick="window.RM.switchView('focus')">🎧 Focus & Spotify</button>
         <button class="nav-btn" data-view="dashboard" onclick="window.RM.switchView('dashboard')">📊 Dashboard</button>
         <button class="nav-btn" data-view="checklist" onclick="window.RM.switchView('checklist')">✅ Argomenti & Appelli</button>
@@ -1528,6 +1608,22 @@ body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05)
         <div class="panel-sub">Ogni lezione segue il programma e il libro. Dal calendario apri quella del blocco con <strong>📖 Studia</strong>: timer e musica restano sempre visibili.</div>
       </div>
       <div id="lessonLibrary"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW: QUIZ E STATISTICHE
+         ====================================================================== -->
+    <section id="view-quiz" class="view-section">
+      <div class="glass glass-heavy panel-pad mb-12 stagger" style="--i:0;">
+        <h2 class="panel-title">🧠 Quiz di ripasso</h2>
+        <div class="panel-sub">Le domande sbagliate tornano prima, quelle sapute più avanti (ripasso spaziato). La preparazione conta anche le domande non ancora viste.</div>
+        <div id="quizHeadStats" class="hint" style="font-weight:700;"></div>
+      </div>
+      <div id="quizSubjects" class="quiz-subjects"></div>
+      <div class="charts-grid mt-16">
+        <div class="glass panel-pad"><h3 class="panel-title mb-12">Preparazione nel tempo</h3><div id="quizChartBox" class="chart-box"></div></div>
+        <div id="quizTopics" class="glass panel-pad"></div>
+      </div>
     </section>
 
     <!-- ======================================================================
@@ -1915,6 +2011,18 @@ body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05)
       </div>
 
       <div class="settings-section">
+        <h4>⚡ Prestazioni grafiche</h4>
+        <label class="field-lbl" for="setGfx">Qualità</label>
+        <select id="setGfx" class="glass-select">
+          <option value="auto">Automatica (Leggera su tablet e telefono)</option>
+          <option value="alta">Alta: vetro completo e animazioni</option>
+          <option value="leggera">Leggera: blur ridotto, niente animazioni pesanti</option>
+          <option value="minima">Minima: nessuna sfocatura, massima fluidità</option>
+        </select>
+        <div class="hint">Se il tablet scatta prova Leggera o Minima. L'impostazione vale solo per questo dispositivo.</div>
+      </div>
+
+      <div class="settings-section">
         <h4>🎵 La mia playlist di studio</h4>
         <div class="flex-gap">
           <input id="myPlaylistInput" class="glass-input" style="flex:1;" maxlength="300" placeholder="https://open.spotify.com/playlist/..." />
@@ -1958,6 +2066,7 @@ body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05)
       </div>
       <div class="flex-gap">
         <select id="studyToc" class="glass-select study-toc" aria-label="Indice della lezione"></select>
+        <button id="studyQuizBtn" class="g-btn hidden" title="Quiz su questa lezione">🧠 Quiz</button>
         <button id="studyReadBtn" class="g-btn" onclick="window.RM.toggleLessonRead()">Segna come studiata</button>
       </div>
       <div id="studyTabs" class="study-tabs flex-gap"></div>
@@ -1973,6 +2082,20 @@ body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05)
       <div id="studyPlayer" class="study-player"></div>
       <button id="studyBlockBtn" class="g-btn hidden" onclick="window.RM.toggleStudyBlock()">Completa blocco</button>
     </div>
+  </div>
+
+  <!-- QUIZ IN CORSO -->
+  <div id="quizOverlay" class="study-overlay" hidden>
+    <div class="study-top glass glass-heavy">
+      <button class="g-btn" onclick="window.RM.closeQuiz()" title="Chiudi (Esc)">← Esci</button>
+      <div class="study-head">
+        <div id="quizTitle" class="study-title">Quiz</div>
+        <div class="study-sub">Tasti: 1–6 per rispondere, Invio per andare avanti</div>
+      </div>
+      <div id="quizProgress" class="study-title">0 / 0</div>
+      <div class="live-progress-wrap" style="width:100%;"><div id="quizProgressFill" class="live-progress-fill" style="width:0%;"></div></div>
+    </div>
+    <div id="quizScroll" class="study-scroll"><article id="quizCard" class="lesson quiz-card"></article></div>
   </div>
 
   <!-- FLOATING TOAST STACK -->
@@ -4547,11 +4670,11 @@ window.SpotifyController = (() => {
   const DAYS_SHORT = ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
   const DAYS_LONG = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
   const THEMES = ["arctic", "sunset", "emerald", "midnight"];
-  const VIEWS = ["calendar", "lessons", "focus", "dashboard", "checklist"];
+  const VIEWS = ["calendar", "lessons", "quiz", "focus", "dashboard", "checklist"];
   const EXAM_STATUSES = ["Da Iniziare", "In Corso", "Pronto", "Superato", "Rimandato"];
   const LS_THEME_FAST = "rm_theme_fast";
   // Campi che seguono l'utente su tutti i dispositivi; gli altri restano locali (vista aperta, timer...)
-  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify", "lessonProgress"];
+  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify", "lessonProgress", "quiz"];
   const LESSON_INDEX = Array.isArray(window.LESSON_INDEX) ? window.LESSON_INDEX : [];
   const LESSON_BY_ID = new Map(LESSON_INDEX.map(l => [l.id, l]));
 
@@ -4592,10 +4715,12 @@ window.SpotifyController = (() => {
       spotify: { playlistUrl: "", tab: "embed" },
       pomo: { focusMin: 50, breakMin: 10, phase: "focus", running: false, endsAt: 0, remainingSec: 50 * 60 },
       ambientVolume: 35,
+      gfx: "auto",
       lastOpened: "",
       dismissedMissed: "",
       lessonProgress: {},
       lessonScroll: {},
+      quiz: { q: {}, sessions: [], daily: {} },
       meta: { updatedAt: 0 }
     };
   }
@@ -4746,6 +4871,7 @@ window.SpotifyController = (() => {
       remainingSec: Math.round(clampNum(pm.remainingSec, 0, phaseSec, phaseSec))
     };
     s.ambientVolume = Math.round(clampNum(raw.ambientVolume, 0, 100, 35));
+    s.gfx = ["auto", "alta", "leggera", "minima"].includes(raw.gfx) ? raw.gfx : "auto";
     s.lastOpened = U.isIso(raw.lastOpened) ? raw.lastOpened : "";
     s.dismissedMissed = typeof raw.dismissedMissed === "string" ? raw.dismissedMissed : "";
     s.lessonProgress = {};
@@ -4756,6 +4882,7 @@ window.SpotifyController = (() => {
     if (isObj(raw.lessonScroll)) for (const [id, v] of Object.entries(raw.lessonScroll)) {
       if (LESSON_ID_RE.test(id) && Number.isFinite(v)) s.lessonScroll[id] = Math.min(1, Math.max(0, v));
     }
+    s.quiz = window.Quiz.normalizeStats(raw.quiz);
     s.meta = { updatedAt: Number.isFinite(raw.meta?.updatedAt) ? raw.meta.updatedAt : 0 };
     return s;
   }
@@ -4907,15 +5034,30 @@ window.SpotifyController = (() => {
   // ==========================================================================
   // TEMA, BLUR, SPOTLIGHT, NAVIGAZIONE
   // ==========================================================================
+  /** Qualità grafica effettiva: "auto" sceglie Leggera su dispositivi touch o poco potenti. */
+  function effectiveGfx() {
+    if (appState.gfx !== "auto") return appState.gfx;
+    const coarse = window.matchMedia?.("(pointer: coarse)").matches;
+    const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+    return coarse || weak ? "leggera" : "alta";
+  }
+
   function applyVisualPrefs() {
     document.body.setAttribute("data-theme", appState.theme);
-    const b = appState.blur;
+    const gfx = effectiveGfx();
+    document.body.classList.toggle("gfx-lite", gfx === "leggera");
+    document.body.classList.toggle("gfx-min", gfx === "minima");
+    // In Leggera il blur resta, ma basso: è il backdrop-filter il costo principale sui tablet
+    const b = gfx === "alta" ? appState.blur : gfx === "leggera" ? Math.min(appState.blur, 12) : 0;
     document.documentElement.style.setProperty("--glass-blur", `${b}px`);
-    document.documentElement.style.setProperty("--glass-blur-heavy", `${Math.min(80, b + 16)}px`);
+    document.documentElement.style.setProperty("--glass-blur-heavy", `${gfx === "alta" ? Math.min(80, b + 16) : b}px`);
     const slider = document.getElementById("blurSlider");
-    if (slider) slider.value = b;
+    if (slider) slider.value = appState.blur;
     const lbl = document.getElementById("blurValLbl");
-    if (lbl) lbl.textContent = `${b}px`;
+    if (lbl) lbl.textContent = gfx === "alta" ? `${b}px` : `${b}px (${gfx})`;
+    if (slider) slider.disabled = gfx === "minima";
+    const gsel = document.getElementById("setGfx");
+    if (gsel) gsel.value = appState.gfx;
     document.querySelectorAll(".theme-dot").forEach(dot => dot.classList.toggle("active", dot.dataset.theme === appState.theme));
     document.body.classList.toggle("zen-mode", appState.zen);
     const zenBtn = document.getElementById("btnZen");
@@ -4925,6 +5067,7 @@ window.SpotifyController = (() => {
   function initGlassSpotlight() {
     let raf = 0, lastE = null;
     document.addEventListener("mousemove", e => {
+      if (effectiveGfx() !== "alta" || !window.matchMedia?.("(pointer: fine)").matches) return;
       lastE = e;
       if (raf) return;
       raf = requestAnimationFrame(() => {
@@ -4958,6 +5101,7 @@ window.SpotifyController = (() => {
     if (viewName === "dashboard") renderDashboard();
     if (viewName === "checklist") renderChecklistAndExams();
     if (viewName === "lessons") renderLibrary();
+    if (viewName === "quiz") renderQuizView();
     if (viewName === "calendar") { renderCalendarGrid(); renderDayDetail(); }
   }
 
@@ -6341,6 +6485,8 @@ window.SpotifyController = (() => {
     const scroller = document.getElementById("studyScroll");
     document.getElementById("studyTitle").textContent = meta.title;
     document.getElementById("studySub").textContent = [DATA.subjectMeta[meta.subject]?.full || meta.subject, meta.pages].filter(Boolean).join(" · ");
+    const lq = quizForLesson(meta.id), qb = document.getElementById("studyQuizBtn");
+    if (qb) { qb.classList.toggle("hidden", !lq); if (lq) qb.dataset.lessonQuiz = `${lq.key}|${lq.topic}`; }
     updateReadBtn();
     art.innerHTML = `<div class="hint" style="padding:30px;text-align:center;">Caricamento lezione…</div>`;
     try {
@@ -6492,6 +6638,280 @@ window.SpotifyController = (() => {
   }
 
   // ==========================================================================
+  // QUIZ: vista statistiche + esecuzione (le regole stanno in window.Quiz)
+  // ==========================================================================
+  const QUIZ_INDEX = Array.isArray(window.QUIZ_INDEX) ? window.QUIZ_INDEX : [];
+  const QUIZ_BY_KEY = new Map(QUIZ_INDEX.map(b => [b.key, b]));
+  const QUIZ_MODES = { mix: "Ripasso", errori: "Errori", argomento: "Argomento", esame: "Simulazione" };
+  let quizSelectedKey = QUIZ_INDEX[0]?.key || null;
+  let quizChart = null;
+  const run = { active: false };
+
+  const topicTitle = (meta, tid) => (meta.topics.find(t => t.id === tid) || {}).title || tid;
+  const pct = x => (x == null ? "—" : `${Math.round(x * 100)}%`);
+
+  async function loadAllBanks() {
+    const res = await Promise.allSettled(QUIZ_INDEX.map(m => window.Quiz.loadBank(m, window.QUIZ_VERSION)));
+    return QUIZ_INDEX.map((m, i) => ({ meta: m, bank: res[i].status === "fulfilled" ? res[i].value : null, error: res[i].status === "rejected" ? res[i].reason.message : null }));
+  }
+
+  function snapshotDaily(key, bank) {
+    const today = U.today();
+    const st = window.Quiz.subjectStats(bank, appState.quiz, key);
+    appState.quiz.daily[today] = appState.quiz.daily[today] || {};
+    appState.quiz.daily[today][key] = Math.round(st.prep * 1000) / 1000;
+    // tieni al massimo 120 giorni di storico
+    const days = Object.keys(appState.quiz.daily).sort();
+    while (days.length > 120) delete appState.quiz.daily[days.shift()];
+  }
+
+  async function renderQuizView() {
+    const wrap = document.getElementById("quizSubjects");
+    if (!wrap) return;
+    if (!QUIZ_INDEX.length) { wrap.innerHTML = `<div class="hint">Nessuna banca di quiz in questa versione.</div>`; return; }
+    wrap.innerHTML = `<div class="hint">Carico le domande…</div>`;
+    const banks = await loadAllBanks();
+    const now = Date.now();
+    const streak = window.Quiz.streakDays(appState.quiz, U.today(), U.isoOf);
+    const today = U.today();
+    const todayN = appState.quiz.sessions.filter(s => U.isoOf(new Date(s.ts)) === today).reduce((a, s) => a + s.n, 0);
+    document.getElementById("quizHeadStats").textContent = `🔥 Serie: ${streak} ${streak === 1 ? "giorno" : "giorni"} · Oggi: ${todayN} risposte · Totale: ${appState.quiz.sessions.reduce((a, s) => a + s.n, 0)} risposte`;
+
+    wrap.innerHTML = banks.map(({ meta, bank, error }) => {
+      const color = (DATA.subjectMeta[meta.subject] || {}).color || "var(--accent)";
+      if (!bank) return `<div class="glass panel-pad quiz-subj"><h3 class="panel-title">${esc(meta.title)}</h3><div class="protocol-alert">${esc(error || "banca non disponibile")}</div></div>`;
+      const st = window.Quiz.subjectStats(bank, appState.quiz, meta.key, now);
+      const sel = meta.key === quizSelectedKey;
+      return `<div class="glass glass-interactive panel-pad quiz-subj ${sel ? "selected" : ""}" style="--qc:${color};">
+        <div class="flex-between"><h3 class="panel-title">${esc(meta.title)}</h3><button class="g-btn" data-quiz-select="${esc(meta.key)}">${sel ? "▾ Argomenti" : "▸ Argomenti"}</button></div>
+        <div class="quiz-prep"><span class="quiz-prep-val">${pct(st.prep)}</span><span class="quiz-prep-lbl">preparazione stimata</span></div>
+        <div class="quiz-bar"><div style="width:${Math.round(st.prep * 100)}%;"></div></div>
+        <div class="quiz-kpis">
+          <span><strong>${st.seen}/${st.n}</strong> viste (${pct(st.coverage)})</span>
+          <span>Precisione 7 gg: <strong>${pct(st.acc7)}</strong></span>
+          <span>Da ripassare: <strong>${st.due}</strong></span>
+          <span>Errori aperti: <strong>${st.wrong}</strong></span>
+        </div>
+        <div class="flex-gap mt-12">
+          <button class="g-btn g-btn-primary" data-quiz-start="${esc(meta.key)}" data-mode="mix">▶ Ripasso (10)</button>
+          <button class="g-btn" data-quiz-start="${esc(meta.key)}" data-mode="errori" ${st.wrong ? "" : "disabled"}>✗ Errori (${st.wrong})</button>
+          <button class="g-btn" data-quiz-start="${esc(meta.key)}" data-mode="esame">⏱ Simulazione (20)</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    const selected = banks.find(b => b.meta.key === quizSelectedKey && b.bank);
+    const tbox = document.getElementById("quizTopics");
+    if (selected) {
+      const topics = window.Quiz.topicStats(selected.bank, appState.quiz).sort((a, b) => a.mastery - b.mastery);
+      tbox.innerHTML = `<h3 class="panel-title mb-12">${esc(selected.meta.title)}: argomenti (dal più debole)</h3>` + topics.map(t => `
+        <div class="quiz-topic">
+          <div class="quiz-topic-name">${esc(topicTitle(selected.meta, t.topic))}<div class="hint" style="margin:2px 0 0;">${t.seen}/${t.n} viste · precisione ${pct(t.accuracy)}</div></div>
+          <div class="quiz-bar quiz-bar-sm"><div style="width:${Math.round(t.mastery * 100)}%;"></div></div>
+          <span class="quiz-topic-pct">${pct(t.mastery)}</span>
+          <button class="g-btn" data-quiz-start="${esc(selected.meta.key)}" data-mode="argomento" data-topic="${esc(t.topic)}">▶</button>
+        </div>`).join("");
+    } else tbox.innerHTML = "";
+    renderQuizChart(banks);
+  }
+
+  function renderQuizChart(banks) {
+    const box = document.getElementById("quizChartBox");
+    if (!box) return;
+    const days = Object.keys(appState.quiz.daily).sort().slice(-30);
+    const sessions = appState.quiz.sessions.slice(-30);
+    if (!days.length) { box.innerHTML = `<div class="hint" style="padding:20px;text-align:center;">Fai il primo quiz: qui vedrai come cresce la preparazione giorno per giorno.</div>`; return; }
+    const series = banks.filter(b => b.bank).map(b => ({
+      label: b.meta.title, color: (DATA.subjectMeta[b.meta.subject] || {}).color || "#6366f1",
+      data: days.map(d => (appState.quiz.daily[d] && appState.quiz.daily[d][b.meta.key] != null ? Math.round(appState.quiz.daily[d][b.meta.key] * 100) : null))
+    }));
+    if (!window.Chart) {
+      box.innerHTML = `<table class="glass-table"><thead><tr><th>Giorno</th>${series.map(s => `<th>${esc(s.label)}</th>`).join("")}</tr></thead><tbody>${
+        days.slice(-10).map((d, i, arr) => `<tr><td>${U.dm(d)}</td>${series.map(s => `<td>${s.data[days.length - arr.length + i] ?? "—"}${s.data[days.length - arr.length + i] != null ? "%" : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>
+        <div class="hint">Ultime sessioni: ${sessions.slice(-8).map(s => `${pct(s.ok / s.n)}`).join(" · ")}</div>`;
+      return;
+    }
+    box.innerHTML = `<canvas id="quizChart"></canvas>`;
+    const isDark = appState.theme === "midnight";
+    const txt = isDark ? "#cbd5e1" : "#334155", grid = isDark ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.08)";
+    if (quizChart) quizChart.destroy();
+    quizChart = new Chart(document.getElementById("quizChart"), {
+      type: "line",
+      data: { labels: days.map(U.dm), datasets: series.map(s => ({ label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.color, spanGaps: true, tension: 0.3, pointRadius: 4 })) },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: txt, font: { weight: "bold" } } } },
+        scales: { x: { ticks: { color: txt }, grid: { display: false } }, y: { min: 0, max: 100, ticks: { color: txt, callback: v => v + "%" }, grid: { color: grid } } } }
+    });
+  }
+
+  // ---------- esecuzione ----------
+  async function startQuiz(key, mode, topic = null) {
+    const meta = QUIZ_BY_KEY.get(key);
+    if (!meta || !QUIZ_MODES[mode]) return;
+    let bank;
+    try { bank = await window.Quiz.loadBank(meta, window.QUIZ_VERSION); }
+    catch (e) { showToast("Quiz non disponibile: " + e.message, "warn"); return; }
+    const n = mode === "esame" ? 20 : 10;
+    const list = window.Quiz.select(bank, appState.quiz, { mode, n, topic });
+    if (!list.length) { showToast(mode === "errori" ? "Nessun errore da ripassare: ottimo!" : "Nessuna domanda disponibile.", "info"); return; }
+    Object.assign(run, {
+      active: true, ended: false, meta, bank, mode, topic, list, i: 0, answers: [],
+      order: list.map(q => (q.type === "mc" ? window.Quiz.shuffle(q.options.map((_, k) => k)) : null)),
+      start: Date.now(), revealed: false
+    });
+    const ov = document.getElementById("quizOverlay");
+    ov.hidden = false;
+    document.body.classList.add("studying");
+    try { history.pushState({ rmQuiz: 1 }, ""); } catch (e) { /* ignore */ }
+    document.getElementById("quizTitle").textContent = `${meta.title} · ${QUIZ_MODES[mode]}${topic ? " · " + topicTitle(meta, topic) : ""}`;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = run.list[run.i];
+    const card = document.getElementById("quizCard");
+    document.getElementById("quizProgress").textContent = `${run.i + 1} / ${run.list.length}`;
+    document.getElementById("quizProgressFill").style.width = `${(run.i / run.list.length) * 100}%`;
+    run.revealed = false;
+    let body = `<div class="quiz-topic-tag">${esc(topicTitle(run.meta, q.topic))}</div><div class="quiz-q">${window.Lessons.render(q.q)}</div>`;
+    if (q.type === "mc") {
+      body += `<div class="quiz-opts">${run.order[run.i].map((k, pos) => `<button class="quiz-opt" data-qopt="${k}"><span class="quiz-key">${pos + 1}</span><span>${window.Lessons.inline(q.options[k])}</span></button>`).join("")}</div>`;
+    } else {
+      body += `<div class="flex-gap mt-12"><input id="quizNum" class="glass-input" style="max-width:220px;" inputmode="decimal" autocomplete="off" placeholder="Risultato (es. 0,25)"><button class="g-btn g-btn-primary" data-qnum="1">Conferma</button></div>
+        <div class="hint">Usa le unità indicate nella domanda. Sono accettati punto o virgola.</div>`;
+    }
+    body += `<div id="quizFeedback"></div>`;
+    card.innerHTML = body;
+    window.Lessons.typeset(card);
+    if (q.type === "num") setTimeout(() => document.getElementById("quizNum")?.focus(), 50);
+    document.getElementById("quizScroll").scrollTop = 0;
+  }
+
+  function answerQuiz(given) {
+    if (!run.active || run.revealed || run.ended) return;
+    const q = run.list[run.i];
+    if (q.type === "num" && String(given ?? "").trim() === "") { showToast("Scrivi un numero prima di confermare.", "info"); return; }
+    const ok = window.Quiz.check(q, given);
+    run.revealed = true;
+    run.answers.push({ qid: q.id, topic: q.topic, ok, given });
+    window.Quiz.record(appState.quiz, q.id, ok);
+    saveState();
+    if (run.mode === "esame") { nextQuestion(); return; }
+    showFeedback(q, ok, given);
+  }
+
+  function correctText(q) {
+    return q.type === "mc" ? q.options[q.answer] : `${String(q.value).replace(".", ",")} (tolleranza ${q.tolAbs != null ? "±" + String(q.tolAbs).replace(".", ",") : "±" + q.tolPct + "%"})`;
+  }
+
+  function showFeedback(q, ok, given) {
+    if (q.type === "mc") {
+      document.querySelectorAll(".quiz-opt").forEach(b => {
+        const k = Number(b.dataset.qopt);
+        b.disabled = true;
+        if (k === q.answer) b.classList.add("right");
+        else if (k === given) b.classList.add("wrong");
+      });
+    } else document.getElementById("quizNum").disabled = true;
+    const fb = document.getElementById("quizFeedback");
+    fb.innerHTML = `<div class="callout ${ok ? "callout-esempio" : "callout-attenzione"}"><div class="callout-title">${ok ? "✅ Giusto" : "❌ Sbagliato"}${ok ? "" : ` · risposta corretta: ${window.Lessons.inline(correctText(q))}`}</div><div class="callout-body">${window.Lessons.render(q.ex)}</div></div>
+      <div class="flex-gap mt-12" style="justify-content:flex-end;"><button class="g-btn g-btn-primary" data-qnext="1">${run.i + 1 < run.list.length ? "Avanti →" : "Vedi risultato"}</button></div>`;
+    window.Lessons.typeset(fb);
+  }
+
+  function nextQuestion() {
+    if (!run.active) return;
+    if (run.i + 1 < run.list.length) { run.i++; renderQuestion(); }
+    else finishQuiz();
+  }
+
+  function saveRunSession() {
+    if (!run.answers.length) return;
+    const topics = {};
+    for (const a of run.answers) { const t = topics[a.topic] || [0, 0]; t[0] += a.ok ? 1 : 0; t[1] += 1; topics[a.topic] = t; }
+    window.Quiz.addSession(appState.quiz, {
+      ts: Date.now(), key: run.meta.key, mode: run.mode, n: run.answers.length,
+      ok: run.answers.filter(a => a.ok).length, sec: Math.round((Date.now() - run.start) / 1000), topics
+    });
+    snapshotDaily(run.meta.key, run.bank);
+    saveState();
+  }
+
+  function finishQuiz() {
+    run.ended = true;
+    saveRunSession();
+    const n = run.answers.length, ok = run.answers.filter(a => a.ok).length;
+    const sec = Math.round((Date.now() - run.start) / 1000);
+    const byTopic = {};
+    for (const a of run.answers) { const t = byTopic[a.topic] || [0, 0]; t[0] += a.ok ? 1 : 0; t[1]++; byTopic[a.topic] = t; }
+    const st = window.Quiz.subjectStats(run.bank, appState.quiz, run.meta.key);
+    const wrong = run.answers.map((a, i) => ({ a, q: run.list[i] })).filter(x => !x.a.ok);
+    document.getElementById("quizProgressFill").style.width = "100%";
+    const card = document.getElementById("quizCard");
+    card.innerHTML = `<h2 style="margin-top:0;">${ok}/${n} · ${pct(ok / n)}</h2>
+      <div class="hint">Tempo: ${Math.floor(sec / 60)} min ${sec % 60} s · Preparazione ${esc(run.meta.title)} ora: <strong>${pct(st.prep)}</strong></div>
+      <h3>Per argomento</h3>
+      ${Object.entries(byTopic).map(([t, [o, m]]) => `<div class="quiz-topic"><div class="quiz-topic-name">${esc(topicTitle(run.meta, t))}</div><div class="quiz-bar quiz-bar-sm"><div style="width:${(o / m) * 100}%;"></div></div><span class="quiz-topic-pct">${o}/${m}</span></div>`).join("")}
+      ${wrong.length ? `<h3>Da rivedere</h3>${wrong.map(({ a, q }) => `<details class="callout callout-soluzione"><summary>${window.Lessons.inline(q.q.split("\n")[0].slice(0, 140))}</summary><div class="callout-body">
+        <p><strong>Tua risposta:</strong> ${q.type === "mc" ? window.Lessons.inline(q.options[a.given] ?? "—") : esc(String(a.given))}<br><strong>Corretta:</strong> ${window.Lessons.inline(correctText(q))}</p>${window.Lessons.render(q.ex)}</div></details>`).join("")}` : `<p>Nessun errore. 🎉</p>`}
+      <div class="flex-gap mt-16">
+        ${wrong.length ? `<button class="g-btn g-btn-primary" data-quiz-again="errori">✗ Rifai gli errori</button>` : ""}
+        <button class="g-btn" data-quiz-again="mix">▶ Nuovo ripasso</button>
+        <button class="g-btn" data-quiz-close="1">Chiudi</button>
+      </div>`;
+    window.Lessons.typeset(card);
+    document.getElementById("quizScroll").scrollTop = 0;
+  }
+
+  function closeQuiz(fromPop = false) {
+    if (!run.active) return;
+    if (!run.ended) saveRunSession(); // una sessione interrotta conta comunque
+    run.active = false;
+    document.getElementById("quizOverlay").hidden = true;
+    document.body.classList.remove("studying");
+    if (!fromPop && history.state && history.state.rmQuiz) { try { history.back(); } catch (e) { /* ignore */ } }
+    if (appState.activeView === "quiz") renderQuizView();
+  }
+
+  function bindQuizEvents() {
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-quiz-start], [data-quiz-select], [data-qopt], [data-qnum], [data-qnext], [data-quiz-again], [data-quiz-close], [data-lesson-quiz]");
+      if (!t) return;
+      if (t.dataset.quizStart) { startQuiz(t.dataset.quizStart, t.dataset.mode, t.dataset.topic || null); return; }
+      if (t.dataset.quizSelect) { quizSelectedKey = t.dataset.quizSelect; renderQuizView(); return; }
+      if (t.dataset.qopt !== undefined) { answerQuiz(Number(t.dataset.qopt)); return; }
+      if (t.dataset.qnum) { answerQuiz(document.getElementById("quizNum")?.value); return; }
+      if (t.dataset.qnext) { nextQuestion(); return; }
+      if (t.dataset.quizAgain) { const { key } = run.meta; closeQuiz(); startQuiz(key, t.dataset.quizAgain); return; }
+      if (t.dataset.quizClose) { closeQuiz(); return; }
+      if (t.dataset.lessonQuiz) {
+        const [key, topic] = t.dataset.lessonQuiz.split("|");
+        closeStudy();
+        startQuiz(key, "argomento", topic);
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (!run.active || run.ended) return;
+      const q = run.list[run.i];
+      if (e.key === "Enter") {
+        if (run.revealed) { e.preventDefault(); nextQuestion(); }
+        else if (q.type === "num" && document.activeElement?.id === "quizNum") { e.preventDefault(); answerQuiz(document.getElementById("quizNum").value); }
+        return;
+      }
+      if (!run.revealed && q.type === "mc" && /^[1-6]$/.test(e.key) && document.activeElement?.tagName !== "INPUT") {
+        const k = run.order[run.i][Number(e.key) - 1];
+        if (k !== undefined) answerQuiz(k);
+      }
+    });
+    window.addEventListener("popstate", () => { if (run.active) closeQuiz(true); });
+  }
+
+  /** Banca e argomento di quiz che corrispondono a una lezione (stesso id). */
+  function quizForLesson(lessonId) {
+    for (const m of QUIZ_INDEX) if (m.topics.some(t => t.id === lessonId)) return { key: m.key, topic: lessonId };
+    return null;
+  }
+
+  // ==========================================================================
   // RENDER GLOBALE + API PUBBLICA
   // ==========================================================================
   function renderAll() {
@@ -6516,7 +6936,7 @@ window.SpotifyController = (() => {
 
   let connectBusy = false;
   window.RM = {
-    switchView, setPlan, undo, closeStudy: () => closeStudy(), toggleLessonRead, toggleStudyBlock, openSettings, saveSettings, saveMyPlaylist,
+    switchView, setPlan, undo, closeStudy: () => closeStudy(), closeQuiz: () => closeQuiz(), toggleLessonRead, toggleStudyBlock, openSettings, saveSettings, saveMyPlaylist,
     openBlockModal, saveBlockModal, closeModal, confirmReschedule, openExcludeModal, confirmExclude,
     setPomoPreset, togglePomo, resetPomo, skipPomoPhase, setAmbientSound,
     toggleNotifications, exportICS, exportJSON, resetAll,
@@ -6575,6 +6995,7 @@ window.SpotifyController = (() => {
   // ==========================================================================
   function bindEvents() {
     bindStudyEvents();
+    bindQuizEvents();
     document.querySelectorAll(".theme-dot").forEach(dot => dot.addEventListener("click", () => {
       if (!THEMES.includes(dot.dataset.theme)) return;
       appState.theme = dot.dataset.theme;
@@ -6612,6 +7033,13 @@ window.SpotifyController = (() => {
     ["bmStart", "bmEnd", "bmSubj"].forEach(id => document.getElementById(id)?.addEventListener("change", autoHours));
     document.getElementById("bmSubj")?.addEventListener("change", e => fillLessonSelect(e.target.value, document.getElementById("bmLesson").value));
     document.getElementById("bmHours")?.addEventListener("input", () => { hoursTouched = true; });
+    document.getElementById("setGfx")?.addEventListener("change", e => {
+      if (!["auto", "alta", "leggera", "minima"].includes(e.target.value)) return;
+      appState.gfx = e.target.value;
+      saveState();
+      applyVisualPrefs();
+      showToast(`Grafica: ${effectiveGfx()}${appState.gfx === "auto" ? " (automatica)" : ""}.`, "ok");
+    });
 
     // Calendario: click e tastiera
     const grid = document.getElementById("calGrid");
@@ -6664,6 +7092,7 @@ window.SpotifyController = (() => {
       if (e.key !== "Escape") return;
       const openModals = document.querySelectorAll(".modal-backdrop.open");
       if (openModals.length) openModals.forEach(m => m.classList.remove("open"));
+      else if (run.active) closeQuiz();
       else if (study.open) closeStudy();
     });
     window.addEventListener("resize", updateNavSlider);
