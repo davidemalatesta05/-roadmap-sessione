@@ -42,6 +42,8 @@ README.md
 lezioni/
   cdm.js            lezioni di Costruzione di Macchine
   quiz-cdm.js       quiz di CdM
+  fmm.js            lezioni di Fondamenti di Macchine e Motori
+  quiz-fmm.js       quiz di FMM
   quiz-inglese.js   quiz di Inglese
 ```
 

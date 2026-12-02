@@ -2234,7 +2234,111 @@ window.CDM_REMAP = (() => {
   D.checklist = cdm.concat(D.checklist.filter(i => i.subject !== "CdM"));
 })();
 
-window.LESSONS_VERSION = "ae0a002567";
+// ============================================================================
+// FMM ALLINEATO AL PROGRAMMA REALE (appunti Cantore + Fontanesi + lezione ibridi)
+//   Chiave: "data|titolo originale" → { title, lessons }. Stesse regole di CDM_REMAP:
+//   idempotente, vale per dati nuovi e già salvati. Pompe/cavitazione non sono nel
+//   programma degli appunti: quei blocchi diventano argomenti reali del corso.
+// ============================================================================
+window.FMM_REMAP = (() => {
+  const R = {};
+  const add = (date, oldTitle, title, lessons) => { R[`${date}|${oldTitle}`] = { title, lessons }; };
+  const X = "fmm-esercizi", E = "fmm-esame";
+
+  // --- Dicembre (uguale per Piano A e B): programma in ordine + riordino lezioni del giorno ---
+  add("2026-12-02", "Riordino appunti lezione odierna e formule chiave", "Riordino appunti di oggi + 01 · Fondamenti e manovellismo", ["fmm-01"]);
+  add("2026-12-03", "Riordino appunti lezione + fissaggio schemi", "Riordino appunti + 02 · Cicli, diagramma di indicatore, fasatura", ["fmm-02"]);
+  add("2026-12-06", "Ripasso settimanale teoria + 1 esercizio completo", "03 · Prestazioni + esercizi del 27/10 (Cantore)", ["fmm-03", X]);
+  add("2026-12-07", "Ripasso rapido formule e triangoli di velocità", "04 · Riempimento e fasatura variabile", ["fmm-04"]);
+  add("2026-12-08", "Esercizi macchine operatrici / pompe / cavitazione (NPSH)", "05 · Similitudine e frazionamento + esercizio 4→6 cilindri", ["fmm-05", X]);
+  add("2026-12-09", "Riordino appunti lezione odierna", "Riordino appunti di oggi + 06 · Sovralimentazione (parte 1)", ["fmm-06"]);
+  add("2026-12-10", "Riordino appunti lezione odierna", "Riordino appunti di oggi + 06 · Turbo, matching, turbolag", ["fmm-06"]);
+  add("2026-12-13", "Ripasso settimanale + 1 esercizio d'esame completo", "07 · Turbomacchine: compressori, turbine, autosufficienza, Eulero", ["fmm-07"]);
+  add("2026-12-14", "Ripasso formule e schemi macro-argomenti", "07 · Choking, Hugoniot, turbina ad azione", ["fmm-07"]);
+  add("2026-12-15", "Riordino appunti lezione odierna", "Riordino appunti di oggi + 08 · Motori a 2 tempi", ["fmm-08"]);
+  add("2026-12-16", "Riordino appunti lezione odierna", "Riordino appunti di oggi + 09 · Alimentazione AS (PFI, GDI)", ["fmm-09"]);
+  add("2026-12-17", "Chiusura ordinata di tutti gli appunti del corso", "Chiusura appunti del corso + 10 · Turbolenza e moti organizzati", ["fmm-10"]);
+  add("2026-12-18", "Ripasso sistematico Parte 1 (termofluidodinamica + macchine operatrici)", "11 · Combustione AS: fiamma, fasi, rilascio di calore", ["fmm-11"]);
+  add("2026-12-21", "Teoria + esercizi compressori e turbine", "12 · Detonazione + 13 · Emissioni e post-trattamento AS", ["fmm-12", "fmm-13"]);
+  add("2026-12-23", "Cicli MCI (Otto, Diesel, Sabathé) + parametri prestazionali", "14 · Motori Diesel: common rail, combustione, EGR, SCR, DPF", ["fmm-14"]);
+  add("2026-12-27", "Riempimento, fasatura, sovralimentazione + esercizi", "15 · Combustioni innovative e idrogeno", ["fmm-15"]);
+  add("2026-12-28", "Combustione, emissioni + 2 esercizi completi MCI", "16 · Veicolo e ibridi (lezione ibridi)", ["fmm-16"]);
+  add("2026-12-30", "Ripasso generale + 1 tema scritto parziale", "Esercizi d'esame (parte A + B) + quiz FMM simulazione", [X, E]);
+  add("2027-01-01", "Lettura leggera teoria e grafici (senza conti pesanti)", "Lettura leggera: grafici chiave (cicli, curve, inquinanti)", ["fmm-02", "fmm-03", "fmm-13"]);
+
+  // --- Piano A: mantenimento 13–16/01, poi 9 giorni FMM per il 28/01 ---
+  add("2027-01-13", "Rilettura rapida appunti Parte 1 (mantenimento)", "Mantenimento: quiz FMM argomenti 01–07", ["fmm-03", "fmm-07"]);
+  add("2027-01-14", "Rilettura rapida appunti Parte 2 (mantenimento)", "Mantenimento: quiz FMM argomenti 08–16", ["fmm-11", "fmm-13"]);
+  add("2027-01-15", "1 esercizio veloce per non perdere la mano", "1 esercizio veloce dal pacchetto esercizi", [X]);
+  add("2027-01-16", "Rilettura rapida cicli MCI", "Rilettura cicli, diagramma di indicatore e fasatura", ["fmm-02"]);
+  add("2027-01-19", "Ripasso profondo termodinamica, Eulero, triangoli velocità", "Ripasso profondo 01–03: fondamenti, cicli, prestazioni", ["fmm-01", "fmm-02", "fmm-03"]);
+  add("2027-01-19", "Esercizi pompe centrifughe, impianti e cavitazione", "Esercizi: pme, cs, λv, frazionamento (pacchetto A + B1–B6)", [X, "fmm-05"]);
+  add("2027-01-20", "Compressori centrifughi/assiali + turbine (teoria + grafici h-s)", "06–07 · Sovralimentazione e turbomacchine (dimostrazioni)", ["fmm-06", "fmm-07"]);
+  add("2027-01-20", "Esercizi completi su turbomacchine", "Esercizi turbomacchine (B7–B10) + quiz argomento 07", [X, "fmm-07"]);
+  add("2027-01-21", "Cicli MCI ideali/reali, rendimenti, curve caratteristiche", "04 · 05 · 08: riempimento, frazionamento, 2 tempi", ["fmm-04", "fmm-05", "fmm-08"]);
+  add("2027-01-21", "Esercizi su bilanci energetici, pme, consumi specifici (bsfc)", "Esercizi numerici + quiz FMM simulazione", [X, E]);
+  add("2027-01-22", "Riempimento, fasatura, sovralimentazione, combustione/emissioni", "09–13 · Iniezione, turbolenza, combustione, detonazione, emissioni", ["fmm-09", "fmm-10", "fmm-11", "fmm-12", "fmm-13"]);
+  add("2027-01-22", "Tema d'esame completo #1 cronometrato + correzione", "Simulazione test a risposta chiusa #1 + correzione", [E]);
+  add("2027-01-23", "Tema d'esame completo #2 cronometrato", "Simulazione test #2 + esercizi numerici", [E, X]);
+  add("2027-01-23", "Correzione + simulazione domande orali su turbomacchine", "Orale: sovralimentazione e turbomacchine", ["fmm-06", "fmm-07", E]);
+  add("2027-01-24", "Tema d'esame completo #3 cronometrato", "Simulazione test #3", [E]);
+  add("2027-01-24", "Correzione + ripasso orale MCI", "Orale: Diesel, combustioni innovative, H₂, ibridi", ["fmm-14", "fmm-15", "fmm-16"]);
+  add("2027-01-25", "Tema d'esame completo #4 cronometrato", "Simulazione test #4", [E]);
+  add("2027-01-25", "Ripasso orale completo (tutti i collegamenti fisici)", "Orale completo: pallini rossi e collegamenti", [E]);
+  add("2027-01-26", "Tema d'esame completo #5 cronometrato", "Simulazione test #5", [E]);
+  add("2027-01-26", "Drill sulle domande teoriche e dimostrazioni più ostiche", "Drill dimostrazioni: Eulero, Hugoniot, autosufficienza, λv, rilascio di calore", ["fmm-07", "fmm-04", "fmm-11", E]);
+  add("2027-01-27", "Ripasso generale formule, diagrammi p-V / T-s / h-s", "Formulario completo + diagrammi p-V, T-s, p-θ", [E]);
+  add("2027-01-27", "Ultima rilettura rapida errori tipici", "Ultima rilettura: errori tipici e tranelli", [E]);
+
+  // --- Piano B: FMM prima (esame anticipato) ---
+  add("2027-01-04", "[PIANO B] Ripasso intensivo termodinamica, Eulero, pompe e cavitazione", "[PIANO B] Ripasso 01–03: fondamenti, cicli, prestazioni", ["fmm-01", "fmm-02", "fmm-03"]);
+  add("2027-01-04", "Esercizi completi su macchine operatrici", "Esercizi: pme, cs, λv, frazionamento (pacchetto A + B1–B6)", [X, "fmm-05"]);
+  add("2027-01-05", "Compressori centrifughi/assiali e turbine (teoria + grafici h-s)", "06–07 · Sovralimentazione e turbomacchine (dimostrazioni)", ["fmm-06", "fmm-07"]);
+  add("2027-01-05", "Esercizi completi su turbomacchine", "Esercizi turbomacchine (B7–B10) + quiz argomento 07", [X, "fmm-07"]);
+  add("2027-01-06", "Cicli MCI (Otto, Diesel, Sabathé), rendimenti e curve prestazionali", "04 · 05 · 08: riempimento, frazionamento, 2 tempi", ["fmm-04", "fmm-05", "fmm-08"]);
+  add("2027-01-06", "Esercizi su bilanci energetici, pme e bsfc", "Esercizi numerici + quiz FMM simulazione", [X, E]);
+  add("2027-01-07", "Riempimento, fasatura, sovralimentazione e combustione", "09–13 · Iniezione, turbolenza, combustione, detonazione, emissioni", ["fmm-09", "fmm-10", "fmm-11", "fmm-12", "fmm-13"]);
+  add("2027-01-07", "Tema d'esame completo #1 cronometrato + correzione", "14–16 · Diesel, innovative e H₂, ibridi + simulazione test #1", ["fmm-14", "fmm-15", "fmm-16", E]);
+  add("2027-01-08", "Tema d'esame completo #2 cronometrato", "Simulazione test #2 + esercizi numerici", [E, X]);
+  add("2027-01-08", "Simulazione orale completa (turbomacchine + MCI)", "Orale: simulazione completa (pallini rossi)", [E]);
+  add("2027-01-09", "Tema d'esame completo #3 cronometrato", "Simulazione test #3", [E]);
+  add("2027-01-09", "Correzione + drill domande teoriche ostiche", "Drill dimostrazioni: Eulero, Hugoniot, autosufficienza, λv, rilascio di calore", ["fmm-07", "fmm-04", "fmm-11", E]);
+  add("2027-01-10", "Tema d'esame completo #4 cronometrato", "Simulazione test #4", [E]);
+  add("2027-01-10", "Ripasso orale generale e diagrammi p-V / T-s / h-s", "Formulario completo + diagrammi p-V, T-s, p-θ", [E]);
+  add("2027-01-11", "Ripasso leggero formule, grafici e checklist errori", "Ripasso leggero: formulario ed errori tipici", [E]);
+
+  return Object.freeze(R);
+})();
+
+// Checklist FMM allineata al programma reale (sostituisce le voci generiche)
+(() => {
+  const D = window.ROADMAP_DATA;
+  const fmm = [
+    ["fmm01", "01 · Fondamenti: primo principio, architettura, manovellismo"],
+    ["fmm02", "02 · Cicli Otto/Diesel/Sabathé, indicatore, fasatura, Miller"],
+    ["fmm03", "03 · Prestazioni: potenza per via termica, pme, cs, curve caratteristiche"],
+    ["fmm04", "04 · Coefficiente di riempimento e fasatura variabile"],
+    ["fmm05", "05 · Similitudine e frazionamento della cilindrata"],
+    ["fmm06", "06 · Sovralimentazione: volumetrico, turbo, matching, turbolag"],
+    ["fmm07", "07 · Turbomacchine: autosufficienza, Eulero, choking, Hugoniot, azione"],
+    ["fmm08", "08 · Motori a 2 tempi"],
+    ["fmm09", "09 · Alimentazione AS: carburatore, PFI, GDI, misura aria"],
+    ["fmm10", "10 · Turbolenza e moti organizzati (tumble, swirl, squish)"],
+    ["fmm11", "11 · Combustione AS: fiamma, Da/Ka, fasi, rilascio di calore"],
+    ["fmm12", "12 · Combustioni anomale: preaccensione e detonazione"],
+    ["fmm13", "13 · Emissioni AS: inquinanti, TWC, sonda λ, GPF"],
+    ["fmm14", "14 · Diesel: common rail, combustione, EGR, SCR, DPF"],
+    ["fmm15", "15 · HCCI, RCCI, TJI, e-fuel, idrogeno"],
+    ["fmm16", "16 · Veicolo e ibridi: dinamica longitudinale, serie/parallelo, P0–P4"],
+    ["fmmX", "Esercizi svolti a lezione + pacchetto esercizi d'esame"]
+  ].map(([id, title]) => ({ id, subject: "FMM", title, teoria: false, pratica: false, conf: 1 }));
+  const i = D.checklist.findIndex(x => x.subject === "FMM");
+  const rest = D.checklist.filter(x => x.subject !== "FMM");
+  rest.splice(i < 0 ? rest.length : Math.min(i, rest.length), 0, ...fmm);
+  D.checklist = rest;
+})();
+
+window.LESSONS_VERSION = "fbf7ed7dcd";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -2554,6 +2658,544 @@ window.LESSON_INDEX = [
    "dimostrazioni",
    "schemi mentali",
    "simulazione"
+  ]
+ },
+ {
+  "id": "fmm-01",
+  "code": "01",
+  "title": "Fondamenti — macchine, primo principio, architettura e manovellismo",
+  "short": "Fondamenti",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 1.0,
+  "pages": "Fontanesi 22/09 · Cantore pp. 1–2",
+  "keywords": [
+   "classificazione",
+   "primo principio",
+   "bernoulli",
+   "alesaggio",
+   "corsa",
+   "cilindrata",
+   "rapporto di compressione",
+   "manovellismo",
+   "velocità media pistone",
+   "motori quadri",
+   "distribuzione",
+   "dohc",
+   "desmodromico"
+  ]
+ },
+ {
+  "id": "fmm-02",
+  "code": "02",
+  "title": "Cicli termodinamici, diagramma di indicatore e fasatura",
+  "short": "Cicli",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 2.0,
+  "pages": "Fontanesi 22/09 – fine settembre",
+  "keywords": [
+   "otto",
+   "diesel",
+   "sabathé",
+   "rendimento termodinamico",
+   "diagramma di indicatore",
+   "ciclo limite",
+   "ciclo reale",
+   "fasatura",
+   "diagramma polare",
+   "anticipo",
+   "ritardo",
+   "incrocio",
+   "miller",
+   "atkinson",
+   "area di pompaggio"
+  ]
+ },
+ {
+  "id": "fmm-03",
+  "code": "03",
+  "title": "Prestazioni — potenza per via termica, pme, consumo specifico, curve caratteristiche",
+  "short": "Prestazioni",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 3.0,
+  "pages": "Fontanesi fine settembre · Cantore p. 2 · esercizi del 27/10",
+  "keywords": [
+   "potenza per via termica",
+   "rendimento indicato",
+   "rendimento meccanico",
+   "rendimento di combustione",
+   "consumo specifico",
+   "bsfc",
+   "pme",
+   "pmi",
+   "coppia",
+   "dosatura",
+   "lambda",
+   "stechiometrico",
+   "tonalità termica",
+   "coefficiente di riempimento",
+   "curve caratteristiche",
+   "piano quotato",
+   "regolazione del carico",
+   "farfalla"
+  ]
+ },
+ {
+  "id": "fmm-04",
+  "code": "04",
+  "title": "Coefficiente di riempimento, effetti stazionari e dinamici, fasatura variabile",
+  "short": "Riempimento",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 4.0,
+  "pages": "Fontanesi fine settembre – ottobre",
+  "keywords": [
+   "coefficiente di riempimento",
+   "rendimento volumetrico",
+   "effetti stazionari",
+   "effetti dinamici",
+   "onde di pressione",
+   "intonazione",
+   "banco di flussaggio",
+   "coefficiente di efflusso",
+   "fasatura variabile",
+   "vvt",
+   "vtec",
+   "multiair",
+   "geometria variabile",
+   "trombette"
+  ]
+ },
+ {
+  "id": "fmm-05",
+  "code": "05",
+  "title": "Similitudine, pressioni d'inerzia e frazionamento della cilindrata",
+  "short": "Frazionamento",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 5.0,
+  "pages": "Cantore pp. 2–3 · esercizio Fontanesi",
+  "keywords": [
+   "motori geometricamente simili",
+   "forze d'inerzia",
+   "pressione d'inerzia",
+   "frazionamento",
+   "numero di cilindri",
+   "potenza specifica",
+   "policilindrico",
+   "regolarità di coppia",
+   "equilibratura",
+   "corsa",
+   "alesaggio"
+  ]
+ },
+ {
+  "id": "fmm-06",
+  "code": "06",
+  "title": "Sovralimentazione — naturale, meccanica, turbo, matching e turbolag",
+  "short": "Sovralimentazione",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 6.0,
+  "pages": "Cantore pp. 3–5",
+  "keywords": [
+   "sovralimentazione",
+   "sovralimentazione dinamica",
+   "protossido di azoto",
+   "compressore volumetrico",
+   "roots",
+   "vite",
+   "turbocompressore",
+   "intercooler",
+   "wastegate",
+   "pop-off",
+   "blow-off",
+   "pressione costante",
+   "impulsi",
+   "matching",
+   "turbolag",
+   "biturbo",
+   "eat",
+   "ibrida",
+   "area di pompaggio"
+  ]
+ },
+ {
+  "id": "fmm-07",
+  "code": "07",
+  "title": "Turbomacchine — compressori, turbine, Eulero, choking e Hugoniot",
+  "short": "Turbomacchine",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 7.0,
+  "pages": "Cantore pp. 3–5",
+  "keywords": [
+   "compressore",
+   "turbina",
+   "lavoro isoentropico",
+   "rendimento isoentropico",
+   "brayton",
+   "autosufficienza",
+   "eulero",
+   "triangoli di velocità",
+   "velocità relativa",
+   "velocità di trascinamento",
+   "turbina assiale",
+   "centrifugo",
+   "diffusore",
+   "choking",
+   "blocco sonico",
+   "hugoniot",
+   "mach",
+   "de laval",
+   "turbina ad azione"
+  ]
+ },
+ {
+  "id": "fmm-08",
+  "code": "08",
+  "title": "Motori a 2 tempi",
+  "short": "2 tempi",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 8.0,
+  "pages": "Cantore p. 6",
+  "keywords": [
+   "due tempi",
+   "2t",
+   "luci",
+   "travaso",
+   "carter pompa",
+   "doppio effetto",
+   "lavaggio",
+   "miscela",
+   "volume nocivo carter",
+   "cilindrata utile"
+  ]
+ },
+ {
+  "id": "fmm-09",
+  "code": "09",
+  "title": "Alimentazione dei motori AS — carburatore, iniezione PFI e GDI, misura dell'aria",
+  "short": "Iniezione AS",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 9.0,
+  "pages": "Fontanesi ottobre",
+  "keywords": [
+   "carburatore",
+   "venturi",
+   "iniezione",
+   "pfi",
+   "gdi",
+   "indiretta",
+   "diretta",
+   "sequenziale",
+   "l-jetronic",
+   "lh-jetronic",
+   "motronic",
+   "ecu",
+   "iniettore",
+   "maf",
+   "filo caldo",
+   "speed-density",
+   "alfa-speed",
+   "wall wetting",
+   "wide spacing",
+   "closed spacing",
+   "common rail benzina"
+  ]
+ },
+ {
+  "id": "fmm-10",
+  "code": "10",
+  "title": "Turbolenza e moti organizzati — tumble, swirl, squish",
+  "short": "Turbolenza",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 10.0,
+  "pages": "Fontanesi 2° parziale (10/11/2026)",
+  "keywords": [
+   "reynolds",
+   "laminare",
+   "turbolento",
+   "decomposizione di reynolds",
+   "media di insieme",
+   "ciclo medio",
+   "scale turbolente",
+   "scala integrale",
+   "taylor",
+   "kolmogorov",
+   "cascata di energia",
+   "isotropia",
+   "moti organizzati",
+   "tumble",
+   "swirl",
+   "squish"
+  ]
+ },
+ {
+  "id": "fmm-11",
+  "code": "11",
+  "title": "Combustione nei motori AS — fiamma, turbolenza, fasi e rilascio di calore",
+  "short": "Combustione AS",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 11.0,
+  "pages": "Fontanesi 2° parziale (10/11 – novembre)",
+  "keywords": [
+   "combustione premiscelata",
+   "combustione diffusiva",
+   "fronte di fiamma",
+   "velocità laminare di fiamma",
+   "limiti di accendibilità",
+   "fiamma turbolenta",
+   "damkohler",
+   "karlovitz",
+   "borghi",
+   "peters",
+   "wrinkled flamelet",
+   "thickened",
+   "well stirred reactor",
+   "egr",
+   "fasi della combustione",
+   "misfire",
+   "mbt",
+   "mbtt",
+   "rilascio di calore",
+   "ahrr",
+   "frazione di massa bruciata",
+   "variabilità ciclica"
+  ]
+ },
+ {
+  "id": "fmm-12",
+  "code": "12",
+  "title": "Combustioni anomale — accensione a superficie e detonazione",
+  "short": "Detonazione",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 12.0,
+  "pages": "Cantore p. 2 · Fontanesi novembre",
+  "keywords": [
+   "detonazione",
+   "battito in testa",
+   "knock",
+   "end gas",
+   "autoaccensione",
+   "accensione a superficie",
+   "preaccensione",
+   "pre-ignition",
+   "post-ignition",
+   "lspi",
+   "livengood-wu",
+   "ritardo di accensione",
+   "numero di ottano",
+   "knock sensor",
+   "twin spark",
+   "intercooler",
+   "egr",
+   "iniezione d'acqua"
+  ]
+ },
+ {
+  "id": "fmm-13",
+  "code": "13",
+  "title": "Emissioni dei motori AS e post-trattamento — inquinanti, catalizzatore, sonda λ, GPF",
+  "short": "Emissioni AS",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 13.0,
+  "pages": "Fontanesi novembre",
+  "keywords": [
+   "emissioni",
+   "wltp",
+   "nedc",
+   "co",
+   "hc",
+   "nox",
+   "co2",
+   "crevice",
+   "oil absorption",
+   "quenching",
+   "particolato",
+   "soot",
+   "ipa",
+   "pirolisi",
+   "catalizzatore a tre vie",
+   "twc",
+   "light-off",
+   "sonda lambda",
+   "zirconio",
+   "titanio",
+   "uego",
+   "gpf",
+   "rigenerazione",
+   "egr interno",
+   "incrocio"
+  ]
+ },
+ {
+  "id": "fmm-14",
+  "code": "14",
+  "title": "Motori Diesel — iniezione, common rail, combustione, EGR, SCR e DPF",
+  "short": "Diesel",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 14.0,
+  "pages": "Fontanesi novembre",
+  "keywords": [
+   "diesel",
+   "accensione per compressione",
+   "gasolio",
+   "numero di cetano",
+   "ritardo fisico",
+   "ritardo chimico",
+   "common rail",
+   "pre-iniezione",
+   "iniezione pilota",
+   "iniettore",
+   "combustione premiscelata",
+   "combustione diffusiva",
+   "bowl",
+   "swirl",
+   "squish",
+   "egr",
+   "egr cooler",
+   "alta pressione",
+   "bassa pressione",
+   "scr",
+   "adblue",
+   "urea",
+   "dpf",
+   "fap",
+   "rigenerazione",
+   "ossido di cerio"
+  ]
+ },
+ {
+  "id": "fmm-15",
+  "code": "15",
+  "title": "Combustioni innovative, combustibili alternativi e idrogeno",
+  "short": "HCCI · H₂",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 15.0,
+  "pages": "Fontanesi novembre – dicembre",
+  "keywords": [
+   "mappa phi-t",
+   "hcci",
+   "rcci",
+   "tji",
+   "precamera",
+   "skyactiv-x",
+   "saci",
+   "well to wheel",
+   "tank to wheel",
+   "e-fuel",
+   "biometano",
+   "idrogeno",
+   "fuel cell",
+   "ice h2",
+   "mie",
+   "distanza di spegnimento",
+   "preaccensione",
+   "ldi",
+   "hpdi",
+   "pfi",
+   "steam methane reforming",
+   "ammoniaca"
+  ]
+ },
+ {
+  "id": "fmm-16",
+  "code": "16",
+  "title": "Veicolo e powertrain elettrificati — dinamica longitudinale, modellazione, ibridi",
+  "short": "Ibridi",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 16.0,
+  "pages": "Fontanesi dicembre · lezione ibridi (Martoccia, 25/11/2026)",
+  "keywords": [
+   "modellazione veicolo",
+   "forward",
+   "backward",
+   "pid",
+   "bilancio longitudinale",
+   "resistenza al rotolamento",
+   "resistenza aerodinamica",
+   "pendenza",
+   "inerzia",
+   "ibrido serie",
+   "ibrido parallelo",
+   "collegamento di coppia",
+   "collegamento di velocità",
+   "epicicloidale",
+   "e-cvt",
+   "p0",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "mild hybrid",
+   "full hybrid",
+   "plug-in",
+   "range extender",
+   "bev",
+   "well to wheel",
+   "carnot",
+   "soc",
+   "frenata rigenerativa",
+   "wltp",
+   "co2 equivalente",
+   "f1 batteria"
+  ]
+ },
+ {
+  "id": "fmm-esercizi",
+  "code": "Ex",
+  "title": "Esercizi d'esame — svolti a lezione e di allenamento",
+  "short": "Esercizi",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 17.0,
+  "pages": "esercizi Cantore 27/10, Fontanesi (pme, frazionamento), slide ibridi + esercizi nuovi",
+  "keywords": [
+   "esercizi",
+   "pme",
+   "potenza",
+   "coppia",
+   "consumo specifico",
+   "coefficiente di riempimento",
+   "frazionamento",
+   "autosufficienza",
+   "choking",
+   "eulero",
+   "turbina ad azione",
+   "veicolo",
+   "similitudine"
+  ]
+ },
+ {
+  "id": "fmm-esame",
+  "code": "★",
+  "title": "Esame FMM — formulario, test a risposta chiusa e orale",
+  "short": "Esame",
+  "subject": "FMM",
+  "bundle": "fmm",
+  "order": 18.0,
+  "pages": "sintesi di tutto il corso",
+  "keywords": [
+   "formulario",
+   "test",
+   "risposta chiusa",
+   "orale",
+   "pallino rosso",
+   "domande frequenti",
+   "errori tipici",
+   "diagrammi"
   ]
  }
 ];
@@ -2999,6 +3641,455 @@ window.Lessons = (() => {
   }
 
   return { render, inline, typeset, getLesson, loadKatex };
+})();
+
+window.QUIZ_VERSION = "3aae4187ed";
+window.QUIZ_INDEX = [
+ {
+  "key": "cdm",
+  "title": "Costruzione di Macchine",
+  "subject": "CdM",
+  "bundle": "quiz-cdm",
+  "n": 103,
+  "topics": [
+   {
+    "id": "cdm-a",
+    "title": "A · Teoria della trave",
+    "n": 8
+   },
+   {
+    "id": "cdm-b",
+    "title": "B · Teoria dell'elasticità",
+    "n": 8
+   },
+   {
+    "id": "cdm-c",
+    "title": "C–D · Materiali e interazioni",
+    "n": 6
+   },
+   {
+    "id": "cdm-e",
+    "title": "E · Fatica",
+    "n": 9
+   },
+   {
+    "id": "cdm-f",
+    "title": "F · Effetto intaglio",
+    "n": 9
+   },
+   {
+    "id": "cdm-g",
+    "title": "G · Tensione ideale",
+    "n": 8
+   },
+   {
+    "id": "cdm-i",
+    "title": "I · Problemi di contatto",
+    "n": 7
+   },
+   {
+    "id": "cdm-l",
+    "title": "L · Forcella e spinotto",
+    "n": 6
+   },
+   {
+    "id": "cdm-m",
+    "title": "M · Alberi di trasmissione",
+    "n": 7
+   },
+   {
+    "id": "cdm-n",
+    "title": "N · Travi curve",
+    "n": 6
+   },
+   {
+    "id": "cdm-o",
+    "title": "O · Molle ad elica",
+    "n": 6
+   },
+   {
+    "id": "cdm-p",
+    "title": "P · Tubi e forzamento",
+    "n": 8
+   },
+   {
+    "id": "cdm-q",
+    "title": "Q · Biella",
+    "n": 6
+   },
+   {
+    "id": "cdm-r",
+    "title": "R · Spinotto",
+    "n": 6
+   },
+   {
+    "id": "cdm-scritto",
+    "title": "Metodo per lo scritto",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "key": "fmm",
+  "title": "Macchine e Motori",
+  "subject": "FMM",
+  "bundle": "quiz-fmm",
+  "n": 194,
+  "topics": [
+   {
+    "id": "fmm-01",
+    "title": "01 · Fondamenti e manovellismo",
+    "n": 11
+   },
+   {
+    "id": "fmm-02",
+    "title": "02 · Cicli e fasatura",
+    "n": 10
+   },
+   {
+    "id": "fmm-03",
+    "title": "03 · Prestazioni",
+    "n": 12
+   },
+   {
+    "id": "fmm-04",
+    "title": "04 · Riempimento e fasatura variabile",
+    "n": 9
+   },
+   {
+    "id": "fmm-05",
+    "title": "05 · Frazionamento",
+    "n": 9
+   },
+   {
+    "id": "fmm-06",
+    "title": "06 · Sovralimentazione",
+    "n": 11
+   },
+   {
+    "id": "fmm-07",
+    "title": "07 · Turbomacchine",
+    "n": 16
+   },
+   {
+    "id": "fmm-08",
+    "title": "08 · Motori a 2 tempi",
+    "n": 8
+   },
+   {
+    "id": "fmm-09",
+    "title": "09 · Alimentazione AS",
+    "n": 10
+   },
+   {
+    "id": "fmm-10",
+    "title": "10 · Turbolenza e moti organizzati",
+    "n": 10
+   },
+   {
+    "id": "fmm-11",
+    "title": "11 · Combustione AS",
+    "n": 14
+   },
+   {
+    "id": "fmm-12",
+    "title": "12 · Combustioni anomale",
+    "n": 11
+   },
+   {
+    "id": "fmm-13",
+    "title": "13 · Emissioni AS",
+    "n": 14
+   },
+   {
+    "id": "fmm-14",
+    "title": "14 · Motori Diesel",
+    "n": 12
+   },
+   {
+    "id": "fmm-15",
+    "title": "15 · Combustioni innovative e idrogeno",
+    "n": 12
+   },
+   {
+    "id": "fmm-16",
+    "title": "16 · Veicolo e ibridi",
+    "n": 15
+   },
+   {
+    "id": "fmm-esercizi",
+    "title": "Esercizi numerici",
+    "n": 10
+   }
+  ]
+ },
+ {
+  "key": "inglese",
+  "title": "Inglese Avanzato",
+  "subject": "Inglese",
+  "bundle": "quiz-inglese",
+  "n": 93,
+  "topics": [
+   {
+    "id": "eng-tenses",
+    "title": "Tempi verbali",
+    "n": 7
+   },
+   {
+    "id": "eng-conditionals",
+    "title": "Periodo ipotetico e wish",
+    "n": 8
+   },
+   {
+    "id": "eng-passive",
+    "title": "Passivo e causative",
+    "n": 6
+   },
+   {
+    "id": "eng-reported",
+    "title": "Discorso indiretto",
+    "n": 6
+   },
+   {
+    "id": "eng-relatives",
+    "title": "Relative e pronomi",
+    "n": 6
+   },
+   {
+    "id": "eng-modals",
+    "title": "Modali e deduzione",
+    "n": 6
+   },
+   {
+    "id": "eng-inversion",
+    "title": "Inversione ed enfasi",
+    "n": 6
+   },
+   {
+    "id": "eng-gerund",
+    "title": "Gerundio o infinito",
+    "n": 6
+   },
+   {
+    "id": "eng-phrasal",
+    "title": "Phrasal verbs",
+    "n": 7
+   },
+   {
+    "id": "eng-wordform",
+    "title": "Word formation",
+    "n": 7
+   },
+   {
+    "id": "eng-collocations",
+    "title": "Collocations e false friends",
+    "n": 7
+   },
+   {
+    "id": "eng-linkers",
+    "title": "Connettivi",
+    "n": 6
+   },
+   {
+    "id": "eng-prepositions",
+    "title": "Preposizioni",
+    "n": 6
+   },
+   {
+    "id": "eng-technical",
+    "title": "Inglese tecnico (ingegneria e motori)",
+    "n": 9
+   }
+  ]
+ }
+];
+
+// ============================================================================
+// QUIZ — logica pura: caricamento banche, scelta domande (Leitner), statistiche
+//   Contratto: nessun accesso al DOM. Le statistiche sono in un oggetto
+//   { q: {id: {a, c, s, b, t, w}}, sessions: [...], daily: {...} } che l'app
+//   salva e sincronizza; ogni funzione lo valida prima di usarlo.
+// ============================================================================
+window.Quiz = (() => {
+  const DAY = 86400000;
+  const BOX_INTERVAL_DAYS = [0, 1, 2, 4, 8, 16]; // ripasso spaziato (box di Leitner 0..5)
+  const BOX_MASTERY = [0.15, 0.4, 0.6, 0.75, 0.9, 1];
+  const MAX_SESSIONS = 400;
+  window.RM_QUIZ = window.RM_QUIZ || {};
+
+  // ---------- caricamento banche (come le lezioni: lezioni/ oppure radice) ----------
+  const loading = {};
+  function loadBank(meta, version) {
+    if (window.RM_QUIZ[meta.key]) return Promise.resolve(window.RM_QUIZ[meta.key]);
+    if (!/^[a-z0-9-]+$/.test(meta.bundle)) return Promise.reject(new Error("banca non valida"));
+    if (loading[meta.key]) return loading[meta.key];
+    const paths = [`lezioni/${meta.bundle}.js`, `${meta.bundle}.js`];
+    const tryLoad = i => new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = `${paths[i]}?v=${encodeURIComponent(version || "1")}`;
+      s.onload = () => resolve();
+      s.onerror = () => { s.remove(); reject(new Error("missing")); };
+      document.head.appendChild(s);
+    }).catch(() => {
+      if (i + 1 < paths.length) return tryLoad(i + 1);
+      throw new Error(`non trovo "${meta.bundle}.js" (cartella lezioni o radice della repository)`);
+    });
+    loading[meta.key] = tryLoad(0).then(() => {
+      const bank = window.RM_QUIZ[meta.key];
+      if (!Array.isArray(bank) || !bank.length) throw new Error(`la banca "${meta.title}" è vuota o danneggiata`);
+      return bank;
+    }).finally(() => { delete loading[meta.key]; });
+    return loading[meta.key];
+  }
+
+  // ---------- validazione dello stato salvato ----------
+  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+  const fin = (v, d = 0) => (Number.isFinite(v) ? v : d);
+  function normalizeStats(raw) {
+    const out = { q: {}, sessions: [], daily: {} };
+    if (!isObj(raw)) return out;
+    if (isObj(raw.q)) for (const [id, v] of Object.entries(raw.q)) {
+      if (!/^[a-z0-9-]{3,40}$/.test(id) || !isObj(v)) continue;
+      const a = Math.max(0, Math.round(fin(v.a))), c = Math.min(a, Math.max(0, Math.round(fin(v.c))));
+      out.q[id] = { a, c, s: Math.max(0, Math.round(fin(v.s))), b: Math.min(5, Math.max(0, Math.round(fin(v.b)))), t: fin(v.t), w: v.w === true };
+    }
+    if (Array.isArray(raw.sessions)) out.sessions = raw.sessions.filter(isObj).map(s => ({
+      ts: fin(s.ts), key: String(s.key || "").slice(0, 20), mode: String(s.mode || "mix").slice(0, 12),
+      n: Math.max(0, Math.round(fin(s.n))), ok: Math.max(0, Math.round(fin(s.ok))), sec: Math.max(0, Math.round(fin(s.sec))),
+      topics: isObj(s.topics) ? s.topics : {}
+    })).filter(s => s.n > 0 && s.ok <= s.n).slice(-MAX_SESSIONS);
+    if (isObj(raw.daily)) for (const [d, v] of Object.entries(raw.daily)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && isObj(v)) {
+        out.daily[d] = {};
+        for (const [k, x] of Object.entries(v)) if (Number.isFinite(x)) out.daily[d][k] = Math.min(1, Math.max(0, x));
+      }
+    }
+    return out;
+  }
+
+  // ---------- registrazione di una risposta (Leitner) ----------
+  function record(stats, qid, correct, now = Date.now()) {
+    const e = stats.q[qid] || { a: 0, c: 0, s: 0, b: 0, t: 0, w: false };
+    e.a += 1;
+    if (correct) { e.c += 1; e.s += 1; e.b = Math.min(5, e.b + 1); e.w = false; }
+    else { e.s = 0; e.b = Math.max(0, e.b - 2); e.w = true; }
+    e.t = now;
+    stats.q[qid] = e;
+    return e;
+  }
+
+  const masteryOf = e => (!e || e.a === 0 ? 0 : BOX_MASTERY[e.b] * (e.w ? 0.6 : 1));
+  const isDue = (e, now) => !e || e.a === 0 || now - e.t >= BOX_INTERVAL_DAYS[e.b] * DAY;
+
+  // ---------- scelta delle domande ----------
+  function shuffle(arr, rnd = Math.random) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  /**
+   * mode: "mix" | "errori" | "argomento" | "esame"
+   * Restituisce al massimo n domande (mai duplicate). Per "errori" può restituire [].
+   */
+  function select(bank, stats, { mode = "mix", n = 10, topic = null, now = Date.now(), rnd = Math.random } = {}) {
+    let pool = bank.filter(q => !topic || q.topic === topic);
+    if (mode === "errori") pool = pool.filter(q => { const e = stats.q[q.id]; return e && e.a > 0 && e.w; }); // ultima risposta sbagliata
+    if (!pool.length) return [];
+    if (mode === "esame") {
+      // tutte le domande hanno la stessa probabilità, ma al massimo n/argomenti+1 per argomento
+      const byTopic = groupBy(shuffle(pool, rnd), q => q.topic);
+      return roundRobin(byTopic, n);
+    }
+    // priorità: sbagliate e scadute > mai viste > scadute > le altre (meno padroneggiate prima)
+    const scored = pool.map(q => {
+      const e = stats.q[q.id];
+      let p;
+      if (e && e.w && isDue(e, now)) p = 0;
+      else if (!e || e.a === 0) p = 1;
+      else if (isDue(e, now)) p = 2 + masteryOf(e);
+      else p = 4 + masteryOf(e);
+      return { q, p: p + rnd() * 0.5 };
+    }).sort((x, y) => x.p - y.p);
+    if (mode === "argomento" || mode === "errori") return scored.slice(0, n).map(x => x.q);
+    // mix: varietà, al massimo 3 domande per argomento
+    const out = [], perTopic = {};
+    for (const { q } of scored) {
+      if (out.length >= n) break;
+      if ((perTopic[q.topic] || 0) >= 3) continue;
+      perTopic[q.topic] = (perTopic[q.topic] || 0) + 1;
+      out.push(q);
+    }
+    for (const { q } of scored) { if (out.length >= n) break; if (!out.includes(q)) out.push(q); }
+    return out;
+  }
+  function groupBy(arr, f) { const m = new Map(); for (const x of arr) { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; }
+  function roundRobin(map, n) {
+    const lists = [...map.values()], out = [];
+    for (let i = 0; out.length < n; i++) {
+      let added = false;
+      for (const l of lists) if (i < l.length && out.length < n) { out.push(l[i]); added = true; }
+      if (!added) break;
+    }
+    return out;
+  }
+
+  // ---------- correzione ----------
+  /** answer: indice dell'opzione (mc) oppure stringa digitata (num). */
+  function check(q, answer) {
+    if (q.type === "mc") return Number.isInteger(answer) && answer === q.answer;
+    if (q.type === "num") {
+      const v = Number(String(answer ?? "").trim().replace(",", "."));
+      if (!Number.isFinite(v) || String(answer).trim() === "") return false;
+      const tol = q.tolAbs != null ? q.tolAbs : Math.abs(q.value) * (q.tolPct ?? 2) / 100;
+      return Math.abs(v - q.value) <= tol + 1e-12;
+    }
+    return false;
+  }
+
+  // ---------- statistiche ----------
+  function topicStats(bank, stats) {
+    const m = new Map();
+    for (const q of bank) {
+      const t = m.get(q.topic) || { topic: q.topic, n: 0, seen: 0, attempts: 0, correct: 0, mastery: 0 };
+      const e = stats.q[q.id];
+      t.n += 1;
+      if (e && e.a > 0) { t.seen += 1; t.attempts += e.a; t.correct += e.c; }
+      t.mastery += masteryOf(e);
+      m.set(q.topic, t);
+    }
+    for (const t of m.values()) { t.mastery = t.n ? t.mastery / t.n : 0; t.accuracy = t.attempts ? t.correct / t.attempts : null; }
+    return [...m.values()];
+  }
+
+  /** Preparazione della materia: media pesata della padronanza (le non viste contano 0). */
+  function subjectStats(bank, stats, key, now = Date.now()) {
+    const topics = topicStats(bank, stats);
+    const n = bank.length;
+    const seen = topics.reduce((s, t) => s + t.seen, 0);
+    const prep = n ? topics.reduce((s, t) => s + t.mastery * t.n, 0) / n : 0;
+    const recent = stats.sessions.filter(s => s.key === key && now - s.ts <= 7 * DAY);
+    const r7n = recent.reduce((s, x) => s + x.n, 0), r7ok = recent.reduce((s, x) => s + x.ok, 0);
+    const due = bank.filter(q => { const e = stats.q[q.id]; return e && e.a > 0 && isDue(e, now); }).length;
+    const wrong = bank.filter(q => { const e = stats.q[q.id]; return e && e.a > 0 && e.w; }).length;
+    return { n, seen, coverage: n ? seen / n : 0, prep, acc7: r7n ? r7ok / r7n : null, answered7: r7n, due, wrong, topics };
+  }
+
+  function streakDays(stats, todayIso, isoOf) {
+    const days = new Set(stats.sessions.map(s => isoOf(new Date(s.ts))));
+    let n = 0;
+    const d = new Date(todayIso + "T12:00:00");
+    if (!days.has(todayIso)) d.setDate(d.getDate() - 1); // la serie non si rompe finché la giornata non è finita
+    while (days.has(isoOf(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function addSession(stats, session) {
+    stats.sessions.push(session);
+    if (stats.sessions.length > MAX_SESSIONS) stats.sessions.splice(0, stats.sessions.length - MAX_SESSIONS);
+  }
+
+  return { loadBank, normalizeStats, record, select, check, topicStats, subjectStats, streakDays, addSession, shuffle, masteryOf, isDue };
 })();
 
 // ============================================================================
@@ -3561,12 +4652,14 @@ window.SpotifyController = (() => {
     if (!Array.isArray(v)) return [];
     return [...new Set(v.filter(x => typeof x === "string" && LESSON_ID_RE.test(x)))].slice(0, 6);
   }
-  /** Allinea i vecchi blocchi CdM generici al programma Strozzi (idempotente). */
+  /** Allinea i vecchi blocchi generici di CdM e FMM al programma reale (idempotente). */
   function remapCdm(b, date) {
-    if (!isObj(b) || b.subject !== "CdM" || typeof b.title !== "string") return b;
+    if (!isObj(b) || typeof b.title !== "string") return b;
+    const map = b.subject === "CdM" ? window.CDM_REMAP : b.subject === "FMM" ? window.FMM_REMAP : null;
+    if (!map) return b;
     const base = P.cleanTitle(b.title);
     const suffix = b.title.slice(base.length); // " (parte 1/2)" se presente
-    const hit = (window.CDM_REMAP || {})[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${base}`] || (window.CDM_REMAP || {})[`${date}|${base}`];
+    const hit = map[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${base}`] || map[`${date}|${base}`];
     if (!hit) return b;
     return { ...b, title: hit.title + suffix, lessons: hit.lessons };
   }
