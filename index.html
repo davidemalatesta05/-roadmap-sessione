@@ -1264,6 +1264,104 @@ body[data-theme="midnight"] select option { background: #0f172a; color: #f1f5f9;
   * { scroll-behavior: auto !important; }
 }
 
+/* ============================================================================
+   LEZIONI & MODALITÀ STUDIO
+   ============================================================================ */
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.lesson-card {
+  text-align: left; cursor: pointer; font-family: inherit; color: var(--text-main);
+  display: flex; flex-direction: column; gap: 4px; padding: 13px 14px; border-radius: 16px;
+  background: rgba(255,255,255,0.45); border: 1.5px solid var(--glass-border-subtle);
+  border-left: 5px solid var(--lc, var(--accent));
+  transition: transform .25s var(--spring-bounce), background .2s;
+}
+body[data-theme="midnight"] .lesson-card { background: rgba(255,255,255,0.07); }
+.lesson-card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.7); }
+body[data-theme="midnight"] .lesson-card:hover { background: rgba(255,255,255,0.13); }
+.lesson-card.read { opacity: .78; }
+.lesson-code { font-size: 11px; font-weight: 900; color: var(--lc, var(--accent)); letter-spacing: .05em; }
+.lesson-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.lesson-meta { font-size: 11px; color: var(--text-soft); font-weight: 600; }
+.study-link {
+  margin-top: 7px; border: 1.5px solid var(--glass-border); cursor: pointer; font-family: inherit;
+  font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(59,130,246,.14), rgba(99,102,241,.18)); color: var(--accent-2);
+}
+.study-link:hover { filter: brightness(1.1); }
+
+body.studying { overflow: hidden; }
+.study-overlay {
+  position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; gap: 10px;
+  padding: 10px; background: var(--bg-base);
+}
+.study-overlay[hidden] { display: none; }
+.study-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 20px; }
+.study-head { flex: 1; min-width: 180px; }
+.study-title { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+.study-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+.study-toc { width: auto; max-width: 240px; padding: 7px 10px; font-size: 12px; }
+.study-tabs { width: 100%; }
+.study-tabs:empty { display: none; }
+.study-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 20px; }
+.study-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding: 10px 14px; border-radius: 20px;
+}
+.study-pomo { display: flex; align-items: center; gap: 10px; }
+.study-pomo-digits { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.study-player { flex: 1; min-width: 220px; max-width: 520px; }
+.study-sp-frame { width: 100%; height: 80px; border: none; border-radius: 12px; display: block; }
+.study-sp { display: flex; align-items: center; gap: 6px; }
+.study-sp-track { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.lesson {
+  max-width: 860px; margin: 0 auto; padding: 26px 30px 60px;
+  background: var(--glass-bg-strong); border: 1.5px solid var(--glass-border); border-radius: 22px;
+  backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+  font-size: 15.5px; line-height: 1.68; color: var(--text-main);
+}
+.lesson h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+.lesson h2 { font-size: 20px; margin: 34px 0 10px; padding-top: 12px; border-top: 1px solid var(--glass-border-subtle); letter-spacing: -.01em; }
+.lesson h3 { font-size: 16.5px; margin: 24px 0 8px; }
+.lesson h4 { font-size: 15px; margin: 18px 0 6px; color: var(--text-muted); }
+.lesson p { margin: 10px 0; }
+.lesson ul, .lesson ol { padding-left: 22px; margin: 8px 0; }
+.lesson li { margin: 4px 0; }
+.lesson li.task { list-style: none; margin-left: -20px; }
+.lesson strong { font-weight: 800; }
+.lesson code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: rgba(15,23,42,.08); padding: 1px 5px; border-radius: 6px; }
+.lesson pre.code { background: rgba(15,23,42,.08); padding: 12px; border-radius: 12px; overflow-x: auto; }
+.lesson blockquote { margin: 12px 0; padding: 4px 14px; border-left: 4px solid var(--accent); color: var(--text-muted); }
+.lesson .table-wrap { overflow-x: auto; margin: 12px 0; }
+.lesson-table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 1.45; }
+.lesson-table th, .lesson-table td { border: 1px solid var(--glass-border-subtle); padding: 7px 9px; text-align: left; vertical-align: top; }
+.lesson-table th { background: rgba(99,102,241,.10); font-weight: 800; }
+.lesson .math-block { overflow-x: auto; overflow-y: hidden; margin: 14px 0; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.35); text-align: center; }
+body[data-theme="midnight"] .lesson .math-block { background: rgba(255,255,255,.05); }
+.lesson .math-raw { font-family: ui-monospace, Menlo, monospace; font-size: .9em; white-space: pre-wrap; }
+.lesson .figure-note { margin: 12px 0; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; background: rgba(14,165,233,.10); border: 1.5px dashed rgba(14,165,233,.45); }
+.lesson .callout { margin: 16px 0; padding: 12px 15px; border-radius: 14px; border: 1.5px solid var(--glass-border); background: rgba(255,255,255,.4); }
+body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05); }
+.lesson .callout-title { font-weight: 800; margin-bottom: 4px; }
+.lesson .callout-body > :first-child { margin-top: 0; }
+.lesson .callout-body > :last-child { margin-bottom: 0; }
+.lesson .callout-attenzione { border-color: rgba(245,158,11,.55); background: rgba(245,158,11,.10); }
+.lesson .callout-orale { border-color: rgba(147,51,234,.45); background: rgba(147,51,234,.08); }
+.lesson .callout-motorista { border-color: rgba(220,38,38,.40); background: rgba(220,38,38,.07); }
+.lesson .callout-esempio { border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.08); }
+.lesson .callout-formula { border-color: rgba(59,130,246,.45); background: rgba(59,130,246,.08); }
+.lesson details.callout-soluzione { border-color: rgba(16,185,129,.45); }
+.lesson details.callout-soluzione summary { cursor: pointer; font-weight: 800; }
+.lesson details[open].callout-soluzione summary { margin-bottom: 8px; }
+@media (max-width: 700px) {
+  .lesson { padding: 18px 16px 50px; font-size: 15px; border-radius: 16px; }
+  .study-overlay { padding: 6px; gap: 6px; }
+  .study-top { padding: 8px 10px; }
+  .study-toc { max-width: 150px; }
+  .study-bar { padding: 8px 10px; }
+  .study-player { min-width: 100%; order: 3; }
+}
+
 </style>
 </head>
 <body data-theme="arctic">
@@ -1303,6 +1401,7 @@ body[data-theme="midnight"] select option { background: #0f172a; color: #f1f5f9;
       <nav class="nav-tabs" aria-label="Sezioni">
         <div id="navPillSlider" class="nav-pill-slider"></div>
         <button class="nav-btn active" data-view="calendar" onclick="window.RM.switchView('calendar')">📅 Calendario</button>
+        <button class="nav-btn" data-view="lessons" onclick="window.RM.switchView('lessons')">📚 Lezioni</button>
         <button class="nav-btn" data-view="focus" onclick="window.RM.switchView('focus')">🎧 Focus & Spotify</button>
         <button class="nav-btn" data-view="dashboard" onclick="window.RM.switchView('dashboard')">📊 Dashboard</button>
         <button class="nav-btn" data-view="checklist" onclick="window.RM.switchView('checklist')">✅ Argomenti & Appelli</button>
@@ -1419,6 +1518,17 @@ body[data-theme="midnight"] select option { background: #0f172a; color: #f1f5f9;
         </aside>
       </div>
     </main>
+
+    <!-- ======================================================================
+         VIEW: LIBRERIA LEZIONI
+         ====================================================================== -->
+    <section id="view-lessons" class="view-section">
+      <div class="glass glass-heavy panel-pad mb-12 stagger" style="--i:0;">
+        <h2 class="panel-title">📚 Lezioni</h2>
+        <div class="panel-sub">Ogni lezione segue il programma e il libro. Dal calendario apri quella del blocco con <strong>📖 Studia</strong>: timer e musica restano sempre visibili.</div>
+      </div>
+      <div id="lessonLibrary"></div>
+    </section>
 
     <!-- ======================================================================
          VIEW 2: FOCUS STUDIO (POMODORO + SPOTIFY + AMBIENT)
@@ -1709,6 +1819,8 @@ body[data-theme="midnight"] select option { background: #0f172a; color: #f1f5f9;
         </div>
       </div>
       <div class="hint">Le ore si calcolano da sole dagli orari: correggile se vuoi escludere le pause. Lezioni ed esami contano 0 ore di studio.</div>
+      <label class="field-lbl" for="bmLesson">Lezione collegata</label>
+      <select id="bmLesson" class="glass-select"></select>
       <label class="field-lbl" for="bmTitle">Descrizione attività</label>
       <input id="bmTitle" type="text" maxlength="200" class="glass-input" placeholder="Es. Tema d'esame fatica + correzione..." />
       <div id="bmError" class="protocol-alert hidden" style="margin-top:12px;"></div>
@@ -1836,6 +1948,33 @@ body[data-theme="midnight"] select option { background: #0f172a; color: #f1f5f9;
     </div>
   </div>
 
+  <!-- MODALITÀ STUDIO (lezione a schermo pieno + timer + musica) -->
+  <div id="studyOverlay" class="study-overlay" hidden>
+    <div class="study-top glass glass-heavy">
+      <button class="g-btn" onclick="window.RM.closeStudy()" title="Chiudi (Esc)">← Esci</button>
+      <div class="study-head">
+        <div id="studyTitle" class="study-title">—</div>
+        <div id="studySub" class="study-sub"></div>
+      </div>
+      <div class="flex-gap">
+        <select id="studyToc" class="glass-select study-toc" aria-label="Indice della lezione"></select>
+        <button id="studyReadBtn" class="g-btn" onclick="window.RM.toggleLessonRead()">Segna come studiata</button>
+      </div>
+      <div id="studyTabs" class="study-tabs flex-gap"></div>
+    </div>
+    <div id="studyScroll" class="study-scroll">
+      <article id="studyContent" class="lesson"></article>
+    </div>
+    <div class="study-bar glass glass-heavy">
+      <div class="study-pomo">
+        <button id="studyPomoBtn" class="sp-play-btn" style="width:42px;height:42px;font-size:16px;" onclick="window.RM.togglePomo()" title="Avvia/pausa Pomodoro">▶</button>
+        <div><div id="studyPomoDigits" class="study-pomo-digits">50:00</div><div id="studyPomoPhase" class="study-sub">Focus</div></div>
+      </div>
+      <div id="studyPlayer" class="study-player"></div>
+      <button id="studyBlockBtn" class="g-btn hidden" onclick="window.RM.toggleStudyBlock()">Completa blocco</button>
+    </div>
+  </div>
+
   <!-- FLOATING TOAST STACK -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
@@ -1953,6 +2092,471 @@ window.ROADMAP_DATA = {
     { name: "Brain Food", desc: "Elettronica ipnotica per full immersion", uri: "spotify:playlist:37i9dQZF1DWXLeA8Omikj7", embed: "https://open.spotify.com/embed/playlist/37i9dQZF1DWXLeA8Omikj7?utm_source=generator" }
   ]
 };
+
+// ============================================================================
+// CdM ALLINEATO AL PROGRAMMA (Strozzi) — sostituisce i titoli generici dei blocchi
+//   Chiave: "data|titolo originale". Vale per entrambi i piani (stesse date = stesso blocco).
+//   Si applica sia ai dati nuovi sia a quelli già salvati (migrazione automatica).
+// ============================================================================
+window.CDM_REMAP = (() => {
+  const R = {};
+  const add = (date, oldTitle, title, lessons) => { R[`${date}|${oldTitle}`] = { title, lessons }; };
+  const S = "cdm-scritto", O = "cdm-orale";
+
+  // --- Dicembre: programma completo in ordine di libro (uguale per Piano A e B) ---
+  add("2026-12-02", "Recupero stati di tensione e criteri resistenza (Von Mises / Tresca)", "A · Trave: momento flettente e tensioni (es. 3.1–3.11, 4.1–4.3)", ["cdm-a"]);
+  add("2026-12-03", "Recupero concentrazione tensioni (Kt / Kf) + primi esercizi", "A · Trave: §7.2–7.3 e cerniera plastica §10 (es. 10.3.1, 10.3.7)", ["cdm-a"]);
+  add("2026-12-04", "Recupero fatica (Wöhler, Haigh, Goodman) + esercizi base", "B · Elasticità: tensioni, Mohr, legame, stati piani, Mitchell (es. 11.1, 11.8)", ["cdm-b"]);
+  add("2026-12-05", "Esercizi sistematici su fatica e verifica sezioni critiche", "C–D lettura + E · Fatica: ciclo, diagrammi di resistenza, fattori", ["cdm-c", "cdm-e"]);
+  add("2026-12-07", "Fatica cumulativa (Miner) + dimensionamento alberi", "E · Fatica: Miner, coefficiente di sicurezza, K, Goodman e Wöhler", ["cdm-e"]);
+  add("2026-12-07", "Esercizi completi su alberi (N-T-Mf-Mt + verifiche statiche/fatica)", "E · Esercizi di fatica 10.1, 10.2, 10.4, 10.6", ["cdm-e"]);
+  add("2026-12-08", "Esercizi su alberi e verifiche combinate (Immacolata)", "F · Effetto intaglio §1–4: tre tensioni, αk, ηk, βk", ["cdm-f"]);
+  add("2026-12-09", "Recupero cuscinetti volventi (durata L10, carico equivalente P) + esercizi", "F · Intaglio §5–9: forme astratte, organi, sovrapposizione + es. 9.4", ["cdm-f"]);
+  add("2026-12-10", "Recupero ruote dentate (geometria, forze, Lewis / Hertz)", "G · Tensione ideale: teorie del collasso statiche", ["cdm-g"]);
+  add("2026-12-11", "Esercizi ruote dentate + alberi con ingranaggi", "G · Tensione ideale affaticante, formule + es. 6.1–6.7", ["cdm-g"]);
+  add("2026-12-12", "Recupero collegamenti bullonati e saldati + esercizi", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", ["cdm-i", "cdm-l"]);
+  add("2026-12-14", "Chiusura ultimi argomenti arretrati (molle, linguette, chiavette)", "M · Alberi di trasmissione: schemi, perni, deformazione", ["cdm-m"]);
+  add("2026-12-14", "Esercizi riepilogativi su tutti i componenti", "M · Esercizi alberi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", ["cdm-m"]);
+  add("2026-12-15", "Esercizi mirati su collegamenti e verifiche combinate", "N · Travi curve: Winkler e gancio da gru (es. 7.1, 7.4, 7.13)", ["cdm-n"]);
+  add("2026-12-16", "Consolidamento cuscinetti + ruote dentate + alberi", "O · Molle ad elica: Wahl e dimensionamento (es. 6.3, 6.4, 6.7, 6.12)", ["cdm-o"]);
+  add("2026-12-17", "Mappa lacune residue e chiusura schede formule", "P · Tubi: Lamé, tensione ideale, parete sottile (es. 9.1, 9.2, 9.8)", ["cdm-p"]);
+  add("2026-12-18", "Primo tema d'esame guidato #1 (con formulario)", "P · Forzamento albero-mozzo §11–14 (es. 15.7, 15.9)", ["cdm-p"]);
+  add("2026-12-19", "Tema d'esame guidato #2 + analisi dettagliata errori", "P · Tubo elastoplastico §16–20 (es. 19.1, 19.2, 19.6)", ["cdm-p"]);
+  add("2026-12-21", "Tema d'esame #3 + correzione rigorosa", "Q · Biella: fusto e piede di biella (es. 4.1–4.3)", ["cdm-q"]);
+  add("2026-12-22", "Tema d'esame #4 (riduci uso appunti)", "R · Spinotto: carichi e dimensionamento (es. 5.1–5.3)", ["cdm-r"]);
+  add("2026-12-22", "Approfondimento errori emersi nei temi #1-#4", "Mappa lacune + scheda formule di tutto il programma", [S]);
+  add("2026-12-23", "Tema d'esame #5 (quasi a tempo)", "Tema #1 guidato, libro aperto (pacchetto 1)", [S]);
+  add("2026-12-24", "Ripasso teoria essenziale + 1 esercizio mirato (Vigilia)", "Ripasso teoria A–G + 1 esercizio mirato (Vigilia)", [S]);
+  add("2026-12-27", "Tema d'esame #6 + ripresa ritmo di calcolo", "Tema #2 (pacchetto 2) + ripresa ritmo di calcolo", [S]);
+  add("2026-12-28", "Tema d'esame #7 cronometrato", "Tema #3 cronometrato (pacchetto 3)", [S]);
+  add("2026-12-29", "Tema d'esame #8 cronometrato + correzione", "Tema #4 cronometrato + correzione (pacchetto 4)", [S]);
+  add("2026-12-29", "Drill punti critici (fatica / ingranaggi / cuscinetti)", "Drill punti critici: intaglio, tensione ideale, tubi", [S, "cdm-f", "cdm-g"]);
+  add("2026-12-30", "Tema d'esame #9 cronometrato (senza appunti)", "Tema #5 senza appunti (pacchetto 5)", [S]);
+  add("2026-12-31", "Revisione lista errori ricorrenti + formule e unità di misura", "Revisione lista errori ricorrenti + formule e unità di misura", [S]);
+  add("2027-01-02", "Tema d'esame #10 cronometrato (simulazione realistica)", "Tema #6 cronometrato, simulazione realistica (pacchetto 6)", [S]);
+  add("2027-01-02", "Correzione + chiusura ultimi dubbi pre-checkpoint", "Correzione + chiusura ultimi dubbi pre-checkpoint", [S]);
+  add("2027-01-03", "CHECKPOINT GO/NO-GO: Tema d'esame vero, cronometro, ZERO appunti", "CHECKPOINT GO/NO-GO: pacchetto 7, cronometro, ZERO appunti", [S]);
+  add("2027-01-03", "Correzione spietata -> Decisione PIANO A vs PIANO B", "Correzione spietata -> Decisione PIANO A vs PIANO B", [S]);
+
+  // --- Piano A: settimana dello scritto 11/01 ---
+  add("2027-01-04", "Simulazione scritta #11 cronometrata", "Simulazione cronometrata (pacchetto 8)", [S]);
+  add("2027-01-04", "Correzione + ripasso teoria collegata agli errori", "Correzione + ripasso teoria collegata agli errori", [S]);
+  add("2027-01-05", "Simulazione scritta #12 cronometrata", "Simulazione cronometrata (pacchetto 9)", [S]);
+  add("2027-01-05", "Esercizi su casi particolari e tranelli d'esame", "Tranelli d'esame: sezione per σn, coefficiente d'intaglio, segni e unità", [S]);
+  add("2027-01-06", "Simulazione scritta #13 cronometrata (Epifania)", "Simulazione cronometrata (pacchetto 10, Epifania)", [S]);
+  add("2027-01-06", "Correzione + velocità di calcolo", "Correzione + velocità di calcolo", [S]);
+  add("2027-01-07", "Simulazione scritta #14 cronometrata", "Simulazione cronometrata (pacchetto 11)", [S]);
+  add("2027-01-07", "Revisione alberi + ruote dentate + cuscinetti", "Revisione M alberi + N travi curve + O molle", ["cdm-m", "cdm-n", "cdm-o"]);
+  add("2027-01-08", "Simulazione scritta #15 cronometrata", "Simulazione cronometrata (pacchetto 12)", [S]);
+  add("2027-01-08", "Revisione fatica + collegamenti + verifiche statiche", "Revisione E fatica + F intaglio + G tensione ideale", ["cdm-e", "cdm-f", "cdm-g"]);
+  add("2027-01-09", "Ultima simulazione scritta #16 cronometrata", "Ultima simulazione cronometrata (pacchetto 13)", [S]);
+  add("2027-01-09", "Revisione checklist errori ricorrenti", "Revisione checklist errori ricorrenti", [S]);
+  add("2027-01-10", "Ripasso leggero formulari, segni, unità di misura e tabelle", "Ripasso leggero formulari, segni, unità di misura e tabelle", [S]);
+  // Piano A: orale 18/01
+  add("2027-01-13", "Orale: Teoria stati tensionali, criteri cedimento, dimostrazioni", "Orale: A trave, B elasticità, G tensione ideale", ["cdm-a", "cdm-b", "cdm-g", O]);
+  add("2027-01-13", "Orale: Teoria fatica (curve, fattori correttivi, Haigh, Miner)", "Orale: C materiali + E fatica", ["cdm-c", "cdm-e", O]);
+  add("2027-01-14", "Orale: Teoria alberi, ruote dentate, contatti hertziani", "Orale: F intaglio, I contatto, L forcella", ["cdm-f", "cdm-i", "cdm-l", O]);
+  add("2027-01-14", "Orale: Teoria cuscinetti, bulloni, saldature, collegamenti", "Orale: M alberi, N travi curve, O molle", ["cdm-m", "cdm-n", "cdm-o", O]);
+  add("2027-01-15", "Orale: Dimostrazioni critiche + domande frequenti", "Orale: P tubi, forzamento, tubo elastoplastico", ["cdm-p", O]);
+  add("2027-01-15", "Orale: Revisione dettagliata del tuo scritto dell'11/01", "Orale: revisione dettagliata del tuo scritto dell'11/01", [O, S]);
+  add("2027-01-16", "Orale: Simulazione interrogazione completa #1", "Orale: simulazione interrogazione completa #1", [O]);
+  add("2027-01-16", "Orale: Chiusura buchi teorici emersi", "Orale: Q biella, R spinotto + buchi teorici emersi", ["cdm-q", "cdm-r", O]);
+  add("2027-01-17", "Orale: Simulazione interrogazione #2 + schemi mentali", "Orale: simulazione interrogazione #2 + schemi mentali", [O]);
+  add("2027-01-17", "Orale: Ripasso leggero grafici e ipotesi dei modelli", "Orale: ripasso leggero grafici e ipotesi dei modelli", [O]);
+
+  // --- Piano B: CdM dopo FMM, scritto 15/02 e orale 22/02 ---
+  add("2027-01-13", "Ricostruzione basi stati di tensione, criteri e concentrazione tensioni", "Ripresa: A trave, B elasticità, G tensione ideale", ["cdm-a", "cdm-b", "cdm-g"]);
+  add("2027-01-13", "Esercizi mirati senza fretta", "Esercizi G 6.1–6.3 + B 11.1, senza fretta", ["cdm-g", "cdm-b"]);
+  add("2027-01-14", "Fatica ad alto numero di cicli (Wöhler, Haigh, fattori correttivi)", "Ripresa E fatica: Goodman, Wöhler, K, coefficiente di sicurezza", ["cdm-e"]);
+  add("2027-01-14", "3 esercizi completi di verifica a fatica", "Esercizi di fatica E 10.1, 10.2, 10.4", ["cdm-e"]);
+  add("2027-01-15", "Fatica cumulativa (Miner) + dimensionamento alberi", "Ripresa F intaglio + cumulo di Miner", ["cdm-f", "cdm-e"]);
+  add("2027-01-15", "Esercizi completi su alberi rotanti", "M alberi: es. 2.1 (l = 1000 mm), 3.1, 3.2", ["cdm-m"]);
+  add("2027-01-16", "Ruote dentate cilindriche/coniche + forze sugli alberi", "I contatto di Hertz + L forcella e spinotto", ["cdm-i", "cdm-l"]);
+  add("2027-01-16", "Esercizi completi alberi + ingranaggi", "Esercizi L 4.1, 4.2 + I 5.6", ["cdm-l", "cdm-i"]);
+  add("2027-01-17", "Cuscinetti volventi (L10) + collegamenti bullonati", "N travi curve + O molle", ["cdm-n", "cdm-o"]);
+  add("2027-01-17", "Esercizi combinati", "Esercizi N 7.1, 7.4 + O 6.3, 6.4", ["cdm-n", "cdm-o"]);
+  add("2027-01-18", "Tema d'esame cronometrato #11 + correzione analitica", "Tema cronometrato (pacchetto 8) + correzione", [S]);
+  add("2027-01-18", "Consolidamento lacune emerse", "P tubi e forzamento albero-mozzo (ripresa)", ["cdm-p"]);
+  add("2027-01-19", "Tema d'esame cronometrato #12", "Tema cronometrato (pacchetto 9)", [S]);
+  add("2027-01-19", "Revisione saldature, molle, linguette", "Q biella + R spinotto (ripresa)", ["cdm-q", "cdm-r"]);
+  add("2027-01-20", "Tema d'esame cronometrato #13 (zero appunti)", "Tema cronometrato zero appunti (pacchetto 10)", [S]);
+  add("2027-01-20", "Drill errori ricorrenti", "Drill errori ricorrenti", [S]);
+  add("2027-01-21", "Tema d'esame cronometrato #14", "Tema cronometrato (pacchetto 11)", [S]);
+  add("2027-01-22", "Tema d'esame cronometrato #15", "Tema cronometrato (pacchetto 12)", [S]);
+  add("2027-01-23", "Tema d'esame cronometrato #16", "Tema cronometrato (pacchetto 13)", [S]);
+  add("2027-01-25", "Tema d'esame #17 + consolidamento teoria orale", "Tema (pacchetto 14) + consolidamento teoria orale", [S, O]);
+  add("2027-01-26", "Tema d'esame #18 cronometrato", "Tema cronometrato (pacchetto 15)", [S]);
+  add("2027-01-27", "Tema d'esame #19 cronometrato", "Tema cronometrato (pacchetto 16)", [S]);
+  add("2027-01-28", "Simulazione esame #20 (test di sicurezza)", "Simulazione d'esame di sicurezza (rifai il pacchetto 7)", [S]);
+  add("2027-01-30", "Mantenimento: 1 tema d'esame cronometrato", "Mantenimento: tema cronometrato (rifai pacchetto 1)", [S]);
+  add("2027-02-02", "Mantenimento: 1 tema d'esame cronometrato", "Mantenimento: tema cronometrato (rifai pacchetto 3)", [S]);
+  add("2027-02-05", "Mantenimento: 1 tema d'esame cronometrato", "Mantenimento: tema cronometrato (rifai pacchetto 5)", [S]);
+  add("2027-02-11", "Sprint finale scritto: Simulazione #21 cronometrata", "Sprint finale: simulazione cronometrata (rifai pacchetto 8)", [S]);
+  add("2027-02-11", "Correzione + alberi/fatica", "Correzione + ripasso M alberi ed E fatica", ["cdm-m", "cdm-e"]);
+  add("2027-02-12", "Simulazione #22 cronometrata", "Simulazione cronometrata (rifai pacchetto 12)", [S]);
+  add("2027-02-12", "Ruote dentate + cuscinetti + bulloni", "Ripasso P tubi + Q biella + R spinotto", ["cdm-p", "cdm-q", "cdm-r"]);
+  add("2027-02-13", "Simulazione #23 cronometrata", "Simulazione cronometrata (rifai pacchetto 16)", [S]);
+  add("2027-02-13", "Checklist errori ricorrenti", "Checklist errori ricorrenti", [S]);
+  add("2027-02-14", "Ripasso leggero formulari, segni e unità di misura", "Ripasso leggero formulari, segni e unità di misura", [S]);
+  add("2027-02-17", "Orale: Stati tensionali, criteri resistenza e dimostrazioni", "Orale: A trave, B elasticità, G tensione ideale", ["cdm-a", "cdm-b", "cdm-g", O]);
+  add("2027-02-17", "Orale: Fatica, curve, fattori correttivi, Miner", "Orale: C materiali, E fatica, F intaglio", ["cdm-c", "cdm-e", "cdm-f", O]);
+  add("2027-02-18", "Orale: Alberi, ruote dentate, contatti hertziani", "Orale: I contatto, L forcella, M alberi, N travi curve", ["cdm-i", "cdm-l", "cdm-m", "cdm-n", O]);
+  add("2027-02-18", "Orale: Cuscinetti, bulloni, saldature", "Orale: O molle, P tubi, Q biella, R spinotto", ["cdm-o", "cdm-p", "cdm-q", "cdm-r", O]);
+  add("2027-02-19", "Orale: Revisione del tuo scritto del 15/02 + dimostrazioni", "Orale: revisione del tuo scritto del 15/02 + dimostrazioni", [O, S]);
+  add("2027-02-19", "Orale: Simulazione interrogazione #1", "Orale: simulazione interrogazione #1", [O]);
+  add("2027-02-20", "Orale: Chiusura buchi teorici", "Orale: chiusura buchi teorici", [O]);
+  add("2027-02-20", "Orale: Simulazione interrogazione #2", "Orale: simulazione interrogazione #2", [O]);
+  add("2027-02-21", "Orale: Ripasso leggero schemi mentali e ipotesi modelli", "Orale: ripasso leggero schemi mentali e ipotesi dei modelli", [O]);
+
+  return Object.freeze(R);
+})();
+
+// Checklist CdM allineata ai capitoli del programma (sostituisce le voci generiche)
+(() => {
+  const D = window.ROADMAP_DATA;
+  const cdm = [
+    ["cdmA", "A · Teoria della trave: momento flettente, tensioni, cerniera plastica"],
+    ["cdmB", "B · Teoria dell'elasticità: Mohr, legame costitutivo, stati piani, Mitchell"],
+    ["cdmC", "C–D · Materiali metallici e interazione fatica / intaglio / tensione ideale"],
+    ["cdmE", "E · Fatica: ciclo, Goodman, Wöhler, Miner, coefficiente di sicurezza"],
+    ["cdmF", "F · Effetto intaglio: αk, ηk, βk, forme astratte, organi di macchina"],
+    ["cdmG", "G · Tensione ideale: Guest, von Mises, Westergaard, casi affaticanti"],
+    ["cdmI", "I · Problemi di contatto (Hertz)"],
+    ["cdmL", "L · Collegamento a forcella e spinotto"],
+    ["cdmM", "M · Alberi di trasmissione: resistenza, perni, deformazione"],
+    ["cdmN", "N · Travi curve e gancio da gru"],
+    ["cdmO", "O · Molle ad elica cilindrica"],
+    ["cdmP", "P · Tubi, forzamento albero-mozzo, tubo elastoplastico"],
+    ["cdmQ", "Q · Biella: fusto e piede"],
+    ["cdmR", "R · Spinotto"],
+    ["cdmX", "Esercizi consigliati per lo scritto (tutti i capitoli)"]
+  ].map(([id, title]) => ({ id, subject: "CdM", title, teoria: false, pratica: false, conf: 1 }));
+  D.checklist = cdm.concat(D.checklist.filter(i => i.subject !== "CdM"));
+})();
+
+window.LESSONS_VERSION = "ae0a002567";
+window.LESSON_INDEX = [
+ {
+  "id": "cdm-a",
+  "code": "A",
+  "title": "Richiami di teoria della trave",
+  "short": "Trave",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 1.0,
+  "pages": "libro pp. 5–112 · PDF 19–126",
+  "keywords": [
+   "trave",
+   "momento flettente",
+   "cerniera plastica",
+   "elastoplastic",
+   "tensioni in travi",
+   "iperstatic"
+  ]
+ },
+ {
+  "id": "cdm-b",
+  "code": "B",
+  "title": "Richiami di teoria dell'elasticità",
+  "short": "Elasticità",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 2.0,
+  "pages": "libro pp. 113–185 · PDF 127–199",
+  "keywords": [
+   "elasticità",
+   "mohr",
+   "tensione piana",
+   "deformazione piana",
+   "mitchell",
+   "hooke",
+   "poisson",
+   "stati di tensione"
+  ]
+ },
+ {
+  "id": "cdm-c",
+  "code": "C–D",
+  "title": "Materiali metallici e interazione fatica / intaglio / tensione ideale",
+  "short": "Materiali",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 3.0,
+  "pages": "libro pp. 186–218 · PDF 200–232",
+  "keywords": [
+   "materiali",
+   "acciai",
+   "cementazione",
+   "bonifica",
+   "prova di trazione",
+   "coefficiente di sicurezza",
+   "designazione"
+  ]
+ },
+ {
+  "id": "cdm-e",
+  "code": "E",
+  "title": "Fatica",
+  "short": "Fatica",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 4.0,
+  "pages": "libro pp. 219–266 · PDF 233–280",
+  "keywords": [
+   "fatica",
+   "goodman",
+   "wohler",
+   "wöhler",
+   "miner",
+   "haigh",
+   "ciclo",
+   "coefficiente k",
+   "coefficiente di sicurezza",
+   "inversione",
+   "origine"
+  ]
+ },
+ {
+  "id": "cdm-f",
+  "code": "F",
+  "title": "Effetto intaglio",
+  "short": "Intaglio",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 6.0,
+  "pages": "libro pp. 267–406 · PDF 281–420",
+  "keywords": [
+   "intaglio",
+   "αk",
+   "ηk",
+   "βk",
+   "kt",
+   "kf",
+   "concentrazione",
+   "spallamento",
+   "gola",
+   "lastra forata"
+  ]
+ },
+ {
+  "id": "cdm-g",
+  "code": "G",
+  "title": "Tensione ideale",
+  "short": "Tensione ideale",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 7.0,
+  "pages": "libro pp. 407–498 · PDF 421–512",
+  "keywords": [
+   "tensione ideale",
+   "guest",
+   "tresca",
+   "von mises",
+   "distorsione",
+   "westergaard",
+   "criteri",
+   "collasso",
+   "sigma id"
+  ]
+ },
+ {
+  "id": "cdm-i",
+  "code": "I",
+  "title": "Problemi di contatto",
+  "short": "Contatto",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 8.0,
+  "pages": "libro pp. 501–523 · PDF 515–537",
+  "keywords": [
+   "contatto",
+   "hertz",
+   "pressione di contatto",
+   "sfera",
+   "cilindro",
+   "progressivo",
+   "recessivo",
+   "regressivo",
+   "conforme"
+  ]
+ },
+ {
+  "id": "cdm-l",
+  "code": "L",
+  "title": "Collegamento a forcella e spinotto",
+  "short": "Forcella",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 9.0,
+  "pages": "libro pp. 524–546 · PDF 538–560",
+  "keywords": [
+   "forcella",
+   "spinotto",
+   "bielletta",
+   "articolazione",
+   "perno",
+   "occhio"
+  ]
+ },
+ {
+  "id": "cdm-m",
+  "code": "M",
+  "title": "Alberi di trasmissione",
+  "short": "Alberi",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 10.0,
+  "pages": "libro pp. 547–600 · PDF 561–614",
+  "keywords": [
+   "alberi",
+   "albero",
+   "trasmissione",
+   "perni",
+   "freccia",
+   "deformazione",
+   "puleggia",
+   "spallamento",
+   "cuscinetti"
+  ]
+ },
+ {
+  "id": "cdm-n",
+  "code": "N",
+  "title": "Travi curve e gancio da gru",
+  "short": "Travi curve",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 11.0,
+  "pages": "libro pp. 601–642 · PDF 615–656",
+  "keywords": [
+   "travi curve",
+   "trave curva",
+   "gancio",
+   "asse neutro",
+   "winkler",
+   "intradosso",
+   "anello"
+  ]
+ },
+ {
+  "id": "cdm-o",
+  "code": "O",
+  "title": "Molle ad elica cilindrica",
+  "short": "Molle",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 12.0,
+  "pages": "libro pp. 643–656 · PDF 657–670",
+  "keywords": [
+   "molle",
+   "molla",
+   "wahl",
+   "elica",
+   "spire",
+   "freccia",
+   "rigidezza",
+   "valvola"
+  ]
+ },
+ {
+  "id": "cdm-p",
+  "code": "P",
+  "title": "Tubi, forzamento albero-mozzo, tubo elastoplastico",
+  "short": "Tubi",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 13.0,
+  "pages": "libro pp. 657–742 · PDF 671–756",
+  "keywords": [
+   "tubi",
+   "tubo",
+   "lamé",
+   "pressione",
+   "forzamento",
+   "interferenza",
+   "mozzo",
+   "autoforzamento",
+   "elastoplastic",
+   "parete sottile"
+  ]
+ },
+ {
+  "id": "cdm-q",
+  "code": "Q",
+  "title": "Biella",
+  "short": "Biella",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 14.0,
+  "pages": "libro pp. 743–798 · PDF 757–812",
+  "keywords": [
+   "biella",
+   "fusto",
+   "piede",
+   "occhio",
+   "punto morto",
+   "inerzia",
+   "manovellismo",
+   "scoppio"
+  ]
+ },
+ {
+  "id": "cdm-r",
+  "code": "R",
+  "title": "Spinotto",
+  "short": "Spinotto",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 15.0,
+  "pages": "libro pp. 799–826 · PDF 813–840",
+  "keywords": [
+   "spinotto",
+   "pistone",
+   "ovalizzazione",
+   "portate",
+   "mozzi"
+  ]
+ },
+ {
+  "id": "cdm-scritto",
+  "code": "✍",
+  "title": "Metodo per lo scritto, formulario e pacchetti di temi",
+  "short": "Scritto",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 20.0,
+  "pages": "esercizi consigliati dal programma",
+  "keywords": [
+   "tema",
+   "simulazione",
+   "scritto",
+   "pacchetto",
+   "esercizi",
+   "correzione",
+   "errori",
+   "formulario",
+   "checkpoint"
+  ]
+ },
+ {
+  "id": "cdm-orale",
+  "code": "🎤",
+  "title": "Preparazione all'orale: domande per capitolo e simulazioni",
+  "short": "Orale",
+  "subject": "CdM",
+  "bundle": "cdm",
+  "order": 21.0,
+  "pages": "tutto il programma",
+  "keywords": [
+   "orale",
+   "interrogazione",
+   "domande",
+   "dimostrazioni",
+   "schemi mentali",
+   "simulazione"
+  ]
+ }
+];
 
 // ============================================================================
 // PLANNER ADATTIVO — funzioni pure sui giorni del piano (nessun accesso al DOM)
@@ -2080,6 +2684,7 @@ window.Planner = (() => {
         uid: uid(), start: fmtHM(start), end: fmtHM(start + Math.round(chunk * 60)),
         subject: item.subject, title: item.title, hours: chunk, done: false, movedFrom: item.origDate
       };
+      if (Array.isArray(item.lessons) && item.lessons.length) block.lessons = item.lessons.slice();
       day.blocks.push(block);
       sortBlocks(day.blocks);
       placed.push({ date, block });
@@ -2105,7 +2710,7 @@ window.Planner = (() => {
       day.blocks.splice(idx, 1);
       if (!(hours > 0)) continue;
       items.push({
-        subject: b.subject, title: cleanTitle(b.title), hours,
+        subject: b.subject, title: cleanTitle(b.title), hours, lessons: Array.isArray(b.lessons) ? b.lessons.slice() : undefined,
         origDate: b.movedFrom && b.movedFrom < day.date ? b.movedFrom : day.date,
         avoidDate: day.date,
         deadline: deadlineFor(ctx.events, b.subject, day.date, ctx.sessionEnd)
@@ -2122,7 +2727,7 @@ window.Planner = (() => {
       hoursIn += it.hours;
       const left = placeItem(it, ctx);
       hoursPlaced += it.hours - left;
-      if (left > 0) overflow.push({ uid: uid(), subject: it.subject, title: it.title, hours: left, origDate: it.origDate, deadline: it.deadline });
+      if (left > 0) overflow.push({ uid: uid(), subject: it.subject, title: it.title, hours: left, origDate: it.origDate, deadline: it.deadline, lessons: it.lessons });
     }
     return { count: items.length, hoursIn: roundQ(hoursIn), hoursPlaced: roundQ(hoursPlaced), overflow };
   }
@@ -2161,6 +2766,239 @@ window.Planner = (() => {
     placeItem, placeItems, rescheduleBlocks, collectMissed, excludeRange, cleanTitle, sortBlocks,
     NOT_EXCLUDABLE
   };
+})();
+
+// ============================================================================
+// LEZIONI — renderer Markdown "sicuro" + caricamento pacchetti lezioni
+//   Tutto il testo viene ESCAPATO prima di diventare HTML: un appunto con
+//   "<script>" resta testo. Le formule ($...$ e ```latex) vengono rese con
+//   KaTeX se disponibile, altrimenti restano leggibili come sorgente LaTeX.
+// ============================================================================
+window.Lessons = (() => {
+  const esc = window.U.esc;
+  const CALLOUTS = {
+    soluzione: { icon: "🔑", label: "Soluzione" },
+    nota: { icon: "📝", label: "Nota" },
+    attenzione: { icon: "⚠️", label: "Attenzione" },
+    orale: { icon: "🎤", label: "All'orale" },
+    motorista: { icon: "🏁", label: "Da motorista" },
+    esempio: { icon: "🧮", label: "Esempio svolto" },
+    formula: { icon: "📐", label: "Formule chiave" }
+  };
+
+  // ---------- inline ----------
+  function inline(text) {
+    const slots = [];
+    const put = html => `\u0000${slots.push(html) - 1}\u0000`;
+    let s = String(text);
+    // codice inline
+    s = s.replace(/`([^`]+)`/g, (_, c) => put(`<code>${esc(c)}</code>`));
+    // math inline $...$ (non $$, non preceduto da backslash)
+    s = s.replace(/(^|[^\\$])\$([^$\n]+?)\$/g, (_, pre, tex) => pre + put(`<span class="math" data-display="0">${esc(tex)}</span>`));
+    s = s.replace(/\\\$/g, "$");
+    s = esc(s);
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<em>$2</em>");
+    // link solo http(s)
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
+    // rimetti i segnaposto
+    s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => slots[Number(i)]);
+    return s;
+  }
+
+  // ---------- blocchi ----------
+  function render(md, depth = 0) {
+    if (depth > 6) return ""; // protezione contro annidamenti patologici
+    const lines = String(md ?? "").replace(/\r\n?/g, "\n").split("\n");
+    const out = [];
+    let i = 0;
+    const isBlank = l => /^\s*$/.test(l);
+
+    while (i < lines.length) {
+      const line = lines[i];
+      if (isBlank(line)) { i++; continue; }
+
+      // blocco recintato ```lang
+      let m = /^\s*```\s*([\w-]*)\s*$/.exec(line);
+      if (m) {
+        const lang = m[1].toLowerCase();
+        const buf = [];
+        i++;
+        while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) buf.push(lines[i++]);
+        i++; // chiusura (se manca, finisce il documento: ok)
+        const body = buf.join("\n");
+        if (lang === "latex" || lang === "math" || lang === "tex") out.push(`<div class="math math-block" data-display="1">${esc(body)}</div>`);
+        else out.push(`<pre class="code"><code>${esc(body)}</code></pre>`);
+        continue;
+      }
+
+      // contenitori :::tipo Titolo opzionale
+      m = /^\s*:::\s*(\w+)\s*(.*)$/.exec(line);
+      if (m && CALLOUTS[m[1].toLowerCase()]) {
+        const kind = m[1].toLowerCase();
+        const title = m[2].trim();
+        const buf = [];
+        let nest = 0;
+        i++;
+        while (i < lines.length) {
+          if (/^\s*:::\s*\w+/.test(lines[i])) nest++;
+          else if (/^\s*:::\s*$/.test(lines[i])) { if (nest === 0) break; nest--; }
+          buf.push(lines[i++]);
+        }
+        i++;
+        const c = CALLOUTS[kind];
+        const inner = render(buf.join("\n"), depth + 1);
+        if (kind === "soluzione") {
+          out.push(`<details class="callout callout-soluzione"><summary>${c.icon} ${esc(title || "Mostra soluzione")}</summary><div class="callout-body">${inner}</div></details>`);
+        } else {
+          out.push(`<div class="callout callout-${kind}"><div class="callout-title">${c.icon} ${esc(title || c.label)}</div><div class="callout-body">${inner}</div></div>`);
+        }
+        continue;
+      }
+
+      // titoli
+      m = /^(#{1,4})\s+(.+?)\s*#*\s*$/.exec(line);
+      if (m) {
+        const lvl = m[1].length;
+        const txt = m[2];
+        const id = "h-" + out.length + "-" + txt.toLowerCase().replace(/[^a-z0-9àèéìòù]+/g, "-").slice(0, 40);
+        out.push(`<h${lvl} id="${esc(id)}" data-toc="${lvl}">${inline(txt)}</h${lvl}>`);
+        i++;
+        continue;
+      }
+
+      // riga orizzontale
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { out.push("<hr>"); i++; continue; }
+
+      // figura segnaposto (dalle lezioni esportate)
+      m = /^\s*(?:&#91;|\[)embedded content:\s*(.+?)\\?\]\s*$/.exec(line);
+      if (m) { out.push(`<div class="figure-note">📊 <strong>Figura:</strong> ${inline(m[1])}</div>`); i++; continue; }
+
+      // tabelle
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        const split = l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+        const head = split(line);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(split(lines[i++]));
+        out.push(`<div class="table-wrap"><table class="lesson-table"><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${
+          rows.map(r => `<tr>${head.map((_, k) => `<td>${inline(r[k] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        continue;
+      }
+
+      // citazione
+      if (/^\s*>/.test(line)) {
+        const buf = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, ""));
+        out.push(`<blockquote>${render(buf.join("\n"), depth + 1)}</blockquote>`);
+        continue;
+      }
+
+      // liste (anche annidate per indentazione)
+      if (/^\s*([-*]|\d+[.)])\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && !isBlank(lines[i])) {
+          const lm = /^(\s*)([-*]|\d+[.)])\s+(.*)$/.exec(lines[i]);
+          if (lm) items.push({ indent: lm[1].replace(/\t/g, "    ").length, ordered: /\d/.test(lm[2]), text: lm[3] });
+          else if (items.length) items[items.length - 1].text += " " + lines[i].trim(); // continuazione
+          i++;
+          // una riga vuota seguita da un altro elemento continua la stessa lista
+          if (i < lines.length && isBlank(lines[i]) && i + 1 < lines.length && /^\s*([-*]|\d+[.)])\s+/.test(lines[i + 1])) i++;
+        }
+        out.push(renderList(items));
+        continue;
+      }
+
+      // paragrafo
+      const buf = [];
+      while (i < lines.length && !isBlank(lines[i]) && !/^\s*(```|:::|#{1,4}\s|>|\|)/.test(lines[i]) && !/^\s*([-*]|\d+[.)])\s+/.test(lines[i])) buf.push(lines[i++].trim());
+      if (buf.length) out.push(`<p>${inline(buf.join(" "))}</p>`);
+      else i++; // riga non riconosciuta: evita cicli infiniti
+    }
+    return out.join("\n");
+  }
+
+  function renderList(items) {
+    let html = "";
+    const stack = []; // {indent, tag}
+    for (const it of items) {
+      const tag = it.ordered ? "ol" : "ul";
+      while (stack.length && it.indent < stack[stack.length - 1].indent) html += `</li></${stack.pop().tag}>`;
+      if (!stack.length || it.indent > stack[stack.length - 1].indent) {
+        html += `<${tag}>`;
+        stack.push({ indent: it.indent, tag });
+      } else html += "</li>";
+      const task = /^\[( |x|X)\]\s+(.*)$/.exec(it.text);
+      html += task
+        ? `<li class="task"><input type="checkbox" disabled ${task[1] !== " " ? "checked" : ""}> ${inline(task[2])}`
+        : `<li>${inline(it.text)}`;
+    }
+    while (stack.length) html += `</li></${stack.pop().tag}>`;
+    return html;
+  }
+
+  // ---------- KaTeX (lazy, da CDN; senza rete restano le formule in chiaro) ----------
+  let katexPromise = null;
+  function loadKatex() {
+    if (window.katex) return Promise.resolve(true);
+    if (katexPromise) return katexPromise;
+    katexPromise = new Promise(resolve => {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
+      document.head.appendChild(css);
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";
+      s.onload = () => resolve(!!window.katex);
+      s.onerror = () => { katexPromise = null; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return katexPromise;
+  }
+  async function typeset(root) {
+    const nodes = root.querySelectorAll(".math:not([data-done])");
+    if (!nodes.length) return;
+    const ok = await loadKatex();
+    for (const n of nodes) {
+      if (!ok) { n.classList.add("math-raw"); continue; }
+      const tex = n.textContent;
+      try {
+        n.innerHTML = window.katex.renderToString(tex, { displayMode: n.dataset.display === "1", throwOnError: false, strict: "ignore", trust: false });
+        n.setAttribute("data-done", "1");
+      } catch (e) { n.classList.add("math-raw"); }
+    }
+  }
+
+  // ---------- pacchetti di lezioni (lezioni/<materia>.js) ----------
+  window.RM_LESSONS = window.RM_LESSONS || {};
+  const bundlePromises = {};
+  function loadBundle(bundle, version) {
+    if (!/^[a-z0-9-]+$/.test(bundle)) return Promise.reject(new Error("pacchetto non valido"));
+    if (bundlePromises[bundle]) return bundlePromises[bundle];
+    // Cerca prima nella cartella lezioni/, poi nella radice (upload senza cartella)
+    const paths = [`lezioni/${bundle}.js`, `${bundle}.js`];
+    const tryLoad = i => new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = `${paths[i]}?v=${encodeURIComponent(version || "1")}`;
+      s.onload = () => resolve(true);
+      s.onerror = () => { s.remove(); reject(new Error("missing")); };
+      document.head.appendChild(s);
+    }).catch(() => {
+      if (i + 1 < paths.length) return tryLoad(i + 1);
+      delete bundlePromises[bundle];
+      throw new Error(`non trovo "${bundle}.js" né nella cartella lezioni né nella radice della repository: caricalo accanto a index.html.`);
+    });
+    bundlePromises[bundle] = tryLoad(0);
+    return bundlePromises[bundle];
+  }
+  async function getLesson(meta, version) {
+    if (!window.RM_LESSONS[meta.id]) await loadBundle(meta.bundle, version);
+    const l = window.RM_LESSONS[meta.id];
+    if (!l || typeof l.md !== "string") throw new Error(`la lezione "${meta.title}" non è nel pacchetto: aggiorna la cartella lezioni.`);
+    return l;
+  }
+
+  return { render, inline, typeset, getLesson, loadKatex };
 })();
 
 // ============================================================================
@@ -2592,8 +3430,12 @@ window.SpotifyController = (() => {
     if (force || !S.getItem(LS_EMBED)) loadEmbed(embedUrl, true);
   }
 
+  function getState() {
+    return { connected: state.connected, isPlaying: state.isPlaying, trackName: state.trackName, artistName: state.artistName };
+  }
+
   return {
-    init, startLogin, disconnect, togglePlay, nextTrack, prevTrack, seekPercent, setVolume,
+    getState, init, startLogin, disconnect, togglePlay, nextTrack, prevTrack, seekPercent, setVolume,
     transferDevice, playContextUri, refreshDevicesAndPlaylists, onPomodoroState, setSyncMode,
     loadEmbed, getRedirectUri, isFileProtocol, parseSpotifyRef, renderPresets, setDefaultEmbed
   };
@@ -2614,11 +3456,13 @@ window.SpotifyController = (() => {
   const DAYS_SHORT = ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
   const DAYS_LONG = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
   const THEMES = ["arctic", "sunset", "emerald", "midnight"];
-  const VIEWS = ["calendar", "focus", "dashboard", "checklist"];
+  const VIEWS = ["calendar", "lessons", "focus", "dashboard", "checklist"];
   const EXAM_STATUSES = ["Da Iniziare", "In Corso", "Pronto", "Superato", "Rimandato"];
   const LS_THEME_FAST = "rm_theme_fast";
   // Campi che seguono l'utente su tutti i dispositivi; gli altri restano locali (vista aperta, timer...)
-  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify"];
+  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify", "lessonProgress"];
+  const LESSON_INDEX = Array.isArray(window.LESSON_INDEX) ? window.LESSON_INDEX : [];
+  const LESSON_BY_ID = new Map(LESSON_INDEX.map(l => [l.id, l]));
 
   const DEFAULT_SETTINGS = Object.freeze({ maxHours: 8, lessonDayMax: 5, dayStart: "09:00", dayEnd: "21:00" });
 
@@ -2659,6 +3503,8 @@ window.SpotifyController = (() => {
       ambientVolume: 35,
       lastOpened: "",
       dismissedMissed: "",
+      lessonProgress: {},
+      lessonScroll: {},
       meta: { updatedAt: 0 }
     };
   }
@@ -2685,6 +3531,8 @@ window.SpotifyController = (() => {
       hours: U.roundQ(hours), done: b.done === true
     };
     if (U.isIso(b.movedFrom)) out.movedFrom = b.movedFrom;
+    const ls = normalizeLessonIds(b.lessons);
+    if (ls.length) out.lessons = ls;
     if (b.skipped === true) out.skipped = true;
     return out;
   }
@@ -2697,7 +3545,7 @@ window.SpotifyController = (() => {
     return template.map(t => {
       const raw = rawByDate.get(t.date);
       const src = raw && Array.isArray(raw.blocks) ? raw : t;
-      const blocks = src.blocks.map(b => normalizeBlock(b, seen)).filter(Boolean);
+      const blocks = src.blocks.map(b => normalizeBlock(remapCdm(b, t.date), seen)).filter(Boolean);
       P.sortBlocks(blocks);
       const day = { date: t.date, tipo: t.tipo, blocks, note: typeof src.note === "string" ? src.note.slice(0, 4000) : (t.note || "") };
       if (raw && raw.excluded === true) {
@@ -2706,6 +3554,21 @@ window.SpotifyController = (() => {
       }
       return day;
     });
+  }
+
+  const LESSON_ID_RE = /^[a-z0-9-]{2,40}$/;
+  function normalizeLessonIds(v) {
+    if (!Array.isArray(v)) return [];
+    return [...new Set(v.filter(x => typeof x === "string" && LESSON_ID_RE.test(x)))].slice(0, 6);
+  }
+  /** Allinea i vecchi blocchi CdM generici al programma Strozzi (idempotente). */
+  function remapCdm(b, date) {
+    if (!isObj(b) || b.subject !== "CdM" || typeof b.title !== "string") return b;
+    const base = P.cleanTitle(b.title);
+    const suffix = b.title.slice(base.length); // " (parte 1/2)" se presente
+    const hit = (window.CDM_REMAP || {})[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${base}`] || (window.CDM_REMAP || {})[`${date}|${base}`];
+    if (!hit) return b;
+    return { ...b, title: hit.title + suffix, lessons: hit.lessons };
   }
 
   function normalizeChecklist(raw) {
@@ -2737,7 +3600,8 @@ window.SpotifyController = (() => {
       title: String(i.title ?? "Sessione di studio").slice(0, 200),
       hours: U.roundQ(clampNum(i.hours, 0, 24, 0)),
       origDate: U.isIso(i.origDate) ? i.origDate : CFG.SESSION_START,
-      deadline: U.isIso(i.deadline) ? i.deadline : U.addDays(CFG.SESSION_END, 1)
+      deadline: U.isIso(i.deadline) ? i.deadline : U.addDays(CFG.SESSION_END, 1),
+      lessons: normalizeLessonIds(i.lessons)
     })).filter(i => i.hours > 0);
   }
 
@@ -2791,6 +3655,14 @@ window.SpotifyController = (() => {
     s.ambientVolume = Math.round(clampNum(raw.ambientVolume, 0, 100, 35));
     s.lastOpened = U.isIso(raw.lastOpened) ? raw.lastOpened : "";
     s.dismissedMissed = typeof raw.dismissedMissed === "string" ? raw.dismissedMissed : "";
+    s.lessonProgress = {};
+    if (isObj(raw.lessonProgress)) for (const [id, v] of Object.entries(raw.lessonProgress)) {
+      if (LESSON_ID_RE.test(id) && isObj(v)) s.lessonProgress[id] = { read: v.read === true, at: Number.isFinite(v.at) ? v.at : 0 };
+    }
+    s.lessonScroll = {};
+    if (isObj(raw.lessonScroll)) for (const [id, v] of Object.entries(raw.lessonScroll)) {
+      if (LESSON_ID_RE.test(id) && Number.isFinite(v)) s.lessonScroll[id] = Math.min(1, Math.max(0, v));
+    }
     s.meta = { updatedAt: Number.isFinite(raw.meta?.updatedAt) ? raw.meta.updatedAt : 0 };
     return s;
   }
@@ -2992,6 +3864,7 @@ window.SpotifyController = (() => {
     updateNavSlider();
     if (viewName === "dashboard") renderDashboard();
     if (viewName === "checklist") renderChecklistAndExams();
+    if (viewName === "lessons") renderLibrary();
     if (viewName === "calendar") { renderCalendarGrid(); renderDayDetail(); }
   }
 
@@ -3509,7 +4382,7 @@ window.SpotifyController = (() => {
     const remaining = U.roundQ(b.hours - doneH);
     if (doneH > 0) {
       const s = U.parseHM(b.start);
-      day.blocks.push({ uid: U.uid(), start: b.start, end: U.fmtHM(s + Math.round(doneH * 60)), subject: b.subject, title: P.cleanTitle(b.title) + " (svolto in parte)", hours: doneH, done: true });
+      day.blocks.push({ uid: U.uid(), start: b.start, end: U.fmtHM(s + Math.round(doneH * 60)), subject: b.subject, title: P.cleanTitle(b.title) + " (svolto in parte)", hours: doneH, done: true, ...(b.lessons ? { lessons: b.lessons.slice() } : {}) });
       P.sortBlocks(day.blocks);
     }
     const days = currentDays();
@@ -3619,7 +4492,7 @@ window.SpotifyController = (() => {
     const hours = Math.min(it.hours, (best[1] - best[0]) / 60, 4);
     closeModal("backlogModal");
     pendingBacklogUid = uid;
-    openBlockModal(null, { start: U.fmtHM(best[0]), end: U.fmtHM(best[0] + Math.round(hours * 60)), subject: it.subject, hours, title: it.title });
+    openBlockModal(null, { start: U.fmtHM(best[0]), end: U.fmtHM(best[0] + Math.round(hours * 60)), subject: it.subject, hours, title: it.title, lessons: it.lessons });
   }
 
   // ==========================================================================
@@ -3701,6 +4574,7 @@ window.SpotifyController = (() => {
       const meta = DATA.subjectMeta[b.subject] || { color: "#475569", soft: "rgba(100,116,139,0.16)", border: "rgba(100,116,139,0.35)" };
       const liveNow = isToday && !day.excluded && nowMin >= U.parseHM(b.start) && nowMin < U.parseHM(b.end);
       const canResched = P.isStudy(b) && !b.done;
+      const blockLessons = lessonsForBlock(b);
       return `<div class="block-item ${b.done ? "done" : ""} ${liveNow ? "live-now" : ""}">
           <button class="check-orb ${b.done ? "checked" : ""}" data-act="toggle-done" data-uid="${esc(b.uid)}" title="Segna completato" aria-label="Segna completato">${b.done ? "✓" : ""}</button>
           <div class="block-body">
@@ -3712,6 +4586,7 @@ window.SpotifyController = (() => {
               ${liveNow ? `<span class="live-badge" style="padding:2px 7px;font-size:10px;">IN CORSO</span>` : ""}
             </div>
             <div class="block-title">${esc(b.title)}</div>
+            ${blockLessons.length ? `<button class="study-link" data-act="study" data-uid="${esc(b.uid)}">📖 Studia: ${esc(blockLessons.map(l => l.code || l.short || l.title).join(" · "))}</button>` : ""}
           </div>
           <div class="block-actions">
             ${canResched ? `<button class="mini-btn" data-act="resched" data-uid="${esc(b.uid)}" title="Non riesco a farlo: ripianifica">↻</button>` : ""}
@@ -3760,6 +4635,7 @@ window.SpotifyController = (() => {
     document.getElementById("bmSubj").value = v.subject;
     document.getElementById("bmHours").value = String(v.hours);
     document.getElementById("bmTitle").value = v.title;
+    fillLessonSelect(v.subject, Array.isArray(v.lessons) && v.lessons.length ? v.lessons[0] : "");
     hoursTouched = !!b; // in modifica rispetto le ore esistenti
     hideErr("bmError");
     openModal("blockModal");
@@ -3779,13 +4655,20 @@ window.SpotifyController = (() => {
     if (hours > (e - s) / 60 + 1e-9) { showErr("bmError", `Le ore (${U.fmtH(hours)}) superano la durata del blocco (${U.fmtH((e - s) / 60)} h).`); return; }
     const title = document.getElementById("bmTitle").value.trim().slice(0, 200) || "Sessione di studio";
     const overlap = day.blocks.find(x => x.uid !== editingUid && U.parseHM(x.start) < e && U.parseHM(x.end) > s);
+    const lessonSel = document.getElementById("bmLesson").value;
+    const pickedLessons = LESSON_BY_ID.has(lessonSel) ? [lessonSel] : null;
 
     if (editingUid) {
       const b = findBlock(day, editingUid);
       if (!b) { closeModal("blockModal"); return; }
+      const keepOrder = pickedLessons && Array.isArray(b.lessons) && b.lessons[0] === lessonSel ? b.lessons : pickedLessons;
       Object.assign(b, { start: U.fmtHM(s), end: U.fmtHM(e), subject, hours: U.roundQ(hours), title });
+      if (keepOrder) b.lessons = keepOrder;
+      else if (lessonSel === "none") delete b.lessons;
     } else {
-      day.blocks.push({ uid: U.uid(), start: U.fmtHM(s), end: U.fmtHM(e), subject, hours: U.roundQ(hours), title, done: false });
+      const nb = { uid: U.uid(), start: U.fmtHM(s), end: U.fmtHM(e), subject, hours: U.roundQ(hours), title, done: false };
+      if (pickedLessons) nb.lessons = pickedLessons;
+      day.blocks.push(nb);
       if (pendingBacklogUid) {
         const bl = currentBacklog();
         const it = bl.find(i => i.uid === pendingBacklogUid);
@@ -3847,6 +4730,12 @@ window.SpotifyController = (() => {
     document.getElementById("pomoRingWrap").classList.toggle("running", pm().running);
     document.getElementById("btnPomoToggle").textContent = pm().running ? "⏸ Pausa" : (pm().phase === "focus" ? "▶ Avvia Focus" : "▶ Avvia Pausa");
     document.querySelectorAll(".pomo-preset").forEach(b => b.classList.toggle("g-btn-primary", Number(b.dataset.f) === pm().focusMin && Number(b.dataset.b) === pm().breakMin));
+    const sd = document.getElementById("studyPomoDigits");
+    if (sd) {
+      sd.textContent = digits.textContent;
+      document.getElementById("studyPomoPhase").textContent = pm().phase === "focus" ? "Focus" : "Pausa";
+      document.getElementById("studyPomoBtn").textContent = pm().running ? "⏸" : "▶";
+    }
     if (pm().running) document.title = `${digits.textContent} · ${pm().phase === "focus" ? "Focus" : "Pausa"} — Roadmap`;
     else document.title = "Roadmap Sessione Invernale 2026/27 — GlassPro";
   }
@@ -4248,6 +5137,268 @@ window.SpotifyController = (() => {
   }
 
   // ==========================================================================
+  // LEZIONI: libreria, collegamento ai blocchi, modalità studio
+  // ==========================================================================
+  const SUBJECT_ORDER = ["CdM", "FMM", "FPCAD - Teoria", "FPCAD - CAD", "Inglese", "SLP"];
+  const lessonsOf = subject => LESSON_INDEX.filter(l => l.subject === subject).sort((a, b) => a.order - b.order);
+
+  function fillLessonSelect(subject, selected) {
+    const sel = document.getElementById("bmLesson");
+    if (!sel) return;
+    const list = lessonsOf(subject);
+    sel.innerHTML = `<option value="">— automatica —</option><option value="none">Nessuna lezione</option>` +
+      list.map(l => `<option value="${esc(l.id)}" ${l.id === selected ? "selected" : ""}>${esc(l.title)}</option>`).join("");
+    sel.disabled = list.length === 0;
+  }
+
+  /** Lezioni di un blocco: quelle salvate, altrimenti indovinate dalle parole chiave del titolo. */
+  function lessonsForBlock(b) {
+    if (!b) return [];
+    if (Array.isArray(b.lessons) && b.lessons.length) return b.lessons.map(id => LESSON_BY_ID.get(id)).filter(Boolean);
+    if (!P.isStudy(b)) return [];
+    const t = String(b.title).toLowerCase();
+    const scored = lessonsOf(b.subject)
+      .map(l => ({ l, s: (l.keywords || []).reduce((acc, k) => acc + (k && t.includes(k) ? 1 : 0), 0) }))
+      .filter(x => x.s > 0)
+      .sort((a, c) => c.s - a.s);
+    return scored.slice(0, 2).map(x => x.l);
+  }
+
+  function renderLibrary() {
+    const wrap = document.getElementById("lessonLibrary");
+    if (!wrap) return;
+    if (!LESSON_INDEX.length) { wrap.innerHTML = `<div class="hint">Nessuna lezione disponibile in questa versione.</div>`; return; }
+    const subjects = SUBJECT_ORDER.filter(s => lessonsOf(s).length);
+    wrap.innerHTML = subjects.map(s => {
+      const meta = DATA.subjectMeta[s] || { color: "#475569", soft: "rgba(100,116,139,.16)", border: "transparent" };
+      const list = lessonsOf(s);
+      const read = list.filter(l => appState.lessonProgress[l.id]?.read).length;
+      return `<div class="glass glass-interactive panel-pad mb-12">
+        <div class="panel-head"><div><h3 class="panel-title">${esc((meta.full || s))}</h3><div class="panel-sub">${read}/${list.length} lezioni studiate</div></div>
+        <div class="live-progress-wrap" style="width:160px;"><div class="live-progress-fill" style="width:${list.length ? (read / list.length) * 100 : 0}%;"></div></div></div>
+        <div class="lesson-grid">${list.map(l => {
+          const done = appState.lessonProgress[l.id]?.read;
+          return `<button class="lesson-card ${done ? "read" : ""}" data-open-lesson="${esc(l.id)}" style="--lc:${meta.color};">
+            <span class="lesson-code">${esc(l.code || "")}</span>
+            <span class="lesson-title">${esc(l.title)}</span>
+            <span class="lesson-meta">${done ? "✓ studiata" : esc(l.pages || "")}</span>
+          </button>`;
+        }).join("")}</div></div>`;
+    }).join("");
+  }
+
+  // --- Modalità studio ---
+  const study = { open: false, lessons: [], idx: 0, blockRef: null, prevEmbed: null, scrollTimer: null, spTimer: null };
+
+  function openStudyForBlock(uid) {
+    const day = getDay(appState.selectedDate), b = findBlock(day, uid);
+    const ls = lessonsForBlock(b);
+    if (!b) return;
+    if (!ls.length) {
+      const any = lessonsOf(b.subject);
+      if (!any.length) { showToast(`Per ${b.subject} non ci sono ancora lezioni nell'app.`, "info"); return; }
+      showToast("Nessuna lezione collegata a questo blocco: scegli dalla libreria (o collegala con ✎).", "info");
+      switchView("lessons");
+      return;
+    }
+    openStudy(ls.map(l => l.id), { date: day.date, uid: b.uid });
+  }
+
+  function openStudy(ids, blockRef = null, startIdx = 0) {
+    const list = ids.map(id => LESSON_BY_ID.get(id)).filter(Boolean);
+    if (!list.length) return;
+    study.lessons = list;
+    study.idx = Math.min(Math.max(0, startIdx), list.length - 1);
+    study.blockRef = blockRef;
+    const ov = document.getElementById("studyOverlay");
+    if (!study.open) {
+      study.open = true;
+      ov.hidden = false;
+      document.body.classList.add("studying");
+      try { history.pushState({ rmStudy: 1 }, ""); } catch (e) { /* history non disponibile */ }
+      mountStudyPlayer();
+    }
+    renderStudyTabs();
+    loadStudyLesson();
+    renderStudyBar();
+  }
+
+  function closeStudy(fromPop = false) {
+    if (!study.open) return;
+    saveStudyScroll();
+    study.open = false;
+    document.getElementById("studyOverlay").hidden = true;
+    document.body.classList.remove("studying");
+    unmountStudyPlayer();
+    if (!fromPop && history.state && history.state.rmStudy) { try { history.back(); } catch (e) { /* ignore */ } }
+    renderCalendarGrid(); renderDayDetail();
+    if (appState.activeView === "lessons") renderLibrary();
+  }
+
+  function renderStudyTabs() {
+    const tabs = document.getElementById("studyTabs");
+    tabs.innerHTML = study.lessons.length > 1
+      ? study.lessons.map((l, i) => `<button class="g-btn ${i === study.idx ? "g-btn-primary" : ""}" data-study-tab="${i}">${esc(l.code || "")} ${esc(l.short || l.title)}</button>`).join("")
+      : "";
+  }
+
+  async function loadStudyLesson() {
+    const meta = study.lessons[study.idx];
+    const art = document.getElementById("studyContent");
+    const scroller = document.getElementById("studyScroll");
+    document.getElementById("studyTitle").textContent = meta.title;
+    document.getElementById("studySub").textContent = [DATA.subjectMeta[meta.subject]?.full || meta.subject, meta.pages].filter(Boolean).join(" · ");
+    updateReadBtn();
+    art.innerHTML = `<div class="hint" style="padding:30px;text-align:center;">Caricamento lezione…</div>`;
+    try {
+      const lesson = await window.Lessons.getLesson(meta, window.LESSONS_VERSION);
+      if (study.lessons[study.idx] !== meta) return; // l'utente ha cambiato scheda nel frattempo
+      art.innerHTML = window.Lessons.render(lesson.md);
+      buildToc(art);
+      const pos = appState.lessonScroll[meta.id];
+      requestAnimationFrame(() => { scroller.scrollTop = pos ? pos * (scroller.scrollHeight - scroller.clientHeight) : 0; });
+      window.Lessons.typeset(art).then(() => {
+        if (pos) scroller.scrollTop = pos * (scroller.scrollHeight - scroller.clientHeight);
+      });
+    } catch (e) {
+      art.innerHTML = `<div class="protocol-alert"><strong>Lezione non disponibile:</strong> ${esc(e.message)}</div>`;
+    }
+  }
+
+  function buildToc(art) {
+    const sel = document.getElementById("studyToc");
+    const hs = [...art.querySelectorAll("h2, h3")];
+    sel.innerHTML = `<option value="">Indice…</option>` + hs.map(h => `<option value="${esc(h.id)}">${h.tagName === "H3" ? "  · " : ""}${esc(h.textContent.slice(0, 70))}</option>`).join("");
+    sel.disabled = hs.length === 0;
+  }
+
+  function saveStudyScroll() {
+    const meta = study.lessons[study.idx];
+    const sc = document.getElementById("studyScroll");
+    if (!meta || !sc) return;
+    const max = sc.scrollHeight - sc.clientHeight;
+    appState.lessonScroll[meta.id] = max > 0 ? Math.round((sc.scrollTop / max) * 1000) / 1000 : 0;
+    S.setItem(CFG.LS_STATE, JSON.stringify(appState)); // locale: non serve sincronizzare la posizione
+  }
+
+  function updateReadBtn() {
+    const meta = study.lessons[study.idx];
+    const btn = document.getElementById("studyReadBtn");
+    if (!meta || !btn) return;
+    const read = !!appState.lessonProgress[meta.id]?.read;
+    btn.textContent = read ? "✓ Studiata" : "Segna come studiata";
+    btn.classList.toggle("g-btn-primary", read);
+  }
+
+  function toggleLessonRead() {
+    const meta = study.lessons[study.idx];
+    if (!meta) return;
+    const cur = appState.lessonProgress[meta.id];
+    appState.lessonProgress[meta.id] = { read: !(cur && cur.read), at: Date.now() };
+    saveState();
+    updateReadBtn();
+    if (appState.lessonProgress[meta.id].read) showToast("Lezione segnata come studiata.", "ok");
+  }
+
+  function studyBlock() {
+    if (!study.blockRef) return null;
+    return findBlock(getDay(study.blockRef.date), study.blockRef.uid);
+  }
+
+  function renderStudyBar() {
+    const b = studyBlock();
+    const btn = document.getElementById("studyBlockBtn");
+    if (btn) {
+      btn.classList.toggle("hidden", !b);
+      if (b) { btn.textContent = b.done ? "✓ Blocco completato" : `Completa blocco (${U.fmtH(b.hours)} h)`; btn.classList.toggle("g-btn-primary", b.done); }
+    }
+    renderPomo();
+  }
+
+  function toggleStudyBlock() {
+    const b = studyBlock();
+    if (!b) return;
+    const prevSel = appState.selectedDate;
+    appState.selectedDate = study.blockRef.date;
+    toggleBlockDone(b.uid);
+    appState.selectedDate = prevSel;
+    renderStudyBar();
+  }
+
+  // Player: con l'API Spotify collegata mostro i comandi; altrimenti un player compatto.
+  function mountStudyPlayer() {
+    const box = document.getElementById("studyPlayer");
+    const st = window.SpotifyController.getState();
+    if (st.connected) {
+      box.innerHTML = `<div class="study-sp"><button class="mini-btn" data-sp-cmd="prev">⏮</button><button class="mini-btn" data-sp-cmd="toggle" id="studySpPlay">▶</button><button class="mini-btn" data-sp-cmd="next">⏭</button><span id="studySpTrack" class="study-sp-track">—</span></div>`;
+      const upd = () => {
+        const s = window.SpotifyController.getState();
+        const p = document.getElementById("studySpPlay"), t = document.getElementById("studySpTrack");
+        if (p) p.textContent = s.isPlaying ? "⏸" : "▶";
+        if (t) t.textContent = s.trackName ? `${s.trackName} — ${s.artistName}` : "—";
+      };
+      upd();
+      study.spTimer = setInterval(upd, 2000);
+      return;
+    }
+    const main = document.getElementById("spEmbedFrame");
+    const src = main && /^https:\/\/open\.spotify\.com\/embed\//.test(main.src) ? main.src : (spotifyPresets()[0]?.embed || "");
+    if (!src) { box.innerHTML = ""; return; }
+    // Un solo player alla volta: fermo quello della scheda Focus e uso quello compatto
+    study.prevEmbed = main ? main.src : null;
+    if (main) main.src = "about:blank";
+    const f = document.createElement("iframe");
+    f.title = "Player Spotify compatto";
+    f.src = src;
+    f.allow = "autoplay; clipboard-write; encrypted-media";
+    f.loading = "lazy";
+    f.className = "study-sp-frame";
+    box.textContent = "";
+    box.appendChild(f);
+  }
+
+  function unmountStudyPlayer() {
+    clearInterval(study.spTimer); study.spTimer = null;
+    const box = document.getElementById("studyPlayer");
+    if (box) box.textContent = "";
+    const main = document.getElementById("spEmbedFrame");
+    if (main && study.prevEmbed) main.src = study.prevEmbed;
+    study.prevEmbed = null;
+  }
+
+  function bindStudyEvents() {
+    document.getElementById("studyScroll")?.addEventListener("scroll", () => {
+      clearTimeout(study.scrollTimer);
+      study.scrollTimer = setTimeout(saveStudyScroll, 600);
+    }, { passive: true });
+    document.getElementById("studyToc")?.addEventListener("change", e => {
+      const id = e.target.value;
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      e.target.value = "";
+    });
+    window.addEventListener("popstate", () => { if (study.open) closeStudy(true); });
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-open-lesson], [data-study-tab], [data-sp-cmd], [data-act=study]");
+      if (!t) return;
+      if (t.dataset.openLesson) { openStudy([t.dataset.openLesson]); return; }
+      if (t.dataset.studyTab !== undefined) {
+        saveStudyScroll();
+        study.idx = Number(t.dataset.studyTab) || 0;
+        renderStudyTabs(); loadStudyLesson();
+        return;
+      }
+      if (t.dataset.spCmd) {
+        const c = window.SpotifyController;
+        if (t.dataset.spCmd === "toggle") c.togglePlay(); else if (t.dataset.spCmd === "next") c.nextTrack(); else c.prevTrack();
+        return;
+      }
+      if (t.dataset.act === "study") openStudyForBlock(t.dataset.uid);
+    });
+  }
+
+  // ==========================================================================
   // RENDER GLOBALE + API PUBBLICA
   // ==========================================================================
   function renderAll() {
@@ -4263,6 +5414,7 @@ window.SpotifyController = (() => {
     renderDayDetail();
     renderBanner();
     renderChecklistAndExams();
+    renderLibrary();
     if (appState.activeView === "dashboard") renderDashboard();
     renderPomo();
     renderSyncStatus();
@@ -4271,7 +5423,7 @@ window.SpotifyController = (() => {
 
   let connectBusy = false;
   window.RM = {
-    switchView, setPlan, undo, openSettings, saveSettings, saveMyPlaylist,
+    switchView, setPlan, undo, closeStudy: () => closeStudy(), toggleLessonRead, toggleStudyBlock, openSettings, saveSettings, saveMyPlaylist,
     openBlockModal, saveBlockModal, closeModal, confirmReschedule, openExcludeModal, confirmExclude,
     setPomoPreset, togglePomo, resetPomo, skipPomoPhase, setAmbientSound,
     toggleNotifications, exportICS, exportJSON, resetAll,
@@ -4329,6 +5481,7 @@ window.SpotifyController = (() => {
   // BOOT
   // ==========================================================================
   function bindEvents() {
+    bindStudyEvents();
     document.querySelectorAll(".theme-dot").forEach(dot => dot.addEventListener("click", () => {
       if (!THEMES.includes(dot.dataset.theme)) return;
       appState.theme = dot.dataset.theme;
@@ -4364,6 +5517,7 @@ window.SpotifyController = (() => {
     document.getElementById("spVolumeSlider")?.addEventListener("change", e => window.SpotifyController.setVolume(Number(e.target.value)));
 
     ["bmStart", "bmEnd", "bmSubj"].forEach(id => document.getElementById(id)?.addEventListener("change", autoHours));
+    document.getElementById("bmSubj")?.addEventListener("change", e => fillLessonSelect(e.target.value, document.getElementById("bmLesson").value));
     document.getElementById("bmHours")?.addEventListener("input", () => { hoursTouched = true; });
 
     // Calendario: click e tastiera
@@ -4414,7 +5568,10 @@ window.SpotifyController = (() => {
 
     document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      if (e.key !== "Escape") return;
+      const openModals = document.querySelectorAll(".modal-backdrop.open");
+      if (openModals.length) openModals.forEach(m => m.classList.remove("open"));
+      else if (study.open) closeStudy();
     });
     window.addEventListener("resize", updateNavSlider);
 

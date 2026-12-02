@@ -5,7 +5,7 @@ App di organizzazione dello studio (un solo file, `index.html`), pubblicata con 
 ## Pubblicazione (una volta sola)
 
 1. Crea un repository su GitHub (es. `roadmap-sessione`). Può essere pubblico o privato, ma con un account gratuito Pages funziona solo sui repo pubblici.
-2. Carica `index.html` e questo `README.md` nella radice del repository.
+2. Carica `index.html`, questo `README.md` e la **cartella `lezioni/`** nella radice del repository (da PC: trascina la cartella intera nella pagina "Upload files", GitHub conserva la struttura).
 3. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
 4. Dopo 1–2 minuti l'app è online su `https://<tuo-utente>.github.io/roadmap-sessione/`.
    Su telefono e tablet aprila e usa "Aggiungi a schermata Home".
@@ -28,3 +28,17 @@ Per averli uguali ovunque:
 
 - **🎵 Player**: funziona subito, anche con Spotify Free. La tua playlist si imposta da ⚙ → "La mia playlist di studio", oppure scrivendola in `MY_STUDY_PLAYLIST` all'inizio dello script.
 - **⚡ Controllo API** (Premium): nella Spotify Developer Dashboard aggiungi come Redirect URI l'indirizzo esatto della pagina GitHub Pages (l'app te lo mostra e lo copia).
+
+## Lezioni
+
+Le lezioni stanno in `lezioni/<materia>.js` (per ora `cdm.js`). L'app le carica solo quando apri una lezione, quindi `index.html` resta leggero.
+Per aggiornare una materia basta sostituire il suo file nella cartella `lezioni/`. Se manca, l'app lo segnala con un messaggio, senza bloccarsi.
+
+Struttura del repository:
+
+```
+index.html
+README.md
+lezioni/
+  cdm.js
+```
