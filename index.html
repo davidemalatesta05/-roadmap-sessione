@@ -2241,8 +2241,8 @@ window.CDM_REMAP = (() => {
   add("2026-12-07", "Esercizi completi su alberi (N-T-Mf-Mt + verifiche statiche/fatica)", "E · Esercizi di fatica 10.1, 10.2, 10.4, 10.6", ["cdm-e"]);
   add("2026-12-08", "Esercizi su alberi e verifiche combinate (Immacolata)", "F · Effetto intaglio §1–4: tre tensioni, αk, ηk, βk", ["cdm-f"]);
   add("2026-12-09", "Recupero cuscinetti volventi (durata L10, carico equivalente P) + esercizi", "F · Intaglio §5–9: forme astratte, organi, sovrapposizione + es. 9.4", ["cdm-f"]);
-  add("2026-12-10", "Recupero ruote dentate (geometria, forze, Lewis / Hertz)", "G · Tensione ideale: teorie del collasso statiche", ["cdm-g"]);
-  add("2026-12-11", "Esercizi ruote dentate + alberi con ingranaggi", "G · Tensione ideale affaticante, formule + es. 6.1–6.7", ["cdm-g"]);
+  add("2026-12-10", "Recupero ruote dentate (geometria, forze, Lewis / Hertz)", "G · Tensione ideale: teorie del collasso statiche + es. 6.1, 6.2", ["cdm-g"]);
+  add("2026-12-11", "Esercizi ruote dentate + alberi con ingranaggi", "G · Tensione ideale affaticante, esempi §4–5 + es. 6.3–6.7", ["cdm-g"]);
   add("2026-12-12", "Recupero collegamenti bullonati e saldati + esercizi", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", ["cdm-i", "cdm-l"]);
   add("2026-12-14", "Chiusura ultimi argomenti arretrati (molle, linguette, chiavette)", "M · Alberi di trasmissione: schemi, perni, deformazione", ["cdm-m"]);
   add("2026-12-14", "Esercizi riepilogativi su tutti i componenti", "M · Esercizi alberi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", ["cdm-m"]);
@@ -2467,7 +2467,7 @@ window.FMM_REMAP = (() => {
   D.checklist = rest;
 })();
 
-window.LESSONS_VERSION = "4c3cc52661";
+window.LESSONS_VERSION = "36bb40ce38";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -2972,6 +2972,38 @@ window.LESSON_INDEX = [
   ],
   "days": [
    "2026-12-09"
+  ]
+ },
+ {
+  "id": "cdm-1210",
+  "code": "10/12",
+  "title": "Tensione ideale I — perché serve, i due controlli, Rankine, Guest, Beltrami, von Mises, Westergaard + es. 6.1, 6.2",
+  "short": "Tensione ideale I",
+  "subject": "CdM",
+  "bundle": "cdm-1210",
+  "order": 107.0,
+  "pages": "Strozzi G §1–2.1.1 (PDF 421–432) · 2.1.3 (PDF 439–444) · 2.1.4 fino alla (2.1.4.4) (PDF 445–447) · 2.1.5 (PDF 450–457) · Westergaard (pp. 447–448 libro) · §3 lettura (PDF 477–481) · es. 6.1, 6.2 (PDF 507–509)",
+  "keywords": [
+   "tensione ideale",
+   "tensione equivalente",
+   "teorie del collasso",
+   "massima tensione principale",
+   "rankine",
+   "galileo",
+   "massima tensione tangenziale",
+   "guest",
+   "tresca",
+   "energia di deformazione",
+   "beltrami",
+   "energia di distorsione",
+   "von mises",
+   "westergaard",
+   "stato idrostatico",
+   "flessione e torsione",
+   "cerchi di mohr"
+  ],
+  "days": [
+   "2026-12-10"
   ]
  },
  {
@@ -3567,7 +3599,7 @@ window.LESSON_INDEX = [
   ]
  }
 ];
-window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02", "2026-12-04|CdM": "cdm-1204", "2026-12-05|CdM": "cdm-1205", "2026-12-06|FMM": "fmm-03", "2026-12-07|CdM": "cdm-1207", "2026-12-07|FMM": "fmm-04", "2026-12-08|CdM": "cdm-1208", "2026-12-08|FMM": "fmm-05", "2026-12-09|CdM": "cdm-1209", "2026-12-09|FMM": "fmm-06", "2026-12-10|FMM": "fmm-06b"};
+window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02", "2026-12-04|CdM": "cdm-1204", "2026-12-05|CdM": "cdm-1205", "2026-12-06|FMM": "fmm-03", "2026-12-07|CdM": "cdm-1207", "2026-12-07|FMM": "fmm-04", "2026-12-08|CdM": "cdm-1208", "2026-12-08|FMM": "fmm-05", "2026-12-09|CdM": "cdm-1209", "2026-12-09|FMM": "fmm-06", "2026-12-10|CdM": "cdm-1210", "2026-12-10|FMM": "fmm-06b"};
 
 // ============================================================================
 // PLANNER ADATTIVO — funzioni pure sui giorni del piano (nessun accesso al DOM)
