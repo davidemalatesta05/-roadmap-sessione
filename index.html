@@ -1441,6 +1441,12 @@ body[data-theme="midnight"] .quiz-opt { background: rgba(255,255,255,.07); }
 .quiz-key { flex-shrink: 0; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 900; background: rgba(99,102,241,.15); color: var(--accent-2); }
 @media (max-width: 600px) { .quiz-kpis { grid-template-columns: 1fr; } .quiz-prep-val { font-size: 32px; } }
 
+/* ---------- Figure nelle lezioni e sezioni della libreria ---------- */
+.lesson-sec { margin: 14px 2px 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; opacity: .7; }
+.lesson .lesson-fig { margin: 18px auto; padding: 12px 12px 8px; background: #fff; border-radius: 14px; border: 1px solid rgba(15,23,42,.10); box-shadow: 0 4px 14px rgba(15,23,42,.06); max-width: 760px; }
+.lesson .lesson-fig img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; }
+.lesson .lesson-fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #475569; text-align: center; }
+
 </style>
 </head>
 <body data-theme="arctic">
@@ -2461,7 +2467,7 @@ window.FMM_REMAP = (() => {
   D.checklist = rest;
 })();
 
-window.LESSONS_VERSION = "fbf7ed7dcd";
+window.LESSONS_VERSION = "346d2a96e1";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -2784,6 +2790,31 @@ window.LESSON_INDEX = [
   ]
  },
  {
+  "id": "cdm-1203",
+  "code": "3/12",
+  "title": "Tensioni nei corpi trabeiformi e strutture in campo elastoplastico (A §7, §10)",
+  "short": "Cerniera plastica",
+  "subject": "CdM",
+  "bundle": "cdm-1203",
+  "order": 101.0,
+  "pages": "Strozzi A §7.2–7.3 (PDF 61–64) · §10 (PDF 99–125) · es. 10.3.1, 10.3.7",
+  "keywords": [
+   "disco",
+   "albero",
+   "torsione",
+   "montacarichi",
+   "elastoplastico",
+   "cerniera plastica",
+   "tensioni residue",
+   "tiranti",
+   "iperstatica",
+   "fattore di forma"
+  ],
+  "days": [
+   "2026-12-03"
+  ]
+ },
+ {
   "id": "fmm-01",
   "code": "01",
   "title": "Fondamenti — macchine, primo principio, architettura e manovellismo",
@@ -2814,9 +2845,9 @@ window.LESSON_INDEX = [
   "title": "Cicli termodinamici, diagramma di indicatore e fasatura",
   "short": "Cicli",
   "subject": "FMM",
-  "bundle": "fmm",
+  "bundle": "fmm-02",
   "order": 2.0,
-  "pages": "Fontanesi 22/09 – fine settembre",
+  "pages": "Fontanesi 22/09 – fine settembre · Ferrari cap. cicli",
   "keywords": [
    "otto",
    "diesel",
@@ -2833,6 +2864,9 @@ window.LESSON_INDEX = [
    "miller",
    "atkinson",
    "area di pompaggio"
+  ],
+  "days": [
+   "2026-12-03"
   ]
  },
  {
@@ -3322,6 +3356,7 @@ window.LESSON_INDEX = [
   ]
  }
 ];
+window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02"};
 
 // ============================================================================
 // PLANNER ADATTIVO — funzioni pure sui giorni del piano (nessun accesso al DOM)
@@ -3572,7 +3607,18 @@ window.Lessons = (() => {
   }
 
   // ---------- blocchi ----------
-  function render(md, depth = 0) {
+  // Figure: SVG del pacchetto, mostrate come <img> (data URI) così nessuno script può girare
+  const FIG_RE = /^\s*!\[([^\]]*)\]\(fig:([a-z0-9][a-z0-9._-]{0,60})\)\s*$/;
+  function figureHtml(name, caption, figs) {
+    const svg = figs && Object.prototype.hasOwnProperty.call(figs, name) ? figs[name] : null;
+    if (typeof svg !== "string" || !/^\s*<svg[\s>]/.test(svg)) {
+      return `<div class="figure-note">📊 <strong>Figura non disponibile:</strong> ${inline(caption || name)}</div>`;
+    }
+    const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    return `<figure class="lesson-fig"><img src="${src}" alt="${esc(caption || name)}" loading="lazy" decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+  }
+
+  function render(md, depth = 0, figs = null) {
     if (depth > 6) return ""; // protezione contro annidamenti patologici
     const lines = String(md ?? "").replace(/\r\n?/g, "\n").split("\n");
     const out = [];
@@ -3612,7 +3658,7 @@ window.Lessons = (() => {
         }
         i++;
         const c = CALLOUTS[kind];
-        const inner = render(buf.join("\n"), depth + 1);
+        const inner = render(buf.join("\n"), depth + 1, figs);
         if (kind === "soluzione") {
           out.push(`<details class="callout callout-soluzione"><summary>${c.icon} ${esc(title || "Mostra soluzione")}</summary><div class="callout-body">${inner}</div></details>`);
         } else {
@@ -3631,6 +3677,10 @@ window.Lessons = (() => {
         i++;
         continue;
       }
+
+      // figura dal pacchetto: ![didascalia](fig:nome)
+      m = FIG_RE.exec(line);
+      if (m) { out.push(figureHtml(m[2], m[1].trim(), figs)); i++; continue; }
 
       // riga orizzontale
       if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { out.push("<hr>"); i++; continue; }
@@ -3655,7 +3705,7 @@ window.Lessons = (() => {
       if (/^\s*>/.test(line)) {
         const buf = [];
         while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, ""));
-        out.push(`<blockquote>${render(buf.join("\n"), depth + 1)}</blockquote>`);
+        out.push(`<blockquote>${render(buf.join("\n"), depth + 1, figs)}</blockquote>`);
         continue;
       }
 
@@ -3676,7 +3726,7 @@ window.Lessons = (() => {
 
       // paragrafo
       const buf = [];
-      while (i < lines.length && !isBlank(lines[i]) && !/^\s*(```|:::|#{1,4}\s|>|\|)/.test(lines[i]) && !/^\s*([-*]|\d+[.)])\s+/.test(lines[i])) buf.push(lines[i++].trim());
+      while (i < lines.length && !isBlank(lines[i]) && !/^\s*(```|:::|#{1,4}\s|>|\|)/.test(lines[i]) && !/^\s*([-*]|\d+[.)])\s+/.test(lines[i]) && !FIG_RE.test(lines[i])) buf.push(lines[i++].trim());
       if (buf.length) out.push(`<p>${inline(buf.join(" "))}</p>`);
       else i++; // riga non riconosciuta: evita cicli infiniti
     }
@@ -4749,6 +4799,7 @@ window.SpotifyController = (() => {
     if (U.isIso(b.movedFrom)) out.movedFrom = b.movedFrom;
     const ls = normalizeLessonIds(b.lessons);
     if (ls.length) out.lessons = ls;
+    if (b.lessonsManual === true) out.lessonsManual = true;
     if (b.skipped === true) out.skipped = true;
     return out;
   }
@@ -4761,7 +4812,7 @@ window.SpotifyController = (() => {
     return template.map(t => {
       const raw = rawByDate.get(t.date);
       const src = raw && Array.isArray(raw.blocks) ? raw : t;
-      const blocks = src.blocks.map(b => normalizeBlock(remapCdm(b, t.date), seen)).filter(Boolean);
+      const blocks = src.blocks.map(b => normalizeBlock(attachDayLesson(remapCdm(b, t.date), t.date), seen)).filter(Boolean);
       P.sortBlocks(blocks);
       const day = { date: t.date, tipo: t.tipo, blocks, note: typeof src.note === "string" ? src.note.slice(0, 4000) : (t.note || "") };
       if (raw && raw.excluded === true) {
@@ -4787,6 +4838,20 @@ window.SpotifyController = (() => {
     const hit = map[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${base}`] || map[`${date}|${base}`];
     if (!hit) return b;
     return { ...b, title: hit.title + suffix, lessons: hit.lessons };
+  }
+
+  /**
+   * Mette per prima la "lezione del giorno" (una per materia e per data originale del blocco).
+   * Idempotente; non tocca i blocchi a cui l'utente ha scelto la lezione a mano.
+   */
+  function attachDayLesson(b, date) {
+    if (!isObj(b) || b.lessonsManual === true || typeof b.subject !== "string") return b;
+    const map = window.RM_DAY_LESSONS;
+    if (!isObj(map)) return b;
+    const id = map[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${b.subject}`];
+    if (typeof id !== "string" || !LESSON_BY_ID.has(id)) return b;
+    const prev = Array.isArray(b.lessons) ? b.lessons.filter(x => x !== id) : [];
+    return { ...b, lessons: [id, ...prev].slice(0, 6) };
   }
 
   function normalizeChecklist(raw) {
@@ -5900,8 +5965,9 @@ window.SpotifyController = (() => {
       if (!b) { closeModal("blockModal"); return; }
       const keepOrder = pickedLessons && Array.isArray(b.lessons) && b.lessons[0] === lessonSel ? b.lessons : pickedLessons;
       Object.assign(b, { start: U.fmtHM(s), end: U.fmtHM(e), subject, hours: U.roundQ(hours), title });
-      if (keepOrder) b.lessons = keepOrder;
-      else if (lessonSel === "none") delete b.lessons;
+      if (keepOrder) { if (!(Array.isArray(b.lessons) && b.lessons[0] === lessonSel)) b.lessonsManual = true; b.lessons = keepOrder; }
+      else if (lessonSel === "none") { delete b.lessons; b.lessonsManual = true; }
+      else if (lessonSel === "") delete b.lessonsManual;
     } else {
       const nb = { uid: U.uid(), start: U.fmtHM(s), end: U.fmtHM(e), subject, hours: U.roundQ(hours), title, done: false };
       if (pickedLessons) nb.lessons = pickedLessons;
@@ -6413,14 +6479,21 @@ window.SpotifyController = (() => {
       return `<div class="glass glass-interactive panel-pad mb-12">
         <div class="panel-head"><div><h3 class="panel-title">${esc((meta.full || s))}</h3><div class="panel-sub">${read}/${list.length} lezioni studiate</div></div>
         <div class="live-progress-wrap" style="width:160px;"><div class="live-progress-fill" style="width:${list.length ? (read / list.length) * 100 : 0}%;"></div></div></div>
-        <div class="lesson-grid">${list.map(l => {
-          const done = appState.lessonProgress[l.id]?.read;
-          return `<button class="lesson-card ${done ? "read" : ""}" data-open-lesson="${esc(l.id)}" style="--lc:${meta.color};">
-            <span class="lesson-code">${esc(l.code || "")}</span>
+        ${(() => {
+          const card = l => {
+            const done = appState.lessonProgress[l.id]?.read;
+            const code = Array.isArray(l.days) && l.days.length ? U.dm(l.days[0]) : (l.code || "");
+            return `<button class="lesson-card ${done ? "read" : ""}" data-open-lesson="${esc(l.id)}" style="--lc:${meta.color};">
+            <span class="lesson-code">${esc(code)}</span>
             <span class="lesson-title">${esc(l.title)}</span>
             <span class="lesson-meta">${done ? "✓ studiata" : esc(l.pages || "")}</span>
           </button>`;
-        }).join("")}</div></div>`;
+          };
+          const daily = list.filter(l => Array.isArray(l.days) && l.days.length).sort((a, c) => a.days[0].localeCompare(c.days[0]));
+          const other = list.filter(l => !(Array.isArray(l.days) && l.days.length));
+          return (daily.length ? `<div class="lesson-sec">📅 Lezioni del giorno</div><div class="lesson-grid">${daily.map(card).join("")}</div>` : "")
+            + (other.length ? `${daily.length ? `<div class="lesson-sec">📚 Schede di capitolo e ripasso</div>` : ""}<div class="lesson-grid">${other.map(card).join("")}</div>` : "");
+        })()}</div>`;
     }).join("");
   }
 
@@ -6492,7 +6565,7 @@ window.SpotifyController = (() => {
     try {
       const lesson = await window.Lessons.getLesson(meta, window.LESSONS_VERSION);
       if (study.lessons[study.idx] !== meta) return; // l'utente ha cambiato scheda nel frattempo
-      art.innerHTML = window.Lessons.render(lesson.md);
+      art.innerHTML = window.Lessons.render(lesson.md, 0, lesson.figs || null);
       buildToc(art);
       const pos = appState.lessonScroll[meta.id];
       requestAnimationFrame(() => { scroller.scrollTop = pos ? pos * (scroller.scrollHeight - scroller.clientHeight) : 0; });
