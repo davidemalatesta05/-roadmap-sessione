@@ -1447,6 +1447,16 @@ body[data-theme="midnight"] .quiz-opt { background: rgba(255,255,255,.07); }
 .lesson .lesson-fig img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; }
 .lesson .lesson-fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #475569; text-align: center; }
 
+/* --- Link interni tra lezioni e callout del nuovo formato --- */
+.lesson a.lesson-link { color: var(--accent, #2563eb); font-weight: 600; text-decoration: none; border-bottom: 1.5px dashed currentColor; padding: 0 1px; border-radius: 3px; }
+.lesson a.lesson-link:hover, .lesson a.lesson-link:focus-visible { background: rgba(37,99,235,.10); outline: none; }
+.lesson .callout-traccia { border-color: rgba(100,116,139,.55); background: rgba(100,116,139,.08); font-style: italic; }
+.lesson .callout-traccia .callout-title { font-style: normal; }
+.lesson .callout-collegamenti { border-color: rgba(37,99,235,.40); background: rgba(37,99,235,.06); }
+.lesson .callout-disegno { border-color: rgba(234,88,12,.40); background: rgba(234,88,12,.06); }
+.lesson .callout-ragionamento { border-color: rgba(124,58,237,.40); background: rgba(124,58,237,.06); }
+body[data-theme="midnight"] .lesson a.lesson-link { color: #93c5fd; }
+
 </style>
 </head>
 <body data-theme="arctic">
@@ -2467,7 +2477,7 @@ window.FMM_REMAP = (() => {
   D.checklist = rest;
 })();
 
-window.LESSONS_VERSION = "5dae964817";
+window.LESSONS_VERSION = "1c0539b03b";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -2797,7 +2807,7 @@ window.LESSON_INDEX = [
   "subject": "CdM",
   "bundle": "cdm-1203",
   "order": 101.0,
-  "pages": "Strozzi A §7.2–7.3 (PDF 61–64) · §10 (PDF 99–125) · es. 10.3.1, 10.3.7",
+  "pages": "Strozzi A §7.2–7.3 (PDF 62–64) · §10 (PDF 99–125) · es. 7.3.1–7.3.3, 10.1.1, 10.3.1, 10.3.3, 10.3.5, 10.3.7, 10.3.8",
   "keywords": [
    "disco",
    "albero",
@@ -2822,7 +2832,7 @@ window.LESSON_INDEX = [
   "subject": "CdM",
   "bundle": "cdm-1204",
   "order": 102.0,
-  "pages": "Strozzi B §1–8 (PDF 127–177) · es. 11.1, 11.8 (+ 11.2, 11.5)",
+  "pages": "Strozzi B §1–8 (PDF 127–177) · es. 3.3.1 (molla), 11.1, 11.2, 11.5, 11.8",
   "keywords": [
    "deformazioni",
    "tensioni",
@@ -3812,6 +3822,7 @@ window.LESSON_INDEX = [
  }
 ];
 window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02", "2026-12-04|CdM": "cdm-1204", "2026-12-05|CdM": "cdm-1205", "2026-12-06|FMM": "fmm-03", "2026-12-07|CdM": "cdm-1207", "2026-12-07|FMM": "fmm-04", "2026-12-08|CdM": "cdm-1208", "2026-12-08|FMM": "fmm-05", "2026-12-09|CdM": "cdm-1209", "2026-12-09|FMM": "fmm-06", "2026-12-10|CdM": "cdm-1210", "2026-12-10|FMM": "fmm-06b", "2026-12-11|CdM": "cdm-1211", "2026-12-12|CdM": "cdm-1212", "2026-12-13|FMM": "fmm-07", "2026-12-14|CdM": "cdm-1214", "2026-12-14|FMM": "fmm-07b", "2026-12-15|CdM": "cdm-1215", "2026-12-15|FMM": "fmm-08", "2026-12-16|CdM": "cdm-1216", "2026-12-16|FMM": "fmm-09"};
+window.RM_DAY_EXTRA = {"2026-12-04|CdM": ["cdm-1203"]};
 
 // ============================================================================
 // PLANNER ADATTIVO — funzioni pure sui giorni del piano (nessun accesso al DOM)
@@ -3974,6 +3985,56 @@ window.Planner = (() => {
     return placeItems(items, ctx);
   }
 
+  const PART_NUM_RE = /\(parte (\d+)\/\d+\)$/;
+  const partNum = t => { const m = PART_NUM_RE.exec(String(t || "")); return m ? Number(m[1]) : 0; };
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+  /**
+   * Rimette in ordine di programma i contenuti dei blocchi futuri di ogni materia in `subjects`.
+   * Gli "slot" (giorno, orario, ore) restano dove sono; si spostano solo i CONTENUTI
+   * (titolo, lezioni, giorno d'origine), ordinati per giorno d'origine e numero di parte.
+   * Si toccano solo blocchi da domani in poi, non fatti e non saltati, e mai oltre
+   * la scadenza (esame) del gruppo: un contenuto non attraversa un esame.
+   * `avoid`: date da non toccare (il giorno da cui un blocco è appena stato tolto:
+   * il suo contenuto non deve rientrarci passando da un altro blocco).
+   * Ritorna il numero di blocchi il cui contenuto è cambiato.
+   */
+  function reorderSubjects(subjects, ctx, avoid = []) {
+    const want = new Set(subjects), skip = new Set(avoid);
+    const groups = new Map();
+    for (const date of ctx.dates) {
+      if (date < ctx.earliest || skip.has(date)) continue;
+      const day = ctx.byDate.get(date);
+      if (!day || day.excluded) continue;
+      for (const b of day.blocks) {
+        if (!isStudy(b) || b.done || b.skipped || !want.has(b.subject)) continue;
+        const key = `${b.subject}|${deadlineFor(ctx.events, b.subject, date, ctx.sessionEnd)}`;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ date, b });
+      }
+    }
+    let changed = 0;
+    for (const slots of groups.values()) {
+      if (slots.length < 2) continue;
+      slots.sort((x, y) => cmp(x.date, y.date) || parseHM(x.b.start) - parseHM(y.b.start));
+      const contents = slots.map((s, i) => ({
+        origin: s.b.movedFrom || s.date, part: partNum(s.b.title), pos: i,
+        title: s.b.title, lessons: s.b.lessons, manual: s.b.lessonsManual === true
+      }));
+      contents.sort((x, y) => cmp(x.origin, y.origin) || x.part - y.part || x.pos - y.pos);
+      contents.forEach((c, i) => {
+        if (c.pos === i) return;
+        const { date, b } = slots[i];
+        b.title = c.title;
+        if (Array.isArray(c.lessons)) b.lessons = c.lessons.slice(); else delete b.lessons;
+        if (c.manual) b.lessonsManual = true; else delete b.lessonsManual;
+        if (c.origin !== date) b.movedFrom = c.origin; else delete b.movedFrom;
+        changed++;
+      });
+    }
+    return changed;
+  }
+
   function placeItems(items, ctx) {
     items.sort((a, b) => (a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : (a.origDate < b.origDate ? -1 : 1)));
     let hoursIn = 0, hoursPlaced = 0;
@@ -3984,7 +4045,9 @@ window.Planner = (() => {
       hoursPlaced += it.hours - left;
       if (left > 0) overflow.push({ uid: uid(), subject: it.subject, title: it.title, hours: left, origDate: it.origDate, deadline: it.deadline, lessons: it.lessons });
     }
-    return { count: items.length, hoursIn: roundQ(hoursIn), hoursPlaced: roundQ(hoursPlaced), overflow };
+    // i blocchi ricollocati possono finire dopo argomenti successivi: rimetto in ordine
+    const reordered = reorderSubjects(items.map(i => i.subject), ctx, items.map(i => i.avoidDate).filter(Boolean));
+    return { count: items.length, reordered, hoursIn: roundQ(hoursIn), hoursPlaced: roundQ(hoursPlaced), overflow };
   }
 
   /** Blocchi di studio non spuntati nei giorni passati, separati tra recuperabili e "scaduti" (esame già passato). */
@@ -4018,7 +4081,7 @@ window.Planner = (() => {
 
   return {
     isStudy, examEvents, deadlineFor, dayLoad, dayCap, freeWindows, buildCtx,
-    placeItem, placeItems, rescheduleBlocks, collectMissed, excludeRange, cleanTitle, sortBlocks,
+    placeItem, placeItems, reorderSubjects, rescheduleBlocks, collectMissed, excludeRange, cleanTitle, sortBlocks,
     NOT_EXCLUDABLE
   };
 })();
@@ -4038,7 +4101,11 @@ window.Lessons = (() => {
     orale: { icon: "🎤", label: "All'orale" },
     motorista: { icon: "🏁", label: "Da motorista" },
     esempio: { icon: "🧮", label: "Esempio svolto" },
-    formula: { icon: "📐", label: "Formule chiave" }
+    formula: { icon: "📐", label: "Formule chiave" },
+    traccia: { icon: "📜", label: "Traccia" },
+    collegamenti: { icon: "🔗", label: "Collegamenti" },
+    disegno: { icon: "✏️", label: "Il disegno" },
+    ragionamento: { icon: "🧭", label: "Il ragionamento" }
   };
 
   // ---------- inline ----------
@@ -4056,6 +4123,11 @@ window.Lessons = (() => {
     s = s.replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<em>$2</em>");
     // link solo http(s)
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
+    // link interni: [testo](lezione:id), [testo](lezione:id#ancora), [testo](#ancora) — id e ancora validati dal pattern
+    s = s.replace(/\[([^\]]+)\]\((?:lezione:([a-z0-9-]{2,40}))?(?:#([a-z0-9-]{1,40}))?\)/g, (all, t, id, anc) => {
+      if (!id && !anc) return all;
+      return `<a href="#" class="lesson-link" data-lesson-link="${id || ""}" data-anchor="${anc || ""}">${id ? "📖 " : "↪ "}${t}</a>`;
+    });
     // rimetti i segnaposto
     s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => slots[Number(i)]);
     return s;
@@ -4070,7 +4142,12 @@ window.Lessons = (() => {
       return `<div class="figure-note">📊 <strong>Figura non disponibile:</strong> ${inline(caption || name)}</div>`;
     }
     const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    return `<figure class="lesson-fig"><img src="${src}" alt="${esc(caption || name)}" loading="lazy" decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+    // dimensioni dal viewBox: lo spazio della figura è riservato prima del caricamento,
+    // così la pagina non "salta" (e i link alle sezioni arrivano nel punto giusto)
+    const vb = /viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*"/.exec(svg.slice(0, 600));
+    const w = vb ? Math.round(Number(vb[1])) : 0, h = vb ? Math.round(Number(vb[2])) : 0;
+    const dims = w > 0 && h > 0 && w < 20000 && h < 20000 ? ` width="${w}" height="${h}"` : "";
+    return `<figure class="lesson-fig"><img src="${src}"${dims} alt="${esc(caption || name)}" loading="lazy" decoding="async">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
   }
 
   function render(md, depth = 0, figs = null) {
@@ -4126,8 +4203,11 @@ window.Lessons = (() => {
       m = /^(#{1,4})\s+(.+?)\s*#*\s*$/.exec(line);
       if (m) {
         const lvl = m[1].length;
-        const txt = m[2];
-        const id = "h-" + out.length + "-" + txt.toLowerCase().replace(/[^a-z0-9àèéìòù]+/g, "-").slice(0, 40);
+        let txt = m[2];
+        // ancora esplicita: "## Titolo {#nome}" → id stabile "sec-nome" (bersaglio dei link interni)
+        const am = /\s*\{#([a-z0-9-]{1,40})\}$/.exec(txt);
+        if (am) txt = txt.slice(0, am.index);
+        const id = am ? "sec-" + am[1] : "h-" + out.length + "-" + txt.toLowerCase().replace(/[^a-z0-9àèéìòù]+/g, "-").slice(0, 40);
         out.push(`<h${lvl} id="${esc(id)}" data-toc="${lvl}">${inline(txt)}</h${lvl}>`);
         i++;
         continue;
@@ -5301,12 +5381,16 @@ window.SpotifyController = (() => {
    */
   function attachDayLesson(b, date) {
     if (!isObj(b) || b.lessonsManual === true || typeof b.subject !== "string") return b;
-    const map = window.RM_DAY_LESSONS;
-    if (!isObj(map)) return b;
-    const id = map[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${b.subject}`];
-    if (typeof id !== "string" || !LESSON_BY_ID.has(id)) return b;
-    const prev = Array.isArray(b.lessons) ? b.lessons.filter(x => x !== id) : [];
-    return { ...b, lessons: [id, ...prev].slice(0, 6) };
+    const map = isObj(window.RM_DAY_LESSONS) ? window.RM_DAY_LESSONS : {};
+    const extraMap = isObj(window.RM_DAY_EXTRA) ? window.RM_DAY_EXTRA : {};
+    // lezione "del giorno d'origine" (segue lo spostamento) + lezioni extra assegnate alla data reale
+    const main = map[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${b.subject}`];
+    const extra = Object.prototype.hasOwnProperty.call(extraMap, `${date}|${b.subject}`) ? extraMap[`${date}|${b.subject}`] : [];
+    const add = [...(Array.isArray(extra) ? extra : []), main]
+      .filter((x, i, a) => typeof x === "string" && LESSON_BY_ID.has(x) && a.indexOf(x) === i);
+    if (!add.length) return b;
+    const prev = Array.isArray(b.lessons) ? b.lessons.filter(x => !add.includes(x)) : [];
+    return { ...b, lessons: [...add, ...prev].slice(0, 6) };
   }
 
   function normalizeChecklist(raw) {
@@ -6953,7 +7037,8 @@ window.SpotifyController = (() => {
   }
 
   // --- Modalità studio ---
-  const study = { open: false, lessons: [], idx: 0, blockRef: null, prevEmbed: null, scrollTimer: null, spTimer: null };
+  const study = { open: false, lessons: [], idx: 0, blockRef: null, prevEmbed: null, scrollTimer: null, spTimer: null, pendingAnchor: null };
+  const MAX_STUDY_TABS = 8;
 
   function openStudyForBlock(uid) {
     const day = getDay(appState.selectedDate), b = findBlock(day, uid);
@@ -7022,14 +7107,65 @@ window.SpotifyController = (() => {
       if (study.lessons[study.idx] !== meta) return; // l'utente ha cambiato scheda nel frattempo
       art.innerHTML = window.Lessons.render(lesson.md, 0, lesson.figs || null);
       buildToc(art);
-      const pos = appState.lessonScroll[meta.id];
-      requestAnimationFrame(() => { scroller.scrollTop = pos ? pos * (scroller.scrollHeight - scroller.clientHeight) : 0; });
+      // Arrivo da un link interno: si va alla sezione indicata, non all'ultima posizione salvata
+      const anc = study.pendingAnchor;
+      study.pendingAnchor = null;
+      const pos = anc ? 0 : appState.lessonScroll[meta.id];
+      requestAnimationFrame(() => { if (!anc || !scrollToAnchor(anc, false)) scroller.scrollTop = pos ? pos * (scroller.scrollHeight - scroller.clientHeight) : 0; });
       window.Lessons.typeset(art).then(() => {
-        if (pos) scroller.scrollTop = pos * (scroller.scrollHeight - scroller.clientHeight);
+        if (anc) scrollToAnchor(anc, false);
+        else if (pos) scroller.scrollTop = pos * (scroller.scrollHeight - scroller.clientHeight);
       });
     } catch (e) {
       art.innerHTML = `<div class="protocol-alert"><strong>Lezione non disponibile:</strong> ${esc(e.message)}</div>`;
     }
+  }
+
+  /** Porta in vista la sezione "sec-<anc>" della lezione aperta. Ritorna false se non esiste. */
+  function scrollToAnchor(anc, smooth = true) {
+    if (typeof anc !== "string" || !/^[a-z0-9-]{1,40}$/.test(anc)) return false;
+    const el = document.getElementById("sec-" + anc);
+    if (!el) return false;
+    el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    // correzione: se qualcosa sopra cambia altezza durante lo scorrimento (figure, formule),
+    // riallineo una volta sola, ma solo se nel frattempo non ha scorso l'utente
+    const box = document.getElementById("studyScroll");
+    if (box) {
+      let userMoved = false;
+      const stop = () => { userMoved = true; };
+      const evs = ["wheel", "touchstart", "keydown", "mousedown"];
+      evs.forEach(ev => box.addEventListener(ev, stop, { once: true, passive: true }));
+      setTimeout(() => {
+        evs.forEach(ev => box.removeEventListener(ev, stop));
+        if (userMoved || !el.isConnected) return;
+        const off = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        if (Math.abs(off) > 40) el.scrollIntoView({ behavior: "auto", block: "start" });
+      }, smooth ? 1200 : 400);
+    }
+    return true;
+  }
+
+  /** Link interno di una lezione: apre la lezione collegata come scheda (senza perdere quelle aperte). */
+  function followLessonLink(id, anc) {
+    if (!study.open) return;
+    const cur = study.lessons[study.idx];
+    if (!id || (cur && id === cur.id)) {
+      if (anc && !scrollToAnchor(anc)) showToast("Sezione non trovata in questa lezione.", "info");
+      return;
+    }
+    const meta = LESSON_BY_ID.get(id);
+    if (!meta) { showToast("La lezione collegata non è (ancora) disponibile in questa versione.", "warn"); return; }
+    saveStudyScroll();
+    let i = study.lessons.findIndex(l => l.id === id);
+    if (i < 0) {
+      // nuova scheda subito dopo quella corrente; oltre il limite sostituisce la scheda successiva
+      if (study.lessons.length >= MAX_STUDY_TABS) study.lessons.splice(study.idx + 1, 1, meta);
+      else study.lessons.splice(study.idx + 1, 0, meta);
+      i = study.idx + 1;
+    }
+    study.idx = i;
+    study.pendingAnchor = anc || null;
+    renderStudyTabs(); loadStudyLesson();
   }
 
   function buildToc(art) {
@@ -7147,8 +7283,13 @@ window.SpotifyController = (() => {
     });
     window.addEventListener("popstate", () => { if (study.open) closeStudy(true); });
     document.addEventListener("click", e => {
-      const t = e.target.closest("[data-open-lesson], [data-study-tab], [data-sp-cmd], [data-act=study]");
+      const t = e.target.closest("[data-lesson-link], [data-open-lesson], [data-study-tab], [data-sp-cmd], [data-act=study]");
       if (!t) return;
+      if (t.dataset.lessonLink !== undefined) {
+        e.preventDefault(); // href="#": niente cambio di hash (farebbe scattare popstate e chiudere lo studio)
+        followLessonLink(t.dataset.lessonLink, t.dataset.anchor);
+        return;
+      }
       if (t.dataset.openLesson) { openStudy([t.dataset.openLesson]); return; }
       if (t.dataset.studyTab !== undefined) {
         saveStudyScroll();
