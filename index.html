@@ -1351,6 +1351,15 @@ body[data-theme="midnight"] .lesson .callout { background: rgba(255,255,255,.05)
 .lesson .callout-esempio { border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.08); }
 .lesson .callout-formula { border-color: rgba(59,130,246,.45); background: rgba(59,130,246,.08); }
 .lesson details.callout-soluzione { border-color: rgba(16,185,129,.45); }
+.lesson .callout-obiettivi { border-color: rgba(59,130,246,.50); background: rgba(59,130,246,.08); }
+.lesson .callout-parole { border-color: rgba(100,116,139,.45); background: rgba(100,116,139,.07); }
+.lesson .callout-livello1, .lesson .callout-livello2, .lesson .callout-livello3 { border-width: 1.5px 1.5px 1.5px 6px; }
+.lesson .callout-livello1 { border-color: rgba(16,185,129,.55); }
+.lesson .callout-livello2 { border-color: rgba(234,179,8,.60); }
+.lesson .callout-livello3 { border-color: rgba(220,38,38,.50); }
+.lesson .callout-impostazione { border-color: rgba(14,165,233,.50); background: rgba(14,165,233,.08); }
+.lesson .callout-casa { border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.06); }
+.lesson .callout-extra { border-style: dashed; border-color: rgba(100,116,139,.55); }
 .lesson details.callout-soluzione summary { cursor: pointer; font-weight: 800; }
 .lesson details[open].callout-soluzione summary { margin-bottom: 8px; }
 @media (max-width: 700px) {
@@ -2477,7 +2486,7 @@ window.FMM_REMAP = (() => {
   D.checklist = rest;
 })();
 
-window.LESSONS_VERSION = "6857e6bc12";
+window.LESSONS_VERSION = "c1be08bb2b";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -2855,29 +2864,36 @@ window.LESSON_INDEX = [
  {
   "id": "cdm-1205",
   "code": "5/12",
-  "title": "Materiali (C–D, lettura) e Fatica I — ciclo, diagrammi di Goodman e Wöhler, fattori",
+  "title": "Fatica I — perché i pezzi si rompono sotto il carico di rottura, il ciclo, Goodman e Haigh, Wöhler, fattori · Materiali C–D (lettura)",
   "short": "Fatica I",
   "subject": "CdM",
   "bundle": "cdm-1205",
   "order": 103.0,
-  "pages": "Strozzi C–D (PDF 200–232, lettura) · E §1–3 (PDF 233–249) · diagrammi E §7–8 (PDF 262–275)",
+  "pages": "Strozzi E §1–3 (PDF 233–249) · diagrammi E §7–8 (PDF 262–275) · C–D lettura (PDF 200–232)",
   "keywords": [
-   "acciai",
-   "cementazione",
-   "bonifica",
    "fatica",
+   "cricca",
    "ciclo",
+   "tensione superiore",
+   "tensione inferiore",
    "tensione media",
    "tensione alterna",
    "goodman",
    "haigh",
    "wohler",
    "ginocchio",
+   "limite di fatica",
    "rapporto di fatica",
    "frattura a fatica",
+   "linee di spiaggia",
    "effetto scala",
    "finitura",
-   "pallinatura"
+   "pallinatura",
+   "rullatura",
+   "autotensioni",
+   "acciai",
+   "cementazione",
+   "bonifica"
   ],
   "days": [
    "2026-12-05"
@@ -4042,13 +4058,12 @@ window.LESSON_INDEX = [
    "contorni selezionati",
    "eccentrico",
    "anello elastico",
-   "seghetto",
+   "seeger",
    "uni 7435",
    "uni 7437",
    "din 471",
    "din 472",
    "design library",
-   "toolbox",
    "creazione guidata fori",
    "ripetizione circolare",
    "raccordo",
@@ -4591,7 +4606,15 @@ window.Lessons = (() => {
     traccia: { icon: "📜", label: "Traccia" },
     collegamenti: { icon: "🔗", label: "Collegamenti" },
     disegno: { icon: "✏️", label: "Il disegno" },
-    ragionamento: { icon: "🧭", label: "Il ragionamento" }
+    ragionamento: { icon: "🧭", label: "Il ragionamento" },
+    obiettivi: { icon: "🎯", label: "Obiettivo di oggi" },
+    parole: { icon: "📖", label: "Parole nuove di oggi" },
+    livello1: { icon: "🟢", label: "Livello 1 · L'idea" },
+    livello2: { icon: "🟡", label: "Livello 2 · Più tecnico" },
+    livello3: { icon: "🔴", label: "Livello 3 · Da ingegnere" },
+    impostazione: { icon: "🧭", label: "Come impostarlo" },
+    casa: { icon: "🏠", label: "Cosa portarsi a casa" },
+    extra: { icon: "⏳", label: "Se avanzi tempo" }
   };
 
   // ---------- inline ----------
