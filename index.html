@@ -2255,25 +2255,44 @@ window.CDM_REMAP = (() => {
   add("2026-12-02", "Recupero stati di tensione e criteri resistenza (Von Mises / Tresca)", "A · Trave: momento flettente e tensioni (es. 3.1–3.11, 4.1–4.3)", ["cdm-a"]);
   add("2026-12-03", "Recupero concentrazione tensioni (Kt / Kf) + primi esercizi", "A · Trave: §7.2–7.3 e cerniera plastica §10 (es. 10.3.1, 10.3.7)", ["cdm-a"]);
   add("2026-12-04", "Recupero fatica (Wöhler, Haigh, Goodman) + esercizi base", "B · Elasticità: tensioni, Mohr, legame, stati piani, Mitchell (es. 11.1, 11.8)", ["cdm-b"]);
-  add("2026-12-05", "Esercizi sistematici su fatica e verifica sezioni critiche", "C–D lettura + E · Fatica: ciclo, diagrammi di resistenza, fattori", ["cdm-c", "cdm-e"]);
-  add("2026-12-07", "Fatica cumulativa (Miner) + dimensionamento alberi", "E · Fatica: Miner, coefficiente di sicurezza, K, Goodman e Wöhler", ["cdm-e"]);
-  add("2026-12-07", "Esercizi completi su alberi (N-T-Mf-Mt + verifiche statiche/fatica)", "E · Esercizi di fatica 10.1, 10.2, 10.4, 10.6", ["cdm-e"]);
-  add("2026-12-08", "Esercizi su alberi e verifiche combinate (Immacolata)", "F · Effetto intaglio §1–4: tre tensioni, αk, ηk, βk", ["cdm-f"]);
-  add("2026-12-09", "Recupero cuscinetti volventi (durata L10, carico equivalente P) + esercizi", "F · Intaglio §5–9: forme astratte, organi, sovrapposizione + es. 9.4", ["cdm-f"]);
-  add("2026-12-10", "Recupero ruote dentate (geometria, forze, Lewis / Hertz)", "G · Tensione ideale: teorie del collasso statiche + es. 6.1, 6.2", ["cdm-g"]);
-  add("2026-12-11", "Esercizi ruote dentate + alberi con ingranaggi", "G · Tensione ideale affaticante, esempi §4–5 + es. 6.3–6.7", ["cdm-g"]);
-  add("2026-12-12", "Recupero collegamenti bullonati e saldati + esercizi", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", ["cdm-i", "cdm-l"]);
-  add("2026-12-14", "Chiusura ultimi argomenti arretrati (molle, linguette, chiavette)", "M · Alberi di trasmissione: schemi, perni, deformazione", ["cdm-m"]);
-  add("2026-12-14", "Esercizi riepilogativi su tutti i componenti", "M · Esercizi alberi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", ["cdm-m"]);
-  add("2026-12-15", "Esercizi mirati su collegamenti e verifiche combinate", "N · Travi curve: Winkler e gancio da gru (es. 7.1, 7.4, 7.13)", ["cdm-n"]);
-  add("2026-12-16", "Consolidamento cuscinetti + ruote dentate + alberi", "O · Molle ad elica: Wahl e dimensionamento (es. 6.3, 6.4, 6.7, 6.12)", ["cdm-o"]);
-  add("2026-12-17", "Mappa lacune residue e chiusura schede formule", "P · Tubi: Lamé, tensione ideale, parete sottile (es. 9.1, 9.2, 9.8)", ["cdm-p"]);
-  add("2026-12-18", "Primo tema d'esame guidato #1 (con formulario)", "P · Forzamento albero-mozzo §11–14 (es. 15.7, 15.9)", ["cdm-p"]);
-  add("2026-12-19", "Tema d'esame guidato #2 + analisi dettagliata errori", "P · Tubo elastoplastico §16–20 (es. 19.1, 19.2, 19.6)", ["cdm-p"]);
-  add("2026-12-21", "Tema d'esame #3 + correzione rigorosa", "Q · Biella: fusto e piede di biella (es. 4.1–4.3)", ["cdm-q"]);
-  add("2026-12-22", "Tema d'esame #4 (riduci uso appunti)", "R · Spinotto: carichi e dimensionamento (es. 5.1–5.3)", ["cdm-r"]);
-  add("2026-12-22", "Approfondimento errori emersi nei temi #1-#4", "Mappa lacune + scheda formule di tutto il programma", [S]);
-  add("2026-12-23", "Tema d'esame #5 (quasi a tempo)", "Tema #1 guidato, libro aperto (pacchetto 1)", [S]);
+  add("2026-12-05", "Esercizi sistematici su fatica e verifica sezioni critiche", "B · Elasticità: recupero della lezione del 4/12", ["cdm-b"]);
+  add("2026-12-05", "C–D lettura + E · Fatica: ciclo, diagrammi di resistenza, fattori", "B · Elasticità: recupero della lezione del 4/12", ["cdm-b"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-07", "Fatica cumulativa (Miner) + dimensionamento alberi", "E · Fatica I: ciclo, Goodman e Haigh, Wöhler, fattori (+ lettura C–D)", ["cdm-e", "cdm-c"]);
+  add("2026-12-07", "E · Fatica: Miner, coefficiente di sicurezza, K, Goodman e Wöhler", "E · Fatica I: ciclo, Goodman e Haigh, Wöhler, fattori (+ lettura C–D)", ["cdm-e", "cdm-c"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-07", "Esercizi completi su alberi (N-T-Mf-Mt + verifiche statiche/fatica)", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", ["cdm-e"]);
+  add("2026-12-07", "E · Esercizi di fatica 10.1, 10.2, 10.4, 10.6", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", ["cdm-e"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-08", "Esercizi su alberi e verifiche combinate (Immacolata)", "E · Fatica II, esercizi 10.1, 10.2, 10.4, 10.6 (Immacolata)", ["cdm-e"]);
+  add("2026-12-08", "F · Effetto intaglio §1–4: tre tensioni, αk, ηk, βk", "E · Fatica II, esercizi 10.1, 10.2, 10.4, 10.6 (Immacolata)", ["cdm-e"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-09", "Recupero cuscinetti volventi (durata L10, carico equivalente P) + esercizi", "F · Effetto intaglio I, §1–4: tre tensioni, αk, ηk, βk", ["cdm-f"]);
+  add("2026-12-09", "F · Intaglio §5–9: forme astratte, organi, sovrapposizione + es. 9.4", "F · Effetto intaglio I, §1–4: tre tensioni, αk, ηk, βk", ["cdm-f"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-10", "Recupero ruote dentate (geometria, forze, Lewis / Hertz)", "F · Effetto intaglio II, §5–9: forme astratte, organi, sovrapposizione + es. 9.4", ["cdm-f"]);
+  add("2026-12-10", "G · Tensione ideale: teorie del collasso statiche + es. 6.1, 6.2", "F · Effetto intaglio II, §5–9: forme astratte, organi, sovrapposizione + es. 9.4", ["cdm-f"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-11", "Esercizi ruote dentate + alberi con ingranaggi", "G · Tensione ideale I: teorie del collasso statiche + es. 6.1, 6.2", ["cdm-g"]);
+  add("2026-12-11", "G · Tensione ideale affaticante, esempi §4–5 + es. 6.3–6.7", "G · Tensione ideale I: teorie del collasso statiche + es. 6.1, 6.2", ["cdm-g"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-12", "Recupero collegamenti bullonati e saldati + esercizi", "G · Tensione ideale II: affaticante, esempi §4–5 + es. 6.3–6.7", ["cdm-g"]);
+  add("2026-12-12", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", "G · Tensione ideale II: affaticante, esempi §4–5 + es. 6.3–6.7", ["cdm-g"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-14", "Chiusura ultimi argomenti arretrati (molle, linguette, chiavette)", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", ["cdm-i", "cdm-l"]);
+  add("2026-12-14", "M · Alberi di trasmissione: schemi, perni, deformazione", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", ["cdm-i", "cdm-l"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-14", "Esercizi riepilogativi su tutti i componenti", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", ["cdm-m"]);
+  add("2026-12-14", "M · Esercizi alberi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", ["cdm-m"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-15", "Esercizi mirati su collegamenti e verifiche combinate", "M · Alberi, esercizi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", ["cdm-m"]);
+  add("2026-12-15", "N · Travi curve: Winkler e gancio da gru (es. 7.1, 7.4, 7.13)", "M · Alberi, esercizi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", ["cdm-m"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-16", "Consolidamento cuscinetti + ruote dentate + alberi", "N · Travi curve: Winkler e gancio da gru (es. 7.1, 7.4, 7.13)", ["cdm-n"]);
+  add("2026-12-16", "O · Molle ad elica: Wahl e dimensionamento (es. 6.3, 6.4, 6.7, 6.12)", "N · Travi curve: Winkler e gancio da gru (es. 7.1, 7.4, 7.13)", ["cdm-n"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-17", "Mappa lacune residue e chiusura schede formule", "O · Molle ad elica: Wahl e dimensionamento (es. 6.3, 6.4, 6.7, 6.12)", ["cdm-o"]);
+  add("2026-12-17", "P · Tubi: Lamé, tensione ideale, parete sottile (es. 9.1, 9.2, 9.8)", "O · Molle ad elica: Wahl e dimensionamento (es. 6.3, 6.4, 6.7, 6.12)", ["cdm-o"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-18", "Primo tema d'esame guidato #1 (con formulario)", "P · Tubi I: Lamé, tensione ideale, parete sottile (es. 9.1, 9.2, 9.3, 9.8, 9.18)", ["cdm-p"]);
+  add("2026-12-18", "P · Forzamento albero-mozzo §11–14 (es. 15.7, 15.9)", "P · Tubi I: Lamé, tensione ideale, parete sottile (es. 9.1, 9.2, 9.3, 9.8, 9.18)", ["cdm-p"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-19", "Tema d'esame guidato #2 + analisi dettagliata errori", "P · Tubi II: forzamento albero-mozzo §11–14 (es. 15.7, 15.9)", ["cdm-p"]);
+  add("2026-12-19", "P · Tubo elastoplastico §16–20 (es. 19.1, 19.2, 19.6)", "P · Tubi II: forzamento albero-mozzo §11–14 (es. 15.7, 15.9)", ["cdm-p"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-21", "Tema d'esame #3 + correzione rigorosa", "P · Tubi III: tubo elastoplastico e autoforzamento (es. 19.1, 19.2, 19.6)", ["cdm-p"]);
+  add("2026-12-21", "Q · Biella: fusto e piede di biella (es. 4.1–4.3)", "P · Tubi III: tubo elastoplastico e autoforzamento (es. 19.1, 19.2, 19.6)", ["cdm-p"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-22", "Tema d'esame #4 (riduci uso appunti)", "Q · Biella: carichi, fusto e piede (es. 4.1–4.3)", ["cdm-q"]);
+  add("2026-12-22", "R · Spinotto: carichi e dimensionamento (es. 5.1–5.3)", "Q · Biella: carichi, fusto e piede (es. 4.1–4.3)", ["cdm-q"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-22", "Approfondimento errori emersi nei temi #1-#4", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", ["cdm-r"]);
+  add("2026-12-22", "Mappa lacune + scheda formule di tutto il programma", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", ["cdm-r"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-23", "Tema d'esame #5 (quasi a tempo)", "R · Spinotto, seconda parte (es. 5.1–5.3) + mappa lacune e scheda formule", ["cdm-r", S]);
+  add("2026-12-23", "Tema #1 guidato, libro aperto (pacchetto 1)", "R · Spinotto, seconda parte (es. 5.1–5.3) + mappa lacune e scheda formule", ["cdm-r", S]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-24", "Ripasso teoria essenziale + 1 esercizio mirato (Vigilia)", "Ripasso teoria A–G + 1 esercizio mirato (Vigilia)", [S]);
   add("2026-12-27", "Tema d'esame #6 + ripresa ritmo di calcolo", "Tema #2 (pacchetto 2) + ripresa ritmo di calcolo", [S]);
   add("2026-12-28", "Tema d'esame #7 cronometrato", "Tema #3 cronometrato (pacchetto 3)", [S]);
@@ -2486,7 +2505,25 @@ window.FMM_REMAP = (() => {
   D.checklist = rest;
 })();
 
-window.LESSONS_VERSION = "df58ede645";
+// ============================================================================
+// FPCAD - CAD: titoli dei blocchi allineati alle lezioni (ripianificazione del 5/12).
+//   Chiave: "data|titolo originale" (come CDM_REMAP). I titoli nuovi non coincidono
+//   mai con una chiave della stessa data, così la migrazione è idempotente.
+// ============================================================================
+window.CAD_REMAP = (() => {
+  const R = {};
+  const add = (date, oldTitle, title, lessons) => { R[`${date}|${oldTitle}`] = { title, lessons }; };
+  add("2026-12-05", "Estrusioni, rivoluzioni, raccordi, smussi e parametrizzazione", "CAD 02 spostata all'11/12 (questo blocco si può chiudere)", []);
+  add("2026-12-11", "Modellazione parti meccaniche (fori, filettature, nervature, serie)", "CAD 02 · Fori, creazione guidata, ripetizioni lineari, nervature", ["fpcad-1211"]);
+  add("2026-12-12", "Feature avanzate (sweep, loft) + riparazione errori nell'albero", "CAD 03 · Rivoluzione, anelli elastici, ripetizioni circolari, parametri", ["fpcad-1205"]);
+  add("2027-01-29", "Ripresa modellazione 3D + primi esercizi d'esame completi", "CAD 05 · Sweep, loft e riparazione errori (spostata dal 12/12)", ["fpcad-1212"]);
+  add("2027-01-30", "Modellazione pezzi complessi + gestione riferimenti", "CAD 07 · Configurazioni e facsimili d'esame", ["fpcad-0129"]);
+  add("2027-01-31", "Assieme completo + vincoli", "CAD 08 · Lamiera, prima parte", ["fpcad-0130"]);
+  add("2027-02-01", "Messa in tavola completa con sezioni, quote e tolleranze", "CAD 08 · Lamiera, seconda parte + tavola con tolleranze", ["fpcad-0130"]);
+  return Object.freeze(R);
+})();
+
+window.LESSONS_VERSION = "8c760ff6a4";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -2863,7 +2900,7 @@ window.LESSON_INDEX = [
  },
  {
   "id": "cdm-1205",
-  "code": "5/12",
+  "code": "7/12",
   "title": "Fatica I — perché i pezzi si rompono sotto il carico di rottura, il ciclo, Goodman e Haigh, Wöhler, fattori · Materiali C–D (lettura)",
   "short": "Fatica I",
   "subject": "CdM",
@@ -2896,12 +2933,12 @@ window.LESSON_INDEX = [
    "bonifica"
   ],
   "days": [
-   "2026-12-05"
+   "2026-12-07"
   ]
  },
  {
   "id": "cdm-1207",
-  "code": "7/12",
+  "code": "7–8/12",
   "title": "Fatica II — cumulo (Miner), esplosione del ciclo, coefficiente di sicurezza, coefficiente K + es. 10.1–10.6",
   "short": "Fatica II",
   "subject": "CdM",
@@ -2925,12 +2962,12 @@ window.LESSON_INDEX = [
    "dimensionamento diretto"
   ],
   "days": [
-   "2026-12-07"
+   "2026-12-08"
   ]
  },
  {
   "id": "cdm-1208",
-  "code": "8/12",
+  "code": "9/12",
   "title": "Effetto intaglio I — dove nascono i picchi, tensioni nominale/teorica/effettiva, αk, ηk, βk + es. 10.30, 10.42",
   "short": "Intaglio I",
   "subject": "CdM",
@@ -2958,12 +2995,12 @@ window.LESSON_INDEX = [
    "bonifica"
   ],
   "days": [
-   "2026-12-08"
+   "2026-12-09"
   ]
  },
  {
   "id": "cdm-1209",
-  "code": "9/12",
+  "code": "10/12",
   "title": "Effetto intaglio II — forme astratte, viti, alberi, manovellismi, sovrapposizione + es. 9.4, 10.34, 10.37, 10.39",
   "short": "Intaglio II",
   "subject": "CdM",
@@ -2997,12 +3034,12 @@ window.LESSON_INDEX = [
    "sovrapposizione"
   ],
   "days": [
-   "2026-12-09"
+   "2026-12-10"
   ]
  },
  {
   "id": "cdm-1210",
-  "code": "10/12",
+  "code": "11/12",
   "title": "Tensione ideale I — perché serve, i due controlli, Rankine, Guest, Beltrami, von Mises, Westergaard + es. 6.1, 6.2",
   "short": "Tensione ideale I",
   "subject": "CdM",
@@ -3029,12 +3066,12 @@ window.LESSON_INDEX = [
    "cerchi di mohr"
   ],
   "days": [
-   "2026-12-10"
+   "2026-12-11"
   ]
  },
  {
   "id": "cdm-1211",
-  "code": "11/12",
+  "code": "12/12",
   "title": "Tensione ideale II — carichi affaticanti, stati piani e triassiali, alberi, perno della seggiovia + es. 6.3–6.7",
   "short": "Tensione ideale II",
   "subject": "CdM",
@@ -3062,12 +3099,12 @@ window.LESSON_INDEX = [
    "taglio di jourawski"
   ],
   "days": [
-   "2026-12-11"
+   "2026-12-12"
   ]
  },
  {
   "id": "cdm-1212",
-  "code": "12/12",
+  "code": "14/12",
   "title": "Contatto (I) e collegamento a forcella e spinotto (L) — Hertz, tipi di contatto, zone critiche, dimensionamento + es. I 4.1, 5.6, L 4.1",
   "short": "Contatto e forcella",
   "subject": "CdM",
@@ -3099,12 +3136,12 @@ window.LESSON_INDEX = [
    "tirante filettato"
   ],
   "days": [
-   "2026-12-12"
+   "2026-12-14"
   ]
  },
  {
   "id": "cdm-1214",
-  "code": "14/12",
+  "code": "14–15/12",
   "title": "Alberi di trasmissione — calcolo a tensione e a deformazione, perni a strisciamento + es. 2.1 (l = 1000 mm), 3.1, 3.2",
   "short": "Alberi",
   "subject": "CdM",
@@ -3134,12 +3171,12 @@ window.LESSON_INDEX = [
    "corollario di mohr"
   ],
   "days": [
-   "2026-12-14"
+   "2026-12-15"
   ]
  },
  {
   "id": "cdm-1215",
-  "code": "15/12",
+  "code": "16/12",
   "title": "Travi curve — teoria di Winkler, asse neutro, ganci da macelleria e da gru + es. 7.1, 7.4, 7.13, 7.14",
   "short": "Travi curve",
   "subject": "CdM",
@@ -3164,12 +3201,12 @@ window.LESSON_INDEX = [
    "campo di applicabilità"
   ],
   "days": [
-   "2026-12-15"
+   "2026-12-16"
   ]
  },
  {
   "id": "cdm-1216",
-  "code": "16/12",
+  "code": "17/12",
   "title": "Molle ad elica cilindrica — tensioni, coefficiente di Wahl, freccia, terminali, dimensionamento + es. 6.1–6.5, 6.7, 6.10–6.12",
   "short": "Molle",
   "subject": "CdM",
@@ -3196,12 +3233,12 @@ window.LESSON_INDEX = [
    "andata a pacco"
   ],
   "days": [
-   "2026-12-16"
+   "2026-12-17"
   ]
  },
  {
   "id": "cdm-1217",
-  "code": "17/12",
+  "code": "18/12",
   "title": "Tubi I — soluzione di Lamé, tensione assiale, tensione ideale, parete sottile + es. 9.1, 9.2, 9.3, 9.8, 9.18",
   "short": "Tubi I",
   "subject": "CdM",
@@ -3227,12 +3264,12 @@ window.LESSON_INDEX = [
    "fori incrociati"
   ],
   "days": [
-   "2026-12-17"
+   "2026-12-18"
   ]
  },
  {
   "id": "cdm-1218",
-  "code": "18/12",
+  "code": "19/12",
   "title": "Tubi II — forzamento albero-mozzo: pressione di forzamento, tolleranze, coppia trasmissibile, effetti di bordo + es. 15.7, 15.9",
   "short": "Forzamento",
   "subject": "CdM",
@@ -3258,12 +3295,12 @@ window.LESSON_INDEX = [
    "tubi composti"
   ],
   "days": [
-   "2026-12-18"
+   "2026-12-19"
   ]
  },
  {
   "id": "cdm-1219",
-  "code": "19/12",
+  "code": "21/12",
   "title": "Tubi III — tubo elastoplastico e autoforzamento: frontiera plastica, scaricamento, tensioni residue, limite (17.5) + es. 19.1, 19.2, 19.6",
   "short": "Autoforzamento",
   "subject": "CdM",
@@ -3286,12 +3323,12 @@ window.LESSON_INDEX = [
    "common rail"
   ],
   "days": [
-   "2026-12-19"
+   "2026-12-21"
   ]
  },
  {
   "id": "cdm-1221",
-  "code": "21/12",
+  "code": "22/12",
   "title": "Biella — carichi del manovellismo, fusto a sforzo normale con ciclo composto, piede di biella + es. 4.1, 4.2, 4.3",
   "short": "Biella",
   "subject": "CdM",
@@ -3317,12 +3354,12 @@ window.LESSON_INDEX = [
    "38nicrmo4"
   ],
   "days": [
-   "2026-12-21"
+   "2026-12-22"
   ]
  },
  {
   "id": "cdm-1222",
-  "code": "22/12",
+  "code": "22–23/12",
   "title": "Spinotto — carichi e ciclo, dimensioni esterne, tensione globale e ovalizzante, sezione di passaggio + es. 5.1, 5.2, 5.3",
   "short": "Spinotto",
   "subject": "CdM",
@@ -3346,7 +3383,7 @@ window.LESSON_INDEX = [
    "non linearità"
   ],
   "days": [
-   "2026-12-22"
+   "2026-12-23"
   ]
  },
  {
@@ -4076,7 +4113,7 @@ window.LESSON_INDEX = [
    "pressa per imbutitura"
   ],
   "days": [
-   "2026-12-05"
+   "2026-12-11"
   ]
  },
  {
@@ -4113,7 +4150,7 @@ window.LESSON_INDEX = [
    "albero"
   ],
   "days": [
-   "2026-12-11"
+   "2026-12-12"
   ]
  },
  {
@@ -4157,7 +4194,7 @@ window.LESSON_INDEX = [
    "barra di rollback"
   ],
   "days": [
-   "2026-12-12"
+   "2027-01-29"
   ]
  },
  {
@@ -4278,7 +4315,7 @@ window.LESSON_INDEX = [
    "design intent"
   ],
   "days": [
-   "2027-01-29"
+   "2027-01-30"
   ]
  },
  {
@@ -4318,12 +4355,12 @@ window.LESSON_INDEX = [
    "carroponte"
   ],
   "days": [
-   "2027-01-30"
+   "2027-02-01"
   ]
  }
 ];
-window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02", "2026-12-04|CdM": "cdm-1204", "2026-12-04|FPCAD - CAD": "fpcad-1204", "2026-12-05|CdM": "cdm-1205", "2026-12-05|FPCAD - CAD": "fpcad-1211", "2026-12-06|FMM": "fmm-03", "2026-12-07|CdM": "cdm-1207", "2026-12-07|FMM": "fmm-04", "2026-12-08|CdM": "cdm-1208", "2026-12-08|FMM": "fmm-05", "2026-12-09|CdM": "cdm-1209", "2026-12-09|FMM": "fmm-06", "2026-12-10|CdM": "cdm-1210", "2026-12-10|FMM": "fmm-06b", "2026-12-11|CdM": "cdm-1211", "2026-12-11|FPCAD - CAD": "fpcad-1205", "2026-12-12|CdM": "cdm-1212", "2026-12-12|FPCAD - CAD": "fpcad-1212", "2026-12-13|FMM": "fmm-07", "2026-12-14|CdM": "cdm-1214", "2026-12-14|FMM": "fmm-07b", "2026-12-15|CdM": "cdm-1215", "2026-12-15|FMM": "fmm-08", "2026-12-16|CdM": "cdm-1216", "2026-12-16|FMM": "fmm-09", "2026-12-17|CdM": "cdm-1217", "2026-12-17|FMM": "fmm-10", "2026-12-18|CdM": "cdm-1218", "2026-12-18|FMM": "fmm-11", "2026-12-19|CdM": "cdm-1219", "2026-12-19|FPCAD - CAD": "fpcad-1219", "2026-12-21|CdM": "cdm-1221", "2026-12-21|FMM": "fmm-13", "2026-12-22|CdM": "cdm-1222", "2026-12-22|FPCAD - CAD": "fpcad-1222", "2026-12-23|FMM": "fmm-14", "2026-12-27|FMM": "fmm-15", "2026-12-28|FMM": "fmm-16", "2027-01-29|FPCAD - CAD": "fpcad-0129", "2027-01-30|FPCAD - CAD": "fpcad-0130"};
-window.RM_DAY_EXTRA = {"2026-12-04|CdM": ["cdm-1203"], "2026-12-21|FMM": ["fmm-12"]};
+window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02", "2026-12-04|CdM": "cdm-1204", "2026-12-04|FPCAD - CAD": "fpcad-1204", "2026-12-06|FMM": "fmm-03", "2026-12-07|CdM": "cdm-1205", "2026-12-07|FMM": "fmm-04", "2026-12-08|CdM": "cdm-1207", "2026-12-08|FMM": "fmm-05", "2026-12-09|CdM": "cdm-1208", "2026-12-09|FMM": "fmm-06", "2026-12-10|CdM": "cdm-1209", "2026-12-10|FMM": "fmm-06b", "2026-12-11|CdM": "cdm-1210", "2026-12-11|FPCAD - CAD": "fpcad-1211", "2026-12-12|CdM": "cdm-1211", "2026-12-12|FPCAD - CAD": "fpcad-1205", "2026-12-13|FMM": "fmm-07", "2026-12-14|CdM": "cdm-1212", "2026-12-14|FMM": "fmm-07b", "2026-12-15|CdM": "cdm-1214", "2026-12-15|FMM": "fmm-08", "2026-12-16|CdM": "cdm-1215", "2026-12-16|FMM": "fmm-09", "2026-12-17|CdM": "cdm-1216", "2026-12-17|FMM": "fmm-10", "2026-12-18|CdM": "cdm-1217", "2026-12-18|FMM": "fmm-11", "2026-12-19|CdM": "cdm-1218", "2026-12-19|FPCAD - CAD": "fpcad-1219", "2026-12-21|CdM": "cdm-1219", "2026-12-21|FMM": "fmm-13", "2026-12-22|CdM": "cdm-1221", "2026-12-22|FPCAD - CAD": "fpcad-1222", "2026-12-23|CdM": "cdm-1222", "2026-12-23|FMM": "fmm-14", "2026-12-27|FMM": "fmm-15", "2026-12-28|FMM": "fmm-16", "2027-01-29|FPCAD - CAD": "fpcad-1212", "2027-01-30|FPCAD - CAD": "fpcad-0129", "2027-02-01|FPCAD - CAD": "fpcad-0130"};
+window.RM_DAY_EXTRA = {"2026-12-04|CdM": ["cdm-1203"], "2026-12-05|CdM": ["cdm-1204"], "2026-12-07|CdM": ["cdm-1207"], "2026-12-14|CdM": ["cdm-1214"], "2026-12-21|FMM": ["fmm-12"], "2026-12-22|CdM": ["cdm-1222"], "2027-01-31|FPCAD - CAD": ["fpcad-0130"]};
 
 // ============================================================================
 // PLANNER ADATTIVO — funzioni pure sui giorni del piano (nessun accesso al DOM)
@@ -5875,7 +5912,8 @@ window.SpotifyController = (() => {
   /** Allinea i vecchi blocchi generici di CdM e FMM al programma reale (idempotente). */
   function remapCdm(b, date) {
     if (!isObj(b) || typeof b.title !== "string") return b;
-    const map = b.subject === "CdM" ? window.CDM_REMAP : b.subject === "FMM" ? window.FMM_REMAP : null;
+    const map = b.subject === "CdM" ? window.CDM_REMAP : b.subject === "FMM" ? window.FMM_REMAP
+      : b.subject === "FPCAD - CAD" ? window.CAD_REMAP : null;
     if (!map) return b;
     const base = P.cleanTitle(b.title);
     const suffix = b.title.slice(base.length); // " (parte 1/2)" se presente
@@ -5895,8 +5933,11 @@ window.SpotifyController = (() => {
     // lezione "del giorno d'origine" (segue lo spostamento) + lezioni extra assegnate alla data reale
     const main = map[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${b.subject}`];
     const extra = Object.prototype.hasOwnProperty.call(extraMap, `${date}|${b.subject}`) ? extraMap[`${date}|${b.subject}`] : [];
+    // ordine del corso (campo "order"): con più lezioni nello stesso giorno viene prima quella precedente
+    const ord = id => { const o = Number(LESSON_BY_ID.get(id).order); return Number.isFinite(o) ? o : Infinity; };
     const add = [...(Array.isArray(extra) ? extra : []), main]
-      .filter((x, i, a) => typeof x === "string" && LESSON_BY_ID.has(x) && a.indexOf(x) === i);
+      .filter((x, i, a) => typeof x === "string" && LESSON_BY_ID.has(x) && a.indexOf(x) === i)
+      .map((x, i) => [x, i]).sort((p, q) => ord(p[0]) - ord(q[0]) || p[1] - q[1]).map(p => p[0]);
     if (!add.length) return b;
     const prev = Array.isArray(b.lessons) ? b.lessons.filter(x => !add.includes(x)) : [];
     return { ...b, lessons: [...add, ...prev].slice(0, 6) };
