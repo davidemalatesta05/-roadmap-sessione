@@ -2241,6 +2241,13 @@ window.ROADMAP_DATA = {
   ]
 };
 
+// Blocchi aggiunti una tantum (vedi applyBlockInserts in app.js): id fisso "ins-…", un solo inserimento.
+window.RM_BLOCK_INSERTS = Object.freeze([
+  { id: "ins-20261206-cdm04", date: "2026-12-06",
+    block: { start: "09:15", end: "10:00", subject: "CdM", hours: 0.75,
+             title: "Fine lezione del 4/12: §7 Mitchell + es. 11.1 e 11.8", lessons: ["cdm-1204"] } }
+]);
+
 // ============================================================================
 // CdM ALLINEATO AL PROGRAMMA (Strozzi) — sostituisce i titoli generici dei blocchi
 //   Chiave: "data|titolo originale". Vale per entrambi i piani (stesse date = stesso blocco).
@@ -2259,8 +2266,11 @@ window.CDM_REMAP = (() => {
   add("2026-12-05", "C–D lettura + E · Fatica: ciclo, diagrammi di resistenza, fattori", "B · Elasticità: recupero della lezione del 4/12", ["cdm-b"]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-07", "Fatica cumulativa (Miner) + dimensionamento alberi", "E · Fatica I: ciclo, Goodman e Haigh, Wöhler, fattori (+ lettura C–D)", ["cdm-e", "cdm-c"]);
   add("2026-12-07", "E · Fatica: Miner, coefficiente di sicurezza, K, Goodman e Wöhler", "E · Fatica I: ciclo, Goodman e Haigh, Wöhler, fattori (+ lettura C–D)", ["cdm-e", "cdm-c"]);  // titolo già migrato (ripianificazione del 5/12)
-  add("2026-12-07", "Esercizi completi su alberi (N-T-Mf-Mt + verifiche statiche/fatica)", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", ["cdm-e"]);
-  add("2026-12-07", "E · Esercizi di fatica 10.1, 10.2, 10.4, 10.6", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", ["cdm-e"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-07", "Esercizi completi su alberi (N-T-Mf-Mt + verifiche statiche/fatica)", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", ["cdm-1207", "cdm-e"]);
+  add("2026-12-07", "E · Esercizi di fatica 10.1, 10.2, 10.4, 10.6", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", ["cdm-1207", "cdm-e"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-07", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", "E · Fatica II, teoria: coefficiente di sicurezza, esplosione dei cicli, Miner", ["cdm-1207", "cdm-e"]);  // punto fisso: lezione propria del blocco per prima
+  add("2026-12-14", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", ["cdm-1214", "cdm-m"]);  // punto fisso: lezione propria del blocco per prima
+  add("2026-12-22", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", ["cdm-1222", "cdm-r"]);  // punto fisso: lezione propria del blocco per prima
   add("2026-12-08", "Esercizi su alberi e verifiche combinate (Immacolata)", "E · Fatica II, esercizi 10.1, 10.2, 10.4, 10.6 (Immacolata)", ["cdm-e"]);
   add("2026-12-08", "F · Effetto intaglio §1–4: tre tensioni, αk, ηk, βk", "E · Fatica II, esercizi 10.1, 10.2, 10.4, 10.6 (Immacolata)", ["cdm-e"]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-09", "Recupero cuscinetti volventi (durata L10, carico equivalente P) + esercizi", "F · Effetto intaglio I, §1–4: tre tensioni, αk, ηk, βk", ["cdm-f"]);
@@ -2273,8 +2283,8 @@ window.CDM_REMAP = (() => {
   add("2026-12-12", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", "G · Tensione ideale II: affaticante, esempi §4–5 + es. 6.3–6.7", ["cdm-g"]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-14", "Chiusura ultimi argomenti arretrati (molle, linguette, chiavette)", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", ["cdm-i", "cdm-l"]);
   add("2026-12-14", "M · Alberi di trasmissione: schemi, perni, deformazione", "I + L · Contatto di Hertz e forcella-spinotto (es. I 5.6, L 4.1)", ["cdm-i", "cdm-l"]);  // titolo già migrato (ripianificazione del 5/12)
-  add("2026-12-14", "Esercizi riepilogativi su tutti i componenti", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", ["cdm-m"]);
-  add("2026-12-14", "M · Esercizi alberi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", ["cdm-m"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-14", "Esercizi riepilogativi su tutti i componenti", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", ["cdm-1214", "cdm-m"]);
+  add("2026-12-14", "M · Esercizi alberi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", "M · Alberi, teoria: schemi di calcolo, perni, deformazione", ["cdm-1214", "cdm-m"]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-15", "Esercizi mirati su collegamenti e verifiche combinate", "M · Alberi, esercizi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", ["cdm-m"]);
   add("2026-12-15", "N · Travi curve: Winkler e gancio da gru (es. 7.1, 7.4, 7.13)", "M · Alberi, esercizi 2.1 (l = 1000 mm), 3.1, 3.2 + freccia", ["cdm-m"]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-16", "Consolidamento cuscinetti + ruote dentate + alberi", "N · Travi curve: Winkler e gancio da gru (es. 7.1, 7.4, 7.13)", ["cdm-n"]);
@@ -2289,8 +2299,8 @@ window.CDM_REMAP = (() => {
   add("2026-12-21", "Q · Biella: fusto e piede di biella (es. 4.1–4.3)", "P · Tubi III: tubo elastoplastico e autoforzamento (es. 19.1, 19.2, 19.6)", ["cdm-p"]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-22", "Tema d'esame #4 (riduci uso appunti)", "Q · Biella: carichi, fusto e piede (es. 4.1–4.3)", ["cdm-q"]);
   add("2026-12-22", "R · Spinotto: carichi e dimensionamento (es. 5.1–5.3)", "Q · Biella: carichi, fusto e piede (es. 4.1–4.3)", ["cdm-q"]);  // titolo già migrato (ripianificazione del 5/12)
-  add("2026-12-22", "Approfondimento errori emersi nei temi #1-#4", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", ["cdm-r"]);
-  add("2026-12-22", "Mappa lacune + scheda formule di tutto il programma", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", ["cdm-r"]);  // titolo già migrato (ripianificazione del 5/12)
+  add("2026-12-22", "Approfondimento errori emersi nei temi #1-#4", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", ["cdm-1222", "cdm-r"]);
+  add("2026-12-22", "Mappa lacune + scheda formule di tutto il programma", "R · Spinotto, prima parte: carichi, tensione globale e ovalizzante", ["cdm-1222", "cdm-r"]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-23", "Tema d'esame #5 (quasi a tempo)", "R · Spinotto, seconda parte (es. 5.1–5.3) + mappa lacune e scheda formule", ["cdm-r", S]);
   add("2026-12-23", "Tema #1 guidato, libro aperto (pacchetto 1)", "R · Spinotto, seconda parte (es. 5.1–5.3) + mappa lacune e scheda formule", ["cdm-r", S]);  // titolo già migrato (ripianificazione del 5/12)
   add("2026-12-24", "Ripasso teoria essenziale + 1 esercizio mirato (Vigilia)", "Ripasso teoria A–G + 1 esercizio mirato (Vigilia)", [S]);
@@ -5885,6 +5895,30 @@ window.SpotifyController = (() => {
     return out;
   }
 
+  /**
+   * Inserimenti una tantum di blocchi (window.RM_BLOCK_INSERTS), registrati in state.appliedInserts:
+   * ogni inserimento si applica una sola volta (se l'utente poi cancella il blocco, non torna),
+   * mai due volte nello stesso giorno (uid fisso) e mai in un giorno già passato.
+   */
+  function applyBlockInserts(s, appliedRaw) {
+    const list = Array.isArray(window.RM_BLOCK_INSERTS) ? window.RM_BLOCK_INSERTS : [];
+    const applied = new Set(Array.isArray(appliedRaw) ? appliedRaw.filter(x => typeof x === "string" && x.length <= 80).slice(-200) : []);
+    const today = U.today();
+    for (const ins of list) {
+      if (!isObj(ins) || typeof ins.id !== "string" || !/^ins-[a-z0-9-]{3,60}$/.test(ins.id) || !U.isIso(ins.date) || !isObj(ins.block)) continue;
+      if (applied.has(ins.id) || ins.date < today) continue;
+      for (const key of ["daysA", "daysB"]) {
+        const day = Array.isArray(s[key]) ? s[key].find(d => d.date === ins.date) : null;
+        if (!day || day.excluded || day.blocks.some(x => x.uid === ins.id)) continue;
+        const nb = normalizeBlock({ ...ins.block, uid: ins.id, done: false }, new Set(day.blocks.map(x => x.uid)));
+        if (nb) { day.blocks.push(nb); P.sortBlocks(day.blocks); }
+      }
+      applied.add(ins.id);
+    }
+    s.appliedInserts = [...applied];
+    return s;
+  }
+
   /** Ricostruisce i giorni partendo dal template: date e "tipo" vengono SEMPRE dal piano originale. */
   function normalizeDays(rawDays, template) {
     const rawByDate = new Map();
@@ -5919,7 +5953,8 @@ window.SpotifyController = (() => {
     const suffix = b.title.slice(base.length); // " (parte 1/2)" se presente
     const hit = map[`${U.isIso(b.movedFrom) ? b.movedFrom : date}|${base}`] || map[`${date}|${base}`];
     if (!hit) return b;
-    return { ...b, title: hit.title + suffix, lessons: hit.lessons };
+    // le lezioni scelte a mano dall'utente non si toccano (cambia solo il titolo)
+    return { ...b, title: hit.title + suffix, lessons: b.lessonsManual === true ? b.lessons : hit.lessons };
   }
 
   /**
@@ -5939,6 +5974,10 @@ window.SpotifyController = (() => {
       .filter((x, i, a) => typeof x === "string" && LESSON_BY_ID.has(x) && a.indexOf(x) === i)
       .map((x, i) => [x, i]).sort((p, q) => ord(p[0]) - ord(q[0]) || p[1] - q[1]).map(p => p[0]);
     if (!add.length) return b;
+    // con più blocchi della stessa materia nello stesso giorno, la lezione "propria" del blocco
+    // (messa per prima dalla rimappatura) resta per prima; le altre la seguono in ordine di corso
+    const own = Array.isArray(b.lessons) && add.includes(b.lessons[0]) ? b.lessons[0] : null;
+    if (own) add.splice(0, add.length, own, ...add.filter(x => x !== own));
     const prev = Array.isArray(b.lessons) ? b.lessons.filter(x => !add.includes(x)) : [];
     return { ...b, lessons: [...add, ...prev].slice(0, 6) };
   }
@@ -6038,12 +6077,13 @@ window.SpotifyController = (() => {
     }
     s.quiz = window.Quiz.normalizeStats(raw.quiz);
     s.meta = { updatedAt: Number.isFinite(raw.meta?.updatedAt) ? raw.meta.updatedAt : 0 };
+    applyBlockInserts(s, raw.appliedInserts);
     return s;
   }
 
   function loadState() {
     const raw = S.getItem(CFG.LS_STATE);
-    if (!raw) return buildInitialState();
+    if (!raw) return applyBlockInserts(buildInitialState(), []);
     try { return normalizeState(JSON.parse(raw)); }
     catch (e) {
       console.error("[Roadmap] stato salvato illeggibile, ne conservo una copia", e);
