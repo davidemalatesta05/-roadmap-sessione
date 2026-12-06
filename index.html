@@ -5815,7 +5815,7 @@ window.SpotifyController = (() => {
   const EXAM_STATUSES = ["Da Iniziare", "In Corso", "Pronto", "Superato", "Rimandato"];
   const LS_THEME_FAST = "rm_theme_fast";
   // Campi che seguono l'utente su tutti i dispositivi; gli altri restano locali (vista aperta, timer...)
-  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify", "lessonProgress", "quiz"];
+  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify", "lessonProgress", "quiz", "appliedRealign", "appliedInserts"];
   const LESSON_INDEX = Array.isArray(window.LESSON_INDEX) ? window.LESSON_INDEX : [];
   const LESSON_BY_ID = new Map(LESSON_INDEX.map(l => [l.id, l]));
 
@@ -5930,6 +5930,7 @@ window.SpotifyController = (() => {
    * cambiato a mano e non va sovrascritto.
    */
   const REALIGN = Object.freeze({ id: "realign-20261206", from: "2026-12-06", until: "2026-12-08" });
+  let realignRanOnLoad = false;
   function realignDays(days, template, cutoff) {
     const fresh = new Map(normalizeDays(null, template).map(d => [d.date, d]));
     const sameSlot = (a, b) => a.subject === b.subject && a.start === b.start;
@@ -5939,7 +5940,8 @@ window.SpotifyController = (() => {
         continue;
       }
       const f = fresh.get(d.date);
-      if (d.date < cutoff || !f) continue;
+      // un giorno escluso dall'utente resta escluso (scelta sua)
+      if (d.date < cutoff || !f || d.excluded === true) continue;
       const nb = f.blocks.map(b => ({ ...b, ...(b.lessons ? { lessons: b.lessons.slice() } : {}) }));
       const kept = [];
       for (const o of d.blocks) {
@@ -5957,9 +5959,14 @@ window.SpotifyController = (() => {
           m.lessons = (o.lessons || []).slice(); m.lessonsManual = true;
         }
       }
+      // gli inserimenti del giorno fanno parte del piano: se mancano (persi con "Ripianifica" o con la sync) tornano
+      for (const ins of (Array.isArray(window.RM_BLOCK_INSERTS) ? window.RM_BLOCK_INSERTS : [])) {
+        if (!isObj(ins) || ins.date !== d.date || !isObj(ins.block) || typeof ins.id !== "string" || kept.some(x => x.uid === ins.id)) continue;
+        const nbk = normalizeBlock({ ...ins.block, uid: ins.id, done: false }, new Set());
+        if (nbk) kept.push(nbk);
+      }
       d.blocks = [...nb, ...kept];
       P.sortBlocks(d.blocks);
-      delete d.excluded; delete d.excludeReason;
     }
   }
   function applyRealign(s, appliedRaw) {
@@ -5971,6 +5978,7 @@ window.SpotifyController = (() => {
         realignDays(s.daysA, DATA.pianoA, cutoff);
         realignDays(s.daysB, DATA.pianoB, cutoff);
         for (const k of ["backlogA", "backlogB"]) s[k] = (s[k] || []).filter(i => i.origDate >= REALIGN.from);
+        realignRanOnLoad = true;
       }
       applied.add(REALIGN.id);
     }
@@ -6453,10 +6461,14 @@ window.SpotifyController = (() => {
     }
 
     function applyRemote(remote) {
-      appState = normalizeState({ ...appState, ...remote.data, meta: { updatedAt: remote.updatedAt } });
+      // i marcatori una tantum vengono dal cloud: se mancano (dati scritti da una versione precedente),
+      // riallineamento e inserimenti si applicano anche ai dati scaricati
+      appState = normalizeState({ ...appState, appliedRealign: undefined, appliedInserts: undefined, ...remote.data, meta: { updatedAt: remote.updatedAt } });
       saveState({ fromRemote: true });
       S.setItem(LS_SEEN, String(remote.updatedAt));
       S.setItem(LS_DIRTY, "0");
+      // dati del cloud appena riallineati: rimando su la versione pulita
+      if (realignRanOnLoad) { realignRanOnLoad = false; lastSyncedJson = ""; saveState(); }
       undoStack.length = 0;
       renderAll();
       showToast("Dati aggiornati dall'altro dispositivo.", "ok");
@@ -8441,6 +8453,7 @@ window.SpotifyController = (() => {
       completePhase(true);
       showToast("Il pomodoro è terminato mentre l'app era chiusa: minuti registrati.", "info");
     }
+    if (realignRanOnLoad) { realignRanOnLoad = false; lastSyncedJson = ""; }
     saveState();
 
     bindEvents();
