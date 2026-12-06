@@ -5919,6 +5919,65 @@ window.SpotifyController = (() => {
     return s;
   }
 
+  /**
+   * Riallineamento una tantum al piano curato (ripianificazione del 5/12), registrato in state.appliedRealign.
+   * - giorni da oggi (e non prima di `from`) in poi: blocchi come nel piano, così spariscono i blocchi
+   *   ridistribuiti da "Ripianifica" (che rimescolava il piano); restano i blocchi già spuntati, quelli
+   *   inseriti una tantum ("ins-…") e le lezioni scelte a mano;
+   * - blocchi non spuntati prima di `from`: già assorbiti dalla ripianificazione → `skipped` (niente banner,
+   *   niente ore finte nelle statistiche); ore "da ricollocare" nate prima di `from`: tolte.
+   * Si applica una sola volta per dispositivo e solo entro `until`: dopo, il piano può essere stato
+   * cambiato a mano e non va sovrascritto.
+   */
+  const REALIGN = Object.freeze({ id: "realign-20261206", from: "2026-12-06", until: "2026-12-08" });
+  function realignDays(days, template, cutoff) {
+    const fresh = new Map(normalizeDays(null, template).map(d => [d.date, d]));
+    const sameSlot = (a, b) => a.subject === b.subject && a.start === b.start;
+    for (const d of days) {
+      if (d.date < REALIGN.from) {
+        for (const b of d.blocks) if (P.isStudy(b) && !b.done) b.skipped = true;
+        continue;
+      }
+      const f = fresh.get(d.date);
+      if (d.date < cutoff || !f) continue;
+      const nb = f.blocks.map(b => ({ ...b, ...(b.lessons ? { lessons: b.lessons.slice() } : {}) }));
+      const kept = [];
+      for (const o of d.blocks) {
+        if (o.uid.startsWith("ins-")) {
+          // "Ripianifica" poteva riscrivere il contenuto dello slot: rimetto quello dell'inserimento
+          const def = (Array.isArray(window.RM_BLOCK_INSERTS) ? window.RM_BLOCK_INSERTS : []).find(i => isObj(i) && i.id === o.uid && i.date === d.date && isObj(i.block));
+          const fixed = def ? normalizeBlock({ ...def.block, uid: o.uid, done: o.done }, new Set()) : null;
+          kept.push(fixed || o);
+          continue;
+        }
+        const m = nb.find(n => sameSlot(n, o) && !n.done);
+        if (o.done) {
+          if (m) { m.done = true; m.uid = o.uid; } else kept.push(o);
+        } else if (o.lessonsManual === true && m) {
+          m.lessons = (o.lessons || []).slice(); m.lessonsManual = true;
+        }
+      }
+      d.blocks = [...nb, ...kept];
+      P.sortBlocks(d.blocks);
+      delete d.excluded; delete d.excludeReason;
+    }
+  }
+  function applyRealign(s, appliedRaw) {
+    const applied = new Set(Array.isArray(appliedRaw) ? appliedRaw.filter(x => typeof x === "string" && x.length <= 80).slice(-50) : []);
+    const today = U.today();
+    if (!applied.has(REALIGN.id) && today >= REALIGN.from) {
+      if (today <= REALIGN.until) {
+        const cutoff = today > REALIGN.from ? today : REALIGN.from;
+        realignDays(s.daysA, DATA.pianoA, cutoff);
+        realignDays(s.daysB, DATA.pianoB, cutoff);
+        for (const k of ["backlogA", "backlogB"]) s[k] = (s[k] || []).filter(i => i.origDate >= REALIGN.from);
+      }
+      applied.add(REALIGN.id);
+    }
+    s.appliedRealign = [...applied];
+    return s;
+  }
+
   /** Ricostruisce i giorni partendo dal template: date e "tipo" vengono SEMPRE dal piano originale. */
   function normalizeDays(rawDays, template) {
     const rawByDate = new Map();
@@ -6077,13 +6136,14 @@ window.SpotifyController = (() => {
     }
     s.quiz = window.Quiz.normalizeStats(raw.quiz);
     s.meta = { updatedAt: Number.isFinite(raw.meta?.updatedAt) ? raw.meta.updatedAt : 0 };
+    applyRealign(s, raw.appliedRealign);
     applyBlockInserts(s, raw.appliedInserts);
     return s;
   }
 
   function loadState() {
     const raw = S.getItem(CFG.LS_STATE);
-    if (!raw) return applyBlockInserts(buildInitialState(), []);
+    if (!raw) return applyBlockInserts(applyRealign(buildInitialState(), []), []);
     try { return normalizeState(JSON.parse(raw)); }
     catch (e) {
       console.error("[Roadmap] stato salvato illeggibile, ne conservo una copia", e);
@@ -6773,7 +6833,7 @@ window.SpotifyController = (() => {
     if (recoverable.length && appState.dismissedMissed !== `${U.today()}|${appState.plan}`) {
       const h = recoverable.reduce((s, r) => s + r.hours, 0);
       parts.push(`<div class="adapt-banner"><div>⏳ <strong>${recoverable.length} blocchi non spuntati</strong> nei giorni passati (${U.fmtH(h)} h). Li ridistribuisco nei prossimi giorni liberi, prima dei rispettivi esami?</div>
-        <div class="flex-gap"><button class="g-btn g-btn-primary" data-act="resched-missed">↻ Ripianifica</button><button class="g-btn" data-act="missed-done">✓ Li avevo fatti</button><button class="g-btn" data-act="missed-later">Dopo</button></div></div>`);
+        <div class="flex-gap"><button class="g-btn g-btn-primary" data-act="missed-done">✓ Li avevo fatti</button><button class="g-btn" data-act="missed-later">Dopo</button><button class="g-btn" data-act="resched-missed" title="Sposta i blocchi arretrati nei prossimi giorni: cambia il piano dei giorni seguenti">↻ Ripianifica (cambia i prossimi giorni)</button></div></div>`);
     }
     const bl = currentBacklog();
     if (bl.length) {
