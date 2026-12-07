@@ -1962,11 +1962,11 @@ body[data-theme="midnight"] .lesson a.lesson-link { color: #93c5fd; }
       <div id="rsInfo" style="font-size:13px;line-height:1.5;"></div>
       <label class="field-lbl" for="rsDoneHours">Ore che sei comunque riuscito a fare</label>
       <input id="rsDoneHours" type="number" step="0.25" min="0" class="glass-input" value="0" />
-      <div class="hint">Il resto viene spostato in automatico nei primi giorni liberi <strong>prima dell'esame</strong> di quella materia, rispettando il tuo limite di ore al giorno.</div>
+      <div class="hint">La lezione rimandata diventa la <strong>prossima</strong> di quella materia: se il prossimo giorno in cui la studi ha spazio (entro il tuo limite di ore) la aggiungo lì, altrimenti tutte le lezioni successive slittano di un blocco, sempre <strong>prima dell'esame</strong>.</div>
       <div id="rsError" class="protocol-alert hidden" style="margin-top:12px;"></div>
       <div class="flex-gap mt-16" style="justify-content:flex-end;">
         <button class="g-btn" onclick="window.RM.closeModal('reschedModal')">Annulla</button>
-        <button class="g-btn g-btn-primary" onclick="window.RM.confirmReschedule()">Ripianifica</button>
+        <button class="g-btn g-btn-primary" onclick="window.RM.confirmReschedule()">Rimanda</button>
       </div>
     </div>
   </div>
@@ -2484,6 +2484,38 @@ window.FMM_REMAP = (() => {
   add("2027-01-10", "Ripasso orale generale e diagrammi p-V / T-s / h-s", "Formulario completo + diagrammi p-V, T-s, p-θ", [E]);
   add("2027-01-11", "Ripasso leggero formule, grafici e checklist errori", "Ripasso leggero: formulario ed errori tipici", [E]);
 
+  // --- 7/12: FMM spostato a gennaio (richiesta di Davide). Le lezioni da 03 in poi si fanno
+  //     nei blocchi FMM di gennaio, in ordine di programma; i ripassi già previsti restano dopo.
+  //     Ogni voce ha due chiavi: titolo originale del piano e titolo già migrato (stati salvati).
+  const re = (date, oldOriginal, oldMigrated, title, lessons) => {
+    add(date, oldOriginal, title, lessons);
+    if (oldMigrated && oldMigrated !== oldOriginal) add(date, oldMigrated, title, lessons);
+  };
+  re("2027-01-01", "Lettura leggera teoria e grafici (senza conti pesanti)", "Lettura leggera: grafici chiave (cicli, curve, inquinanti)",
+    "Si riparte con FMM: 03 · Prestazioni (nucleo)", ["fmm-03"]);
+  // Piano A: 1 h al giorno 13–16/01 (lezioni da 1 h), poi 19–22/01 il resto del programma
+  re("2027-01-13", "Rilettura rapida appunti Parte 1 (mantenimento)", "Mantenimento: quiz FMM argomenti 01–07", "04 · Riempimento e fasatura variabile", ["fmm-04"]);
+  re("2027-01-14", "Rilettura rapida appunti Parte 2 (mantenimento)", "Mantenimento: quiz FMM argomenti 08–16", "06 · Sovralimentazione I: volumetrico, intercooler", ["fmm-06"]);
+  re("2027-01-15", "1 esercizio veloce per non perdere la mano", "1 esercizio veloce dal pacchetto esercizi", "06b · Turbo: mappa, matching, turbolag", ["fmm-06b"]);
+  re("2027-01-16", "Rilettura rapida cicli MCI", "Rilettura cicli, diagramma di indicatore e fasatura", "08 · Motori a 2 tempi", ["fmm-08"]);
+  re("2027-01-19", "Ripasso profondo termodinamica, Eulero, triangoli velocità", "Ripasso profondo 01–03: fondamenti, cicli, prestazioni", "05 · Frazionamento + esercizi pme, cs, λv, frazionamento", ["fmm-05", X]);
+  re("2027-01-19", "Esercizi pompe centrifughe, impianti e cavitazione", "Esercizi: pme, cs, λv, frazionamento (pacchetto A + B1–B6)", "07 · Turbomacchine + 07b · Choking, Hugoniot (dimostrazioni)", ["fmm-07", "fmm-07b"]);
+  re("2027-01-20", "Compressori centrifughi/assiali + turbine (teoria + grafici h-s)", "06–07 · Sovralimentazione e turbomacchine (dimostrazioni)", "09 · Alimentazione AS + 11 · Combustione AS", ["fmm-09", "fmm-11"]);
+  re("2027-01-20", "Esercizi completi su turbomacchine", "Esercizi turbomacchine (B7–B10) + quiz argomento 07", "10 · Turbolenza + 12 · Detonazione + 13 · Emissioni", ["fmm-10", "fmm-12", "fmm-13"]);
+  re("2027-01-21", "Cicli MCI ideali/reali, rendimenti, curve caratteristiche", "04 · 05 · 08: riempimento, frazionamento, 2 tempi", "14 · Diesel + esercizi turbomacchine (B7–B10)", ["fmm-14", X]);
+  re("2027-01-21", "Esercizi su bilanci energetici, pme, consumi specifici (bsfc)", "Esercizi numerici + quiz FMM simulazione", "15 · Combustioni innovative e H₂ + esercizi numerici", ["fmm-15", X]);
+  re("2027-01-22", "Riempimento, fasatura, sovralimentazione, combustione/emissioni", "09–13 · Iniezione, turbolenza, combustione, detonazione, emissioni", "16 · Veicolo e ibridi + quiz FMM", ["fmm-16", E]);
+  // Piano B: esame FMM anticipato, primo studio 4–8/01, poi simulazioni come prima
+  re("2027-01-04", "[PIANO B] Ripasso intensivo termodinamica, Eulero, pompe e cavitazione", "[PIANO B] Ripasso 01–03: fondamenti, cicli, prestazioni", "[PIANO B] 04 · Riempimento + 06 · Sovralimentazione I + 06b · Turbo", ["fmm-04", "fmm-06", "fmm-06b"]);
+  re("2027-01-04", "Esercizi completi su macchine operatrici", "Esercizi: pme, cs, λv, frazionamento (pacchetto A + B1–B6)", "05 · Frazionamento + esercizi pme, cs, λv, frazionamento", ["fmm-05", X]);
+  re("2027-01-05", "Compressori centrifughi/assiali e turbine (teoria + grafici h-s)", "06–07 · Sovralimentazione e turbomacchine (dimostrazioni)", "07 · Turbomacchine + 07b · Choking, Hugoniot (dimostrazioni)", ["fmm-07", "fmm-07b"]);
+  re("2027-01-05", "Esercizi completi su turbomacchine", "Esercizi turbomacchine (B7–B10) + quiz argomento 07", "08 · 2 tempi + 09 · Alimentazione AS + 10 · Turbolenza", ["fmm-08", "fmm-09", "fmm-10"]);
+  re("2027-01-06", "Cicli MCI (Otto, Diesel, Sabathé), rendimenti e curve prestazionali", "04 · 05 · 08: riempimento, frazionamento, 2 tempi", "11 · Combustione AS + esercizi turbomacchine (B7–B10)", ["fmm-11", X]);
+  re("2027-01-06", "Esercizi su bilanci energetici, pme e bsfc", "Esercizi numerici + quiz FMM simulazione", "12 · Detonazione + 13 · Emissioni", ["fmm-12", "fmm-13"]);
+  re("2027-01-07", "Riempimento, fasatura, sovralimentazione e combustione", "09–13 · Iniezione, turbolenza, combustione, detonazione, emissioni", "14 · Diesel + esercizi numerici", ["fmm-14", X]);
+  re("2027-01-07", "Tema d'esame completo #1 cronometrato + correzione", "14–16 · Diesel, innovative e H₂, ibridi + simulazione test #1", "15 · Combustioni innovative e H₂ + quiz FMM", ["fmm-15", E]);
+  re("2027-01-08", "Tema d'esame completo #2 cronometrato", "Simulazione test #2 + esercizi numerici", "16 · Veicolo e ibridi + simulazione test #1", ["fmm-16", E]);
+
   return Object.freeze(R);
 })();
 
@@ -2533,7 +2565,7 @@ window.CAD_REMAP = (() => {
   return Object.freeze(R);
 })();
 
-window.LESSONS_VERSION = "ab6a0015e8";
+window.LESSONS_VERSION = "113ac8cca7";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -3481,9 +3513,6 @@ window.LESSON_INDEX = [
    "piano quotato",
    "regolazione del carico",
    "farfalla"
-  ],
-  "days": [
-   "2026-12-06"
   ]
  },
  {
@@ -3513,9 +3542,6 @@ window.LESSON_INDEX = [
    "trombette",
    "pompaggio",
    "eivc"
-  ],
-  "days": [
-   "2026-12-07"
   ]
  },
  {
@@ -3539,9 +3565,6 @@ window.LESSON_INDEX = [
    "equilibratura",
    "corsa",
    "alesaggio"
-  ],
-  "days": [
-   "2026-12-08"
   ]
  },
  {
@@ -3573,9 +3596,6 @@ window.LESSON_INDEX = [
    "eat",
    "ibrida",
    "area di pompaggio"
-  ],
-  "days": [
-   "2026-12-09"
   ]
  },
  {
@@ -3609,9 +3629,6 @@ window.LESSON_INDEX = [
    "mgu-h",
    "twincharger",
    "ibrida"
-  ],
-  "days": [
-   "2026-12-10"
   ]
  },
  {
@@ -3643,9 +3660,6 @@ window.LESSON_INDEX = [
    "mach",
    "de laval",
    "turbina ad azione"
-  ],
-  "days": [
-   "2026-12-13"
   ]
  },
  {
@@ -3673,9 +3687,6 @@ window.LESSON_INDEX = [
    "coefficiente di perdita",
    "pale simmetriche",
    "triangoli di velocità"
-  ],
-  "days": [
-   "2026-12-14"
   ]
  },
  {
@@ -3704,9 +3715,6 @@ window.LESSON_INDEX = [
    "uniflow",
    "rapporto di compressione effettivo",
    "espansione risonante"
-  ],
-  "days": [
-   "2026-12-15"
   ]
  },
  {
@@ -3740,9 +3748,6 @@ window.LESSON_INDEX = [
    "wide spacing",
    "closed spacing",
    "common rail benzina"
-  ],
-  "days": [
-   "2026-12-16"
   ]
  },
  {
@@ -3771,9 +3776,6 @@ window.LESSON_INDEX = [
    "tumble",
    "swirl",
    "squish"
-  ],
-  "days": [
-   "2026-12-17"
   ]
  },
  {
@@ -3808,9 +3810,6 @@ window.LESSON_INDEX = [
    "ahrr",
    "frazione di massa bruciata",
    "variabilità ciclica"
-  ],
-  "days": [
-   "2026-12-18"
   ]
  },
  {
@@ -3878,9 +3877,6 @@ window.LESSON_INDEX = [
    "rigenerazione",
    "egr interno",
    "incrocio"
-  ],
-  "days": [
-   "2026-12-21"
   ]
  },
  {
@@ -3919,9 +3915,6 @@ window.LESSON_INDEX = [
    "fap",
    "rigenerazione",
    "ossido di cerio"
-  ],
-  "days": [
-   "2026-12-23"
   ]
  },
  {
@@ -3956,9 +3949,6 @@ window.LESSON_INDEX = [
    "pfi",
    "steam methane reforming",
    "ammoniaca"
-  ],
-  "days": [
-   "2026-12-27"
   ]
  },
  {
@@ -4003,9 +3993,6 @@ window.LESSON_INDEX = [
    "wltp",
    "co2 equivalente",
    "f1 batteria"
-  ],
-  "days": [
-   "2026-12-28"
   ]
  },
  {
@@ -4371,8 +4358,8 @@ window.LESSON_INDEX = [
   ]
  }
 ];
-window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02", "2026-12-04|CdM": "cdm-1204", "2026-12-04|FPCAD - CAD": "fpcad-1204", "2026-12-06|FMM": "fmm-03", "2026-12-07|CdM": "cdm-1205", "2026-12-07|FMM": "fmm-04", "2026-12-08|CdM": "cdm-1207", "2026-12-08|FMM": "fmm-05", "2026-12-09|CdM": "cdm-1208", "2026-12-09|FMM": "fmm-06", "2026-12-10|CdM": "cdm-1209", "2026-12-10|FMM": "fmm-06b", "2026-12-11|CdM": "cdm-1210", "2026-12-11|FPCAD - CAD": "fpcad-1211", "2026-12-12|CdM": "cdm-1211", "2026-12-12|FPCAD - CAD": "fpcad-1205", "2026-12-13|FMM": "fmm-07", "2026-12-14|CdM": "cdm-1212", "2026-12-14|FMM": "fmm-07b", "2026-12-15|CdM": "cdm-1214", "2026-12-15|FMM": "fmm-08", "2026-12-16|CdM": "cdm-1215", "2026-12-16|FMM": "fmm-09", "2026-12-17|CdM": "cdm-1216", "2026-12-17|FMM": "fmm-10", "2026-12-18|CdM": "cdm-1217", "2026-12-18|FMM": "fmm-11", "2026-12-19|CdM": "cdm-1218", "2026-12-19|FPCAD - CAD": "fpcad-1219", "2026-12-21|CdM": "cdm-1219", "2026-12-21|FMM": "fmm-13", "2026-12-22|CdM": "cdm-1221", "2026-12-22|FPCAD - CAD": "fpcad-1222", "2026-12-23|CdM": "cdm-1222", "2026-12-23|FMM": "fmm-14", "2026-12-27|FMM": "fmm-15", "2026-12-28|FMM": "fmm-16", "2027-01-29|FPCAD - CAD": "fpcad-1212", "2027-01-30|FPCAD - CAD": "fpcad-0129", "2027-02-01|FPCAD - CAD": "fpcad-0130"};
-window.RM_DAY_EXTRA = {"2026-12-04|CdM": ["cdm-1203"], "2026-12-05|CdM": ["cdm-1204"], "2026-12-07|CdM": ["cdm-1207"], "2026-12-14|CdM": ["cdm-1214"], "2026-12-21|FMM": ["fmm-12"], "2026-12-22|CdM": ["cdm-1222"], "2027-01-31|FPCAD - CAD": ["fpcad-0130"]};
+window.RM_DAY_LESSONS = {"2026-12-03|CdM": "cdm-1203", "2026-12-03|FMM": "fmm-02", "2026-12-04|CdM": "cdm-1204", "2026-12-04|FPCAD - CAD": "fpcad-1204", "2026-12-07|CdM": "cdm-1205", "2026-12-08|CdM": "cdm-1207", "2026-12-09|CdM": "cdm-1208", "2026-12-10|CdM": "cdm-1209", "2026-12-11|CdM": "cdm-1210", "2026-12-11|FPCAD - CAD": "fpcad-1211", "2026-12-12|CdM": "cdm-1211", "2026-12-12|FPCAD - CAD": "fpcad-1205", "2026-12-14|CdM": "cdm-1212", "2026-12-15|CdM": "cdm-1214", "2026-12-16|CdM": "cdm-1215", "2026-12-17|CdM": "cdm-1216", "2026-12-18|CdM": "cdm-1217", "2026-12-19|CdM": "cdm-1218", "2026-12-19|FPCAD - CAD": "fpcad-1219", "2026-12-21|CdM": "cdm-1219", "2026-12-22|CdM": "cdm-1221", "2026-12-22|FPCAD - CAD": "fpcad-1222", "2026-12-23|CdM": "cdm-1222", "2027-01-29|FPCAD - CAD": "fpcad-1212", "2027-01-30|FPCAD - CAD": "fpcad-0129", "2027-02-01|FPCAD - CAD": "fpcad-0130"};
+window.RM_DAY_EXTRA = {"2026-12-04|CdM": ["cdm-1203"], "2026-12-05|CdM": ["cdm-1204"], "2026-12-07|CdM": ["cdm-1207"], "2026-12-14|CdM": ["cdm-1214"], "2026-12-22|CdM": ["cdm-1222"], "2027-01-31|FPCAD - CAD": ["fpcad-0130"]};
 
 // ============================================================================
 // PLANNER ADATTIVO — funzioni pure sui giorni del piano (nessun accesso al DOM)
@@ -4480,8 +4467,9 @@ window.Planner = (() => {
     if (!(remaining > 0)) return 0;
     // avoidDate: il giorno da cui il blocco è stato tolto (non deve tornarci)
     const inRange = ctx.dates.filter(d => d >= ctx.earliest && d < item.deadline && d !== item.avoidDate);
-    // Prima i giorni DOPO quello originale (in avanti), poi quelli prima (dal più vicino)
-    const order = inRange.filter(d => d > item.origDate).concat(inRange.filter(d => d <= item.origDate).reverse());
+    // Prima i giorni DOPO `after` (default: il giorno d'origine), in avanti; poi quelli prima, dal più vicino.
+    const after = typeof item.after === "string" && item.after > item.origDate ? item.after : item.origDate;
+    const order = inRange.filter(d => d > after).concat(inRange.filter(d => d <= after).reverse());
     const placed = [];
     for (const date of order) {
       if (remaining <= 0) break;
@@ -4585,6 +4573,83 @@ window.Planner = (() => {
     return changed;
   }
 
+  /** Prossimi blocchi futuri di `subject` prima della scadenza: [{date, b}] in ordine di data e ora. */
+  function futureSlots(subject, deadline, ctx, avoid) {
+    const out = [];
+    for (const date of ctx.dates) {
+      if (date < ctx.earliest || date >= deadline || date === avoid) continue;
+      const day = ctx.byDate.get(date);
+      if (!day || day.excluded) continue;
+      for (const b of day.blocks) if (isStudy(b) && !b.done && !b.skipped && b.subject === subject) out.push({ date, b });
+    }
+    return out.sort((x, y) => cmp(x.date, y.date) || parseHM(x.b.start) - parseHM(y.b.start));
+  }
+
+  /**
+   * RIMANDA blocchi (arretrati, esclusi o "non riesco a farlo") rispettando l'ordine del programma:
+   * la prossima volta che si studia quella materia si fa la lezione rimandata.
+   *  1) "accodamento": se il prossimo giorno in cui c'è quella materia ha spazio (limite ore/giorno e
+   *     una finestra libera abbastanza lunga), la lezione rimandata si aggiunge in quel giorno;
+   *  2) altrimenti "slittamento": serve uno slot in più dopo l'ultimo blocco futuro della materia
+   *     (prima del suo esame); poi i contenuti di tutti i blocchi futuri della materia scorrono di un
+   *     posto in ordine di programma (riordino), così il prossimo blocco fa la lezione rimandata.
+   * Le ore che non entrano prima dell'esame finiscono in overflow: nessuna ora sparisce in silenzio.
+   * refs: [{date, uid, hours?}]. Modifica `days` in place.
+   */
+  function postponeBlocks(days, refs, ctx) {
+    const sources = [];
+    for (const ref of Array.isArray(refs) ? refs : []) {
+      const day = ref && ctx.byDate.get(ref.date);
+      if (!day) continue;
+      const idx = day.blocks.findIndex(b => b.uid === ref.uid);
+      if (idx < 0 || !isStudy(day.blocks[idx]) || day.blocks[idx].done) continue;
+      sources.push({ day, idx, b: day.blocks[idx], hours: ref.hours != null ? roundQ(ref.hours) : roundQ(Number(day.blocks[idx].hours)) });
+    }
+    // dal più vecchio: così le lezioni rimandate mantengono tra loro l'ordine del programma
+    sources.sort((x, y) => cmp(x.day.date, y.day.date) || parseHM(x.b.start) - parseHM(y.b.start));
+    for (const s of sources) s.day.blocks.splice(s.day.blocks.indexOf(s.b), 1);
+    let hoursIn = 0, hoursPlaced = 0, appended = 0, shifted = 0;
+    const overflow = [], subjects = new Set(), avoid = new Set();
+    for (const s of sources) {
+      const b = s.b, hours = s.hours;
+      if (!(hours > 0)) continue;
+      hoursIn += hours;
+      subjects.add(b.subject); avoid.add(s.day.date);
+      const origDate = b.movedFrom && b.movedFrom < s.day.date ? b.movedFrom : s.day.date;
+      const deadline = deadlineFor(ctx.events, b.subject, s.day.date, ctx.sessionEnd);
+      const content = {
+        subject: b.subject, title: cleanTitle(b.title), hours, origDate, avoidDate: s.day.date, deadline,
+        lessons: Array.isArray(b.lessons) ? b.lessons.slice() : undefined
+      };
+      const slots = futureSlots(b.subject, deadline, ctx, s.day.date);
+      // 1) accodamento nel prossimo giorno di quella materia, se il carico lo permette
+      if (slots.length) {
+        const day = ctx.byDate.get(slots[0].date);
+        const room = floorQ(dayCap(day, ctx.byDate, ctx.opts) - dayLoad(day));
+        const minStart = day.date === ctx.todayIso ? ctx.nowMinutes + 15 : 0;
+        const win = hours <= ctx.opts.maxBlockHours && room >= hours
+          ? freeWindows(day, ctx.opts, minStart).find(w => (w[1] - w[0]) >= hours * 60) : null;
+        if (win) {
+          const nb = { uid: uid(), start: fmtHM(win[0]), end: fmtHM(win[0] + Math.round(hours * 60)),
+            subject: b.subject, title: content.title, hours, done: false, movedFrom: origDate };
+          if (content.lessons && content.lessons.length) nb.lessons = content.lessons.slice();
+          if (b.lessonsManual === true) nb.lessonsManual = true;
+          day.blocks.push(nb); sortBlocks(day.blocks);
+          hoursPlaced += hours; appended++;
+          continue;
+        }
+      }
+      // 2) slittamento: uno slot in più dopo l'ultimo blocco futuro della materia
+      content.after = slots.length ? slots[slots.length - 1].date : origDate;
+      const left = placeItem(content, ctx);
+      hoursPlaced += hours - left; shifted++;
+      if (left > 0) overflow.push({ uid: uid(), subject: content.subject, title: content.title, hours: left, origDate, deadline, lessons: content.lessons });
+    }
+    // i contenuti scorrono in ordine di programma: la lezione rimandata va nel primo blocco utile
+    const reordered = reorderSubjects([...subjects], ctx, [...avoid]);
+    return { count: sources.length, appended, shifted, reordered, hoursIn: roundQ(hoursIn), hoursPlaced: roundQ(hoursPlaced), overflow };
+  }
+
   function placeItems(items, ctx) {
     items.sort((a, b) => (a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : (a.origDate < b.origDate ? -1 : 1)));
     let hoursIn = 0, hoursPlaced = 0;
@@ -4625,13 +4690,13 @@ window.Planner = (() => {
       excluded.push(d.date);
       for (const b of d.blocks) if (isStudy(b) && !b.done) refs.push({ date: d.date, uid: b.uid });
     }
-    const result = rescheduleBlocks(days, refs, ctx);
+    const result = postponeBlocks(days, refs, ctx);
     return { excluded, skipped, result };
   }
 
   return {
     isStudy, examEvents, deadlineFor, dayLoad, dayCap, freeWindows, buildCtx,
-    placeItem, placeItems, reorderSubjects, rescheduleBlocks, collectMissed, excludeRange, cleanTitle, sortBlocks,
+    placeItem, placeItems, reorderSubjects, rescheduleBlocks, postponeBlocks, futureSlots, collectMissed, excludeRange, cleanTitle, sortBlocks,
     NOT_EXCLUDABLE
   };
 })();
@@ -5817,7 +5882,7 @@ window.SpotifyController = (() => {
   const EXAM_STATUSES = ["Da Iniziare", "In Corso", "Pronto", "Superato", "Rimandato"];
   const LS_THEME_FAST = "rm_theme_fast";
   // Campi che seguono l'utente su tutti i dispositivi; gli altri restano locali (vista aperta, timer...)
-  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify", "lessonProgress", "quiz", "appliedRealign", "appliedInserts"];
+  const SYNC_KEYS = ["plan", "theme", "blur", "daysA", "daysB", "checklist", "examGrades", "pomoLogMinutes", "backlogA", "backlogB", "settings", "spotify", "lessonProgress", "quiz", "appliedRealign", "appliedInserts", "appliedEdits"];
   const LESSON_INDEX = Array.isArray(window.LESSON_INDEX) ? window.LESSON_INDEX : [];
   const LESSON_BY_ID = new Map(LESSON_INDEX.map(l => [l.id, l]));
 
@@ -5933,6 +5998,7 @@ window.SpotifyController = (() => {
    */
   const REALIGN = Object.freeze({ id: "realign-20261206", from: "2026-12-06", until: "2026-12-08" });
   let realignRanOnLoad = false;
+  let realignJustRan = false; // vero solo durante la normalizzazione in cui il riallineamento è stato eseguito
   function realignDays(days, template, cutoff) {
     const fresh = new Map(normalizeDays(null, template).map(d => [d.date, d]));
     const sameSlot = (a, b) => a.subject === b.subject && a.start === b.start;
@@ -5972,6 +6038,7 @@ window.SpotifyController = (() => {
     }
   }
   function applyRealign(s, appliedRaw) {
+    realignJustRan = false;
     const applied = new Set(Array.isArray(appliedRaw) ? appliedRaw.filter(x => typeof x === "string" && x.length <= 80).slice(-50) : []);
     const today = U.today();
     if (!applied.has(REALIGN.id) && today >= REALIGN.from) {
@@ -5981,10 +6048,41 @@ window.SpotifyController = (() => {
         realignDays(s.daysB, DATA.pianoB, cutoff);
         for (const k of ["backlogA", "backlogB"]) s[k] = (s[k] || []).filter(i => i.origDate >= REALIGN.from);
         realignRanOnLoad = true;
+        realignJustRan = true;
       }
       applied.add(REALIGN.id);
     }
     s.appliedRealign = [...applied];
+    return s;
+  }
+
+  /**
+   * Modifiche una tantum al piano decise con Davide, registrate in state.appliedEdits (sincronizzato).
+   * "fmm-gennaio-20261207": FMM si studia da gennaio. Si tolgono i blocchi FMM non fatti dal 6/12 al
+   * 31/12 (quelli già passati restano come "saltati": niente banner, niente ore finte); le lezioni
+   * FMM sono già nei blocchi di gennaio (FMM_REMAP). Si applica una volta per dispositivo, e solo
+   * entro il 31/12 (dopo non c'è più niente da togliere).
+   */
+  const PLAN_EDITS = Object.freeze([{ id: "fmm-gennaio-20261207", subject: "FMM", skipFrom: "2026-12-06", removeFrom: "2026-12-07", to: "2026-12-31" }]);
+  function applyPlanEdits(s, appliedRaw) {
+    const applied = new Set(Array.isArray(appliedRaw) ? appliedRaw.filter(x => typeof x === "string" && x.length <= 80).slice(-50) : []);
+    const today = U.today();
+    for (const e of PLAN_EDITS) {
+      // se il riallineamento ha appena ricostruito i giorni dal piano originale, le modifiche già
+      // registrate vanno riapplicate, altrimenti i blocchi tolti tornerebbero
+      if (applied.has(e.id) && !realignJustRan) continue;
+      if (today <= e.to) {
+        for (const k of ["daysA", "daysB"]) for (const d of s[k]) {
+          if (d.date < e.skipFrom || d.date > e.to) continue;
+          const mine = b => b.subject === e.subject && P.isStudy(b) && !b.done;
+          if (d.date < today) { for (const b of d.blocks) if (mine(b)) b.skipped = true; }      // già passati: saltati
+          else if (d.date >= e.removeFrom) d.blocks = d.blocks.filter(b => !mine(b));            // futuri: tolti
+        }
+        for (const k of ["backlogA", "backlogB"]) s[k] = (s[k] || []).filter(i => !(i.subject === e.subject && i.origDate >= e.skipFrom && i.origDate <= e.to));
+      }
+      applied.add(e.id);
+    }
+    s.appliedEdits = [...applied];
     return s;
   }
 
@@ -6147,13 +6245,14 @@ window.SpotifyController = (() => {
     s.quiz = window.Quiz.normalizeStats(raw.quiz);
     s.meta = { updatedAt: Number.isFinite(raw.meta?.updatedAt) ? raw.meta.updatedAt : 0 };
     applyRealign(s, raw.appliedRealign);
+    applyPlanEdits(s, raw.appliedEdits);
     applyBlockInserts(s, raw.appliedInserts);
     return s;
   }
 
   function loadState() {
     const raw = S.getItem(CFG.LS_STATE);
-    if (!raw) return applyBlockInserts(applyRealign(buildInitialState(), []), []);
+    if (!raw) return applyBlockInserts(applyPlanEdits(applyRealign(buildInitialState(), []), []), []);
     try { return normalizeState(JSON.parse(raw)); }
     catch (e) {
       console.error("[Roadmap] stato salvato illeggibile, ne conservo una copia", e);
@@ -6465,7 +6564,7 @@ window.SpotifyController = (() => {
     function applyRemote(remote) {
       // i marcatori una tantum vengono dal cloud: se mancano (dati scritti da una versione precedente),
       // riallineamento e inserimenti si applicano anche ai dati scaricati
-      appState = normalizeState({ ...appState, appliedRealign: undefined, appliedInserts: undefined, ...remote.data, meta: { updatedAt: remote.updatedAt } });
+      appState = normalizeState({ ...appState, appliedRealign: undefined, appliedInserts: undefined, appliedEdits: undefined, ...remote.data, meta: { updatedAt: remote.updatedAt } });
       saveState({ fromRemote: true });
       S.setItem(LS_SEEN, String(remote.updatedAt));
       S.setItem(LS_DIRTY, "0");
@@ -6796,11 +6895,16 @@ window.SpotifyController = (() => {
   function reportResult(r, prefix) {
     const daysTouched = new Set();
     for (const d of currentDays()) for (const b of d.blocks) if (b.movedFrom) daysTouched.add(d.date);
+    // descrizione di che cosa è successo: accodata al prossimo giorno della materia o slittamento
+    const how = [];
+    if (r.appended) how.push(`${r.appended} ${r.appended === 1 ? "lezione accodata" : "lezioni accodate"} al prossimo giorno della stessa materia`);
+    if (r.shifted) how.push(`${r.shifted === 1 ? "le lezioni successive slittano" : "le lezioni successive slittano"} di un blocco`);
+    const desc = how.length ? ` (${how.join("; ")})` : "";
     if (r.overflow.length) {
       const lost = r.overflow.reduce((s, i) => s + i.hours, 0);
-      showToast(`${prefix}: ricollocate ${U.fmtH(r.hoursPlaced)} h. ${U.fmtH(lost)} h non entrano prima dell'esame: le trovi in "Ore da ricollocare".`, "warn", undoAction);
+      showToast(`${prefix}${desc}. ${U.fmtH(lost)} h non entrano prima dell'esame: le trovi in "Ore da ricollocare".`, "warn", undoAction);
     } else if (r.hoursIn > 0) {
-      showToast(`${prefix}: ${U.fmtH(r.hoursPlaced)} h ridistribuite nei prossimi giorni liberi.`, "ok", undoAction);
+      showToast(`${prefix}${desc}: la prossima volta che studi quella materia riparti dalla lezione rimandata.`, "ok", undoAction);
     } else showToast(`${prefix}.`, "ok", undoAction);
   }
 
@@ -6810,7 +6914,7 @@ window.SpotifyController = (() => {
     const { recoverable } = P.collectMissed(days, ctx);
     if (!recoverable.length) { showToast("Nessun blocco arretrato da ripianificare.", "info"); renderBanner(); return; }
     pushUndo("ripianificazione arretrati");
-    const r = P.rescheduleBlocks(days, recoverable, ctx);
+    const r = P.postponeBlocks(days, recoverable, ctx);
     addToBacklog(r.overflow);
     saveState();
     renderCalendarGrid(); renderDayDetail(); renderBanner();
@@ -6846,8 +6950,8 @@ window.SpotifyController = (() => {
     const { recoverable } = P.collectMissed(days, ctx);
     if (recoverable.length && appState.dismissedMissed !== `${U.today()}|${appState.plan}`) {
       const h = recoverable.reduce((s, r) => s + r.hours, 0);
-      parts.push(`<div class="adapt-banner"><div>⏳ <strong>${recoverable.length} blocchi non spuntati</strong> nei giorni passati (${U.fmtH(h)} h). Li ridistribuisco nei prossimi giorni liberi, prima dei rispettivi esami?</div>
-        <div class="flex-gap"><button class="g-btn g-btn-primary" data-act="missed-done">✓ Li avevo fatti</button><button class="g-btn" data-act="missed-later">Dopo</button><button class="g-btn" data-act="resched-missed" title="Sposta i blocchi arretrati nei prossimi giorni: cambia il piano dei giorni seguenti">↻ Ripianifica (cambia i prossimi giorni)</button></div></div>`);
+      parts.push(`<div class="adapt-banner"><div>⏳ <strong>${recoverable.length} blocchi non spuntati</strong> nei giorni passati (${U.fmtH(h)} h). Se non li hai fatti, li rimando: la prossima volta che studi quella materia riparti da lì e le lezioni dopo slittano.</div>
+        <div class="flex-gap"><button class="g-btn g-btn-primary" data-act="missed-done">✓ Li avevo fatti</button><button class="g-btn" data-act="missed-later">Dopo</button><button class="g-btn" data-act="resched-missed" title="Le lezioni non fatte vanno al prossimo blocco della stessa materia; le successive slittano">↻ Non li ho fatti: rimanda</button></div></div>`);
     }
     const bl = currentBacklog();
     if (bl.length) {
@@ -6891,7 +6995,7 @@ window.SpotifyController = (() => {
       P.sortBlocks(day.blocks);
     }
     const days = currentDays();
-    const r = P.rescheduleBlocks(days, [{ date: day.date, uid: b.uid, hours: remaining }], makeCtx(days));
+    const r = P.postponeBlocks(days, [{ date: day.date, uid: b.uid, hours: remaining }], makeCtx(days));
     addToBacklog(r.overflow);
     reschedTarget = null;
     saveState();
@@ -7094,7 +7198,7 @@ window.SpotifyController = (() => {
             ${blockLessons.length ? `<button class="study-link" data-act="study" data-uid="${esc(b.uid)}">📖 Studia: ${esc(blockLessons.map(l => l.code || l.short || l.title).join(" · "))}</button>` : ""}
           </div>
           <div class="block-actions">
-            ${canResched ? `<button class="mini-btn" data-act="resched" data-uid="${esc(b.uid)}" title="Non riesco a farlo: ripianifica">↻</button>` : ""}
+            ${canResched ? `<button class="mini-btn" data-act="resched" data-uid="${esc(b.uid)}" title="Non riesco a farlo: rimanda (le lezioni dopo slittano)">↻</button>` : ""}
             <button class="mini-btn" data-act="edit" data-uid="${esc(b.uid)}" title="Modifica">✎</button>
             <button class="mini-btn" data-act="delete" data-uid="${esc(b.uid)}" title="Elimina">✕</button>
           </div>
