@@ -1466,6 +1466,10 @@ body[data-theme="midnight"] .quiz-opt { background: rgba(255,255,255,.07); }
 .lesson .callout-ragionamento { border-color: rgba(124,58,237,.40); background: rgba(124,58,237,.06); }
 body[data-theme="midnight"] .lesson a.lesson-link { color: #93c5fd; }
 
+.lesson details.callout-dimostrazione { border-color: rgba(139,92,246,.45); }
+.lesson details.callout-dimostrazione summary { cursor: pointer; font-weight: 800; }
+.lesson details[open].callout-dimostrazione summary { margin-bottom: 8px; }
+
 </style>
 </head>
 <body data-theme="arctic">
@@ -2565,7 +2569,7 @@ window.CAD_REMAP = (() => {
   return Object.freeze(R);
 })();
 
-window.LESSONS_VERSION = "421e165e3f";
+window.LESSONS_VERSION = "088316e37b";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -4837,7 +4841,8 @@ window.Lessons = (() => {
     impostazione: { icon: "🧭", label: "Come impostarlo" },
     casa: { icon: "🏠", label: "Cosa portarsi a casa" },
     extra: { icon: "⏳", label: "Se avanzi tempo" },
-    appunti: { icon: "📒", label: "Dagli appunti del corso" }
+    appunti: { icon: "📒", label: "Dagli appunti del corso" },
+    dimostrazione: { icon: "🧾", label: "Dimostrazione (per l'orale)" }
   };
 
   // ---------- inline ----------
@@ -4923,8 +4928,8 @@ window.Lessons = (() => {
         i++;
         const c = CALLOUTS[kind];
         const inner = render(buf.join("\n"), depth + 1, figs);
-        if (kind === "soluzione") {
-          out.push(`<details class="callout callout-soluzione"><summary>${c.icon} ${esc(title || "Mostra soluzione")}</summary><div class="callout-body">${inner}</div></details>`);
+        if (kind === "soluzione" || kind === "dimostrazione") {
+          out.push(`<details class="callout callout-${kind}"><summary>${c.icon} ${esc(title || (kind === "soluzione" ? "Mostra soluzione" : c.label))}</summary><div class="callout-body">${inner}</div></details>`);
         } else {
           out.push(`<div class="callout callout-${kind}"><div class="callout-title">${c.icon} ${esc(title || c.label)}</div><div class="callout-body">${inner}</div></div>`);
         }
