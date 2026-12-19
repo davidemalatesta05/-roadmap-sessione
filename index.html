@@ -2569,7 +2569,7 @@ window.CAD_REMAP = (() => {
   return Object.freeze(R);
 })();
 
-window.LESSONS_VERSION = "ce163ffa4f";
+window.LESSONS_VERSION = "7c56872b17";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -4987,7 +4987,7 @@ window.Lessons = (() => {
         const items = [];
         while (i < lines.length && !isBlank(lines[i])) {
           const lm = /^(\s*)([-*]|\d+[.)])\s+(.*)$/.exec(lines[i]);
-          if (lm) items.push({ indent: lm[1].replace(/\t/g, "    ").length, ordered: /\d/.test(lm[2]), text: lm[3] });
+          if (lm) items.push({ indent: lm[1].replace(/\t/g, "    ").length, ordered: /\d/.test(lm[2]), num: parseInt(lm[2], 10), text: lm[3] });
           else if (items.length) items[items.length - 1].text += " " + lines[i].trim(); // continuazione
           i++;
           // una riga vuota seguita da un altro elemento continua la stessa lista
@@ -5013,7 +5013,9 @@ window.Lessons = (() => {
       const tag = it.ordered ? "ol" : "ul";
       while (stack.length && it.indent < stack[stack.length - 1].indent) html += `</li></${stack.pop().tag}>`;
       if (!stack.length || it.indent > stack[stack.length - 1].indent) {
-        html += `<${tag}>`;
+        // una lista numerata interrotta (da una figura) riparte dal suo numero, non da 1
+        const start = it.ordered && Number.isInteger(it.num) && it.num > 1 && it.num < 1000 ? ` start="${it.num}"` : "";
+        html += `<${tag}${start}>`;
         stack.push({ indent: it.indent, tag });
       } else html += "</li>";
       const task = /^\[( |x|X)\]\s+(.*)$/.exec(it.text);
