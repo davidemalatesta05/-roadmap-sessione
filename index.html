@@ -1466,6 +1466,70 @@ body[data-theme="midnight"] .quiz-opt { background: rgba(255,255,255,.07); }
 .lesson .callout-ragionamento { border-color: rgba(124,58,237,.40); background: rgba(124,58,237,.06); }
 body[data-theme="midnight"] .lesson a.lesson-link { color: #93c5fd; }
 
+/* --- Lettore: barra in alto a scomparsa, due ovali in basso, pagine a colonne --- */
+#studyOverlay { padding: 0; gap: 0; display: block; }
+#studyOverlay[hidden] { display: none; }
+#studyOverlay .study-scroll { position: absolute; inset: 0; border-radius: 0; padding: 12px 12px 0; }
+#studyOverlay .lesson { padding-top: calc(var(--barh, 70px) + 26px); padding-bottom: 110px; }
+#studyOverlay .study-title, #studyOverlay .study-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+#studyOverlay .study-top {
+  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 5;
+  transition: transform .28s ease, opacity .2s ease, visibility 0s;
+}
+#studyOverlay.bar-off .study-top { transform: translateY(calc(-100% - 16px)); opacity: 0; visibility: hidden; transition: transform .28s ease, opacity .2s ease, visibility 0s .28s; }
+a.g-btn { text-decoration: none; }
+.study-handle {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 4; width: 92px; height: 22px; padding: 0;
+  border: 1px solid var(--glass-border); border-top: 0; border-radius: 0 0 14px 14px; cursor: pointer;
+  background: var(--glass-bg-strong); color: var(--text-muted); font-size: 11px; line-height: 20px; opacity: .75;
+}
+.study-handle:hover, .study-handle:focus-visible { opacity: 1; }
+#studyOverlay:not(.bar-off) .study-handle { visibility: hidden; }
+/* gli ovali galleggiano negli angoli: in mezzo non c'è niente, nemmeno un'area che prende i clic */
+.study-pills { position: absolute; left: 14px; right: 14px; bottom: 8px; z-index: 5; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.study-pill { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 3px 14px 3px 5px; border-radius: 999px; }
+.study-pill.right { padding: 3px 7px; }
+.study-pill.right:not(:has(> :not(.hidden):not(.study-player))) { display: none; }
+.study-pill .study-pomo-digits { font-size: 16px; }
+.study-pill .study-sub { font-size: 10px; line-height: 1.2; }
+.study-pill .g-btn { border-radius: 999px; }
+.study-pages { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#studyOverlay:not(.cols) .study-pages { display: none; }
+#studyOverlay .study-player {
+  position: absolute; right: 0; bottom: calc(100% + 10px); width: min(380px, calc(100vw - 28px)); max-width: none; min-width: 0;
+  padding: 8px; border-radius: 18px; background: var(--glass-bg-strong); border: 1.5px solid var(--glass-border);
+}
+/* visibility e non display: chiudendo il riquadro la musica continua */
+#studyOverlay .study-player:not(.open) { visibility: hidden; pointer-events: none; }
+/* modalità a colonne: si gira pagina come in un libro. gap = 2 x margine, così una pagina è larga esattamente quanto lo schermo */
+#studyOverlay.cols .study-scroll { padding: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; background: var(--glass-bg-strong); touch-action: pan-x; }
+#studyOverlay.cols .study-scroll::-webkit-scrollbar { display: none; }
+#studyOverlay.cols .lesson {
+  max-width: none; height: 100%; margin: 0; padding: 30px 34px 60px; border: 0; border-radius: 0; background: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  columns: var(--cols, 2); column-gap: 68px; column-fill: auto; column-rule: 1px solid var(--glass-border-subtle);
+  font-size: 15px; line-height: 1.6;
+}
+#studyOverlay.cols .lesson > h1:first-child { margin-top: 0; }
+#studyOverlay.cols .lesson h2 { margin-top: 26px; }
+#studyOverlay.cols .lesson h1, #studyOverlay.cols .lesson h2, #studyOverlay.cols .lesson h3, #studyOverlay.cols .lesson h4,
+#studyOverlay.cols .lesson summary, #studyOverlay.cols .lesson .callout-title { break-after: avoid; break-inside: avoid; }
+#studyOverlay.cols .lesson .lesson-fig, #studyOverlay.cols .lesson .math-block, #studyOverlay.cols .lesson tr, #studyOverlay.cols .lesson li { break-inside: avoid; }
+#studyOverlay.cols .lesson p { orphans: 2; widows: 2; }
+#studyOverlay.cols .lesson .callout { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#studyOverlay.cols .lesson .lesson-fig { margin: 14px auto; max-width: 620px; }
+#studyOverlay.cols .lesson .lesson-fig img { max-height: calc(var(--colh, 600px) - 130px); }
+#studyOverlay.cols .lesson .table-wrap.fits { overflow: visible; } /* un riquadro scorrevole non si può spezzare tra due colonne */
+@media (max-width: 700px) {
+  #studyOverlay .study-scroll { padding: 6px 6px 0; }
+  .study-pills { left: 8px; right: 8px; bottom: 8px; }
+  #studyOverlay .study-top { gap: 6px; }
+  #studyOverlay .study-sub:not(#studyPomoPhase), #studyCols { display: none; } /* sul telefono le colonne non servono */
+  #studyOverlay .study-top .g-btn, #studyOverlay .study-top .glass-select { padding: 6px 9px; font-size: 12px; }
+  #studyOverlay .study-toc { max-width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { #studyOverlay .study-top { transition: none !important; } }
+
 .lesson details.callout-dimostrazione { border-color: rgba(139,92,246,.45); }
 .lesson details.callout-dimostrazione summary { cursor: pointer; font-weight: 800; }
 .lesson details[open].callout-dimostrazione summary { margin-bottom: 8px; }
@@ -2087,7 +2151,8 @@ body[data-theme="midnight"] .lesson a.lesson-link { color: #93c5fd; }
 
   <!-- MODALITÀ STUDIO (lezione a schermo pieno + timer + musica) -->
   <div id="studyOverlay" class="study-overlay" hidden>
-    <div class="study-top glass glass-heavy">
+    <button id="studyHandle" class="study-handle" type="button" title="Mostra la barra" aria-label="Mostra la barra della lezione">▾</button>
+    <div id="studyTop" class="study-top glass glass-heavy">
       <button class="g-btn" onclick="window.RM.closeStudy()" title="Chiudi (Esc)">← Esci</button>
       <div class="study-head">
         <div id="studyTitle" class="study-title">—</div>
@@ -2095,21 +2160,29 @@ body[data-theme="midnight"] .lesson a.lesson-link { color: #93c5fd; }
       </div>
       <div class="flex-gap">
         <select id="studyToc" class="glass-select study-toc" aria-label="Indice della lezione"></select>
-        <button id="studyQuizBtn" class="g-btn hidden" title="Quiz su questa lezione">🧠 Quiz</button>
+        <select id="studyCols" class="glass-select study-toc" aria-label="Colonne" title="Come disporre la lezione sullo schermo">
+          <option value="auto">Colonne: auto</option><option value="1">1 colonna</option><option value="2">2 colonne</option><option value="3">3 colonne</option>
+        </select>
+        <a id="studyPdfBtn" class="g-btn hidden" download title="Scarica questa lezione in PDF">⬇ PDF</a>
+        <button id="studyQuizBtn" class="g-btn hidden" title="Quiz su questo argomento">🧠 Quiz</button>
         <button id="studyReadBtn" class="g-btn" onclick="window.RM.toggleLessonRead()">Segna come studiata</button>
       </div>
       <div id="studyTabs" class="study-tabs flex-gap"></div>
     </div>
-    <div id="studyScroll" class="study-scroll">
+    <div id="studyScroll" class="study-scroll" tabindex="-1">
       <article id="studyContent" class="lesson"></article>
     </div>
-    <div class="study-bar glass glass-heavy">
-      <div class="study-pomo">
-        <button id="studyPomoBtn" class="sp-play-btn" style="width:42px;height:42px;font-size:16px;" onclick="window.RM.togglePomo()" title="Avvia/pausa Pomodoro">▶</button>
+    <div class="study-pills">
+      <div class="study-pill glass glass-heavy">
+        <button id="studyPomoBtn" class="sp-play-btn" style="width:34px;height:34px;font-size:13px;" onclick="window.RM.togglePomo()" title="Avvia/pausa Pomodoro">▶</button>
         <div><div id="studyPomoDigits" class="study-pomo-digits">50:00</div><div id="studyPomoPhase" class="study-sub">Focus</div></div>
       </div>
-      <div id="studyPlayer" class="study-player"></div>
-      <button id="studyBlockBtn" class="g-btn hidden" onclick="window.RM.toggleStudyBlock()">Completa blocco</button>
+      <div class="study-pill right glass glass-heavy">
+        <div class="study-pages"><button class="mini-btn" data-study-page="-1" aria-label="Pagina precedente">◀</button><span id="studyPageNo">1 / 1</span><button class="mini-btn" data-study-page="1" aria-label="Pagina successiva">▶</button></div>
+        <button id="studyMusicBtn" class="mini-btn" title="Musica" aria-label="Mostra o nascondi il player" aria-expanded="false">🎵</button>
+        <button id="studyBlockBtn" class="g-btn hidden" onclick="window.RM.toggleStudyBlock()">Completa blocco</button>
+        <div id="studyPlayer" class="study-player"></div>
+      </div>
     </div>
   </div>
 
@@ -2570,6 +2643,7 @@ window.CAD_REMAP = (() => {
 })();
 
 window.LESSONS_VERSION = "f29c11ef04";
+window.PDF_INDEX = {"cdm-a":{"v":"e879070dff","kb":247,"p":5},"cdm-b":{"v":"20e052105f","kb":245,"p":5},"cdm-c":{"v":"6a0057b794","kb":177,"p":3},"cdm-e":{"v":"45ee2a2274","kb":317,"p":7},"cdm-f":{"v":"29f434e6a7","kb":454,"p":14},"cdm-g":{"v":"26db351daf","kb":300,"p":6},"cdm-i":{"v":"2837ee212d","kb":252,"p":4},"cdm-l":{"v":"c1390ff813","kb":193,"p":4},"cdm-m":{"v":"79cca043bf","kb":285,"p":5},"cdm-n":{"v":"81e001cea3","kb":217,"p":4},"cdm-o":{"v":"66f3f2694e","kb":217,"p":4},"cdm-p":{"v":"550a500942","kb":287,"p":6},"cdm-q":{"v":"2bbf3abcb8","kb":236,"p":5},"cdm-r":{"v":"74f6d322b2","kb":197,"p":3},"cdm-scritto":{"v":"483c6ab10e","kb":192,"p":3},"cdm-orale":{"v":"c986b11e03","kb":170,"p":4},"cdm-1203":{"v":"a864c4858a","kb":740,"p":18},"cdm-1204":{"v":"6fbc2a47ce","kb":662,"p":15},"cdm-1205":{"v":"fc5a5c8f28","kb":751,"p":17},"cdm-1207":{"v":"e41733259e","kb":657,"p":11},"cdm-1208":{"v":"3702dfc28a","kb":772,"p":16},"cdm-1209":{"v":"221f0e3d0e","kb":1279,"p":32},"cdm-1210":{"v":"69b2504eb3","kb":893,"p":14},"cdm-1211":{"v":"5172cf4a36","kb":779,"p":12},"cdm-1212":{"v":"8e10e61b4f","kb":851,"p":20},"cdm-1214":{"v":"f5b30566a6","kb":1326,"p":35},"cdm-1215":{"v":"de6fcf9be7","kb":1036,"p":22},"cdm-1216":{"v":"43d6bb951f","kb":970,"p":17},"cdm-1217":{"v":"18786b01fb","kb":947,"p":24},"cdm-1218":{"v":"974ae0b1d9","kb":604,"p":16},"cdm-1219":{"v":"1b84cc5df4","kb":849,"p":19},"cdm-1221":{"v":"a76fd958ca","kb":953,"p":16},"cdm-1222":{"v":"94cfea6365","kb":1209,"p":17},"fmm-01":{"v":"1c3702445d","kb":245,"p":5},"fmm-02":{"v":"7066f206e2","kb":352,"p":7},"fmm-03":{"v":"9e46d9d83c","kb":606,"p":13},"fmm-04":{"v":"8f99920fef","kb":501,"p":11},"fmm-05":{"v":"b9d8dcde76","kb":437,"p":9},"fmm-06":{"v":"31974c8a71","kb":439,"p":8},"fmm-06b":{"v":"af80ea5d1b","kb":409,"p":7},"fmm-07":{"v":"7f6ea78d61","kb":347,"p":6},"fmm-07b":{"v":"a36517661e","kb":338,"p":6},"fmm-08":{"v":"88de53b390","kb":312,"p":5},"fmm-09":{"v":"5102e4c7f0","kb":346,"p":6},"fmm-10":{"v":"89dd786f36","kb":317,"p":5},"fmm-11":{"v":"9dd61cc2e7","kb":425,"p":6},"fmm-12":{"v":"886418d8a0","kb":340,"p":6},"fmm-13":{"v":"8ab2e8ca0c","kb":359,"p":6},"fmm-14":{"v":"2bb555b5a6","kb":369,"p":6},"fmm-15":{"v":"09d2d06d1d","kb":382,"p":6},"fmm-16":{"v":"17f5af0ceb","kb":440,"p":7},"fmm-esercizi":{"v":"21ab0c0249","kb":193,"p":4},"fmm-esame":{"v":"5912d42b5e","kb":209,"p":3},"fpcad-1204":{"v":"5edc56b9d4","kb":470,"p":10},"fpcad-1211":{"v":"a5723c3c55","kb":570,"p":9},"fpcad-1205":{"v":"66c5f9adcc","kb":510,"p":11},"fpcad-1212":{"v":"be346a2ecd","kb":441,"p":8},"fpcad-1219":{"v":"d21b9d2d5b","kb":381,"p":7},"fpcad-1222":{"v":"eedb1ac7b6","kb":514,"p":7},"fpcad-0129":{"v":"f08107a460","kb":347,"p":6},"fpcad-0130":{"v":"9971035291","kb":344,"p":5},"tutto-cdm":{"v":"b3c564cacd","kb":10800,"p":329},"tutto-fmm":{"v":"305220cf8f","kb":4732,"p":133},"tutto-fpcad":{"v":"5d385aa5cc","kb":2254,"p":64}};
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -8130,6 +8204,16 @@ window.SpotifyController = (() => {
   const SUBJECT_ORDER = ["CdM", "FMM", "FPCAD - Teoria", "FPCAD - CAD", "Inglese", "SLP"];
   const lessonsOf = subject => LESSON_INDEX.filter(l => l.subject === subject).sort((a, b) => a.order - b.order);
 
+  // PDF già pronti nella cartella pdf/: { id: { v: versione, kb, p: pagine } }. Le materie intere hanno id "tutto-…".
+  const PDF_INDEX = window.PDF_INDEX && typeof window.PDF_INDEX === "object" ? window.PDF_INDEX : {};
+  const PDF_SUBJECT = { "CdM": "tutto-cdm", "FMM": "tutto-fmm", "FPCAD - CAD": "tutto-fpcad" };
+  const pdfHref = id => `pdf/${encodeURIComponent(id)}.pdf?v=${encodeURIComponent(PDF_INDEX[id].v)}`;
+  const pdfSize = f => (f.kb >= 1000 ? `${(f.kb / 1000).toFixed(1).replace(".", ",")} MB` : `${f.kb} KB`);
+  function subjectPdfLink(subject) {
+    const id = PDF_SUBJECT[subject], f = id && PDF_INDEX[id];
+    return f ? `<a class="g-btn" href="${esc(pdfHref(id))}" download="${esc(id)}.pdf" title="Tutte le lezioni in un solo PDF">⬇ PDF di tutta la materia (${f.p} pagine, ${pdfSize(f)})</a>` : "";
+  }
+
   function fillLessonSelect(subject, selected) {
     const sel = document.getElementById("bmLesson");
     if (!sel) return;
@@ -8163,6 +8247,7 @@ window.SpotifyController = (() => {
       const read = list.filter(l => appState.lessonProgress[l.id]?.read).length;
       return `<div class="glass glass-interactive panel-pad mb-12">
         <div class="panel-head"><div><h3 class="panel-title">${esc((meta.full || s))}</h3><div class="panel-sub">${read}/${list.length} lezioni studiate</div></div>
+        ${subjectPdfLink(s)}
         <div class="live-progress-wrap" style="width:160px;"><div class="live-progress-fill" style="width:${list.length ? (read / list.length) * 100 : 0}%;"></div></div></div>
         ${(() => {
           const card = l => {
@@ -8183,7 +8268,7 @@ window.SpotifyController = (() => {
   }
 
   // --- Modalità studio ---
-  const study = { open: false, lessons: [], idx: 0, blockRef: null, prevEmbed: null, scrollTimer: null, spTimer: null, pendingAnchor: null };
+  const study = { open: false, lessons: [], idx: 0, blockRef: null, cols: 1, targetPage: null, prevEmbed: null, scrollTimer: null, spTimer: null, pendingAnchor: null };
   const MAX_STUDY_TABS = 8;
 
   function openStudyForBlock(uid) {
@@ -8223,6 +8308,9 @@ window.SpotifyController = (() => {
     if (!study.open) return;
     saveStudyScroll();
     study.open = false;
+    clearTimeout(study.barTimer);
+    document.getElementById("studyPlayer").classList.remove("open");
+    document.getElementById("studyMusicBtn").setAttribute("aria-expanded", "false");
     document.getElementById("studyOverlay").hidden = true;
     document.body.classList.remove("studying");
     unmountStudyPlayer();
@@ -8246,6 +8334,9 @@ window.SpotifyController = (() => {
     document.getElementById("studySub").textContent = [DATA.subjectMeta[meta.subject]?.full || meta.subject, meta.pages].filter(Boolean).join(" · ");
     const lq = quizForLesson(meta.id), qb = document.getElementById("studyQuizBtn");
     if (qb) { qb.classList.toggle("hidden", !lq); if (lq) qb.dataset.lessonQuiz = `${lq.key}|${lq.topic}`; }
+    const pdf = document.getElementById("studyPdfBtn"), pf = PDF_INDEX[meta.id];
+    pdf.classList.toggle("hidden", !pf);
+    if (pf) { pdf.href = pdfHref(meta.id); pdf.title = `Scarica questa lezione in PDF (${pf.p} pagine, ${pdfSize(pf)})`; } else pdf.removeAttribute("href");
     updateReadBtn();
     art.innerHTML = `<div class="hint" style="padding:30px;text-align:center;">Caricamento lezione…</div>`;
     try {
@@ -8257,11 +8348,15 @@ window.SpotifyController = (() => {
       const anc = study.pendingAnchor;
       study.pendingAnchor = null;
       const pos = anc ? 0 : appState.lessonScroll[meta.id];
-      requestAnimationFrame(() => { if (!anc || !scrollToAnchor(anc, false)) scroller.scrollTop = pos ? pos * (scroller.scrollHeight - scroller.clientHeight) : 0; });
+      applyStudyLayout(false);
+      requestAnimationFrame(() => { if (!anc || !scrollToAnchor(anc, false)) setStudyRatio(pos); });
       window.Lessons.typeset(art).then(() => {
+        if (study.lessons[study.idx] !== meta) return;
+        applyStudyLayout(false); // le formule cambiano le altezze
         if (anc) scrollToAnchor(anc, false);
-        else if (pos) scroller.scrollTop = pos * (scroller.scrollHeight - scroller.clientHeight);
+        else setStudyRatio(pos);
       });
+      peekStudyBar();
     } catch (e) {
       art.innerHTML = `<div class="protocol-alert"><strong>Lezione non disponibile:</strong> ${esc(e.message)}</div>`;
     }
@@ -8272,6 +8367,7 @@ window.SpotifyController = (() => {
     if (typeof anc !== "string" || !/^[a-z0-9-]{1,40}$/.test(anc)) return false;
     const el = document.getElementById("sec-" + anc);
     if (!el) return false;
+    if (study.cols > 1) { goToElement(el, smooth); return true; }
     el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
     // correzione: se qualcosa sopra cambia altezza durante lo scorrimento (figure, formule),
     // riallineo una volta sola, ma solo se nel frattempo non ha scorso l'utente
@@ -8314,6 +8410,101 @@ window.SpotifyController = (() => {
     renderStudyTabs(); loadStudyLesson();
   }
 
+  // ---------- disposizione del lettore: 1 colonna (si scorre) oppure pagine a 2–3 colonne ----------
+  const LS_COLS = "rm_study_cols"; // preferenza del singolo dispositivo: non si sincronizza
+  const COL_CHOICES = ["auto", "1", "2", "3"];
+  const studyColsPref = () => { const v = S.getItem(LS_COLS); return COL_CHOICES.includes(v) ? v : "auto"; };
+  function wantedCols() {
+    const w = window.innerWidth, h = window.innerHeight, pref = studyColsPref();
+    if (w < 760 || h < 420) return 1; // sotto questa misura le colonne sarebbero illeggibili
+    if (pref !== "auto") return Math.min(Number(pref), Math.max(1, Math.floor(w / 360)));
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return 1; // tablet: si sceglie a mano
+    return w >= 1750 ? 3 : w >= 1100 ? 2 : 1;
+  }
+  const studyEls = () => ({ ov: document.getElementById("studyOverlay"), sc: document.getElementById("studyScroll"), art: document.getElementById("studyContent") });
+  const pageWidth = sc => sc.getBoundingClientRect().width || 1;
+  const pageCount = sc => Math.max(1, Math.round(sc.scrollWidth / pageWidth(sc)));
+  const pageNow = sc => Math.min(pageCount(sc) - 1, Math.max(0, Math.round(sc.scrollLeft / pageWidth(sc))));
+
+  /** Applica le colonne. keep = true: resta sul punto che si stava leggendo (cambio di colonne o finestra). */
+  function applyStudyLayout(keep = true) {
+    if (!study.open) return;
+    const { ov, sc, art } = studyEls();
+    const anchor = keep ? firstVisible(sc, art) : null;
+    study.cols = wantedCols();
+    ov.style.setProperty("--barh", `${document.getElementById("studyTop").offsetHeight}px`);
+    ov.classList.toggle("cols", study.cols > 1);
+    ov.style.setProperty("--cols", study.cols);
+    ov.style.setProperty("--colh", `${sc.clientHeight - 90}px`);
+    for (const w of art.querySelectorAll(".table-wrap")) { // una tabella che ci sta può spezzarsi tra due colonne
+      w.classList.remove("fits");
+      if (study.cols > 1 && w.scrollWidth <= w.clientWidth + 1) w.classList.add("fits");
+    }
+    const sel = document.getElementById("studyCols");
+    if (sel) sel.value = studyColsPref();
+    if (study.cols > 1) sc.scrollTop = 0; else sc.scrollLeft = 0;
+    if (anchor) goToElement(anchor, false);
+    updatePageNo();
+  }
+  function firstVisible(sc, art) {
+    const b = sc.getBoundingClientRect();
+    for (const el of art.children) {
+      const r = el.getClientRects();
+      for (const q of r) if (q.right > b.left + 5 && q.left < b.right && q.bottom > b.top + 5 && q.top < b.bottom) return el;
+    }
+    return null;
+  }
+  function goToElement(el, smooth) {
+    const { sc } = studyEls();
+    if (study.cols > 1) {
+      const r = el.getClientRects()[0];
+      if (r) goToPage(Math.floor((r.left - sc.getBoundingClientRect().left + sc.scrollLeft + 2) / pageWidth(sc)), smooth);
+    } else el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
+  function goToPage(n, smooth = true) {
+    const { sc } = studyEls();
+    const k = Math.min(pageCount(sc) - 1, Math.max(0, n));
+    study.targetPage = k;
+    clearTimeout(study.targetTimer);
+    study.targetTimer = setTimeout(() => { study.targetPage = null; }, 600);
+    sc.scrollTo({ left: k * pageWidth(sc), behavior: smooth ? "smooth" : "auto" });
+  }
+  /** Avanza dalla pagina di destinazione (non da quella a metà animazione): due clic veloci = due pagine. */
+  const turnPage = d => goToPage((study.targetPage ?? pageNow(studyEls().sc)) + d);
+  function studyRatio() {
+    const { sc } = studyEls();
+    const max = study.cols > 1 ? sc.scrollWidth - sc.clientWidth : sc.scrollHeight - sc.clientHeight;
+    const v = study.cols > 1 ? sc.scrollLeft : sc.scrollTop;
+    return max > 0 ? Math.min(1, Math.max(0, Math.round((v / max) * 1000) / 1000)) : 0;
+  }
+  function setStudyRatio(ratio) {
+    const { sc } = studyEls();
+    const q = Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0;
+    if (study.cols > 1) goToPage(Math.round(q * (pageCount(sc) - 1)), false);
+    else sc.scrollTop = q * (sc.scrollHeight - sc.clientHeight);
+    updatePageNo();
+  }
+  function updatePageNo() {
+    const { sc } = studyEls(), el = document.getElementById("studyPageNo");
+    if (el && study.cols > 1) el.textContent = `${pageNow(sc) + 1} / ${pageCount(sc)}`;
+  }
+
+  // ---------- barra in alto a scomparsa ----------
+  function showStudyBar(on) { document.getElementById("studyOverlay").classList.toggle("bar-off", !on); }
+  function barBusy() { // non la nascondo mentre la si sta usando
+    const top = document.getElementById("studyTop");
+    return top.matches(":hover") || top.contains(document.activeElement);
+  }
+  function peekStudyBar(ms = 2600) {
+    clearTimeout(study.barTimer);
+    showStudyBar(true);
+    study.barTimer = setTimeout(function hide() {
+      if (!study.open) return;
+      if (barBusy()) { study.barTimer = setTimeout(hide, 900); return; }
+      if (study.cols > 1 || studyEls().sc.scrollTop > 40) showStudyBar(false);
+    }, ms);
+  }
+
   function buildToc(art) {
     const sel = document.getElementById("studyToc");
     const hs = [...art.querySelectorAll("h2, h3")];
@@ -8325,8 +8516,7 @@ window.SpotifyController = (() => {
     const meta = study.lessons[study.idx];
     const sc = document.getElementById("studyScroll");
     if (!meta || !sc) return;
-    const max = sc.scrollHeight - sc.clientHeight;
-    appState.lessonScroll[meta.id] = max > 0 ? Math.round((sc.scrollTop / max) * 1000) / 1000 : 0;
+    appState.lessonScroll[meta.id] = studyRatio();
     S.setItem(CFG.LS_STATE, JSON.stringify(appState)); // locale: non serve sincronizzare la posizione
   }
 
@@ -8359,7 +8549,7 @@ window.SpotifyController = (() => {
     const btn = document.getElementById("studyBlockBtn");
     if (btn) {
       btn.classList.toggle("hidden", !b);
-      if (b) { btn.textContent = b.done ? "✓ Blocco completato" : `Completa blocco (${U.fmtH(b.hours)} h)`; btn.classList.toggle("g-btn-primary", b.done); }
+      if (b) { btn.textContent = b.done ? "✓ Completato" : `✓ Fine (${U.fmtH(b.hours)} h)`; btn.classList.toggle("g-btn-primary", b.done); }
     }
     renderPomo();
   }
@@ -8416,20 +8606,70 @@ window.SpotifyController = (() => {
   }
 
   function bindStudyEvents() {
-    document.getElementById("studyScroll")?.addEventListener("scroll", () => {
+    const scr = document.getElementById("studyScroll");
+    let lastTop = 0, snapTimer = null, wheelAcc = 0, wheelLock = 0, wheelTimer = null;
+    scr?.addEventListener("scroll", () => {
       clearTimeout(study.scrollTimer);
       study.scrollTimer = setTimeout(saveStudyScroll, 600);
+      if (study.cols > 1) {
+        updatePageNo();
+        clearTimeout(snapTimer); // dopo uno scorrimento col dito mi allineo alla pagina più vicina
+        snapTimer = setTimeout(() => { if (study.cols > 1 && Math.abs(scr.scrollLeft - pageNow(scr) * pageWidth(scr)) > 2) goToPage(pageNow(scr)); }, 180);
+        return;
+      }
+      const d = scr.scrollTop - lastTop;
+      if (Math.abs(d) < 8) return;
+      lastTop = scr.scrollTop;
+      if (d < 0 || scr.scrollTop < 40) { clearTimeout(study.barTimer); showStudyBar(true); }
+      else if (!barBusy()) { clearTimeout(study.barTimer); showStudyBar(false); }
     }, { passive: true });
+    scr?.addEventListener("wheel", e => {
+      if (study.cols < 2 || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // zoom e scorrimento laterale restano al browser
+      e.preventDefault();
+      const now = Date.now();
+      clearTimeout(wheelTimer); wheelTimer = setTimeout(() => { wheelAcc = 0; }, 160);
+      if (now < wheelLock) return; // l'inerzia del touchpad non deve far saltare dieci pagine
+      wheelAcc += e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+      if (Math.abs(wheelAcc) >= 50) { turnPage(Math.sign(wheelAcc)); wheelAcc = 0; wheelLock = now + 420; }
+    }, { passive: false });
+    // aprire o chiudere una soluzione cambia il numero di pagine
+    document.getElementById("studyContent")?.addEventListener("toggle", () => updatePageNo(), true);
+    document.getElementById("studyOverlay")?.addEventListener("mousemove", e => { if (e.clientY < 12) peekStudyBar(1500); }, { passive: true });
+    document.getElementById("studyHandle")?.addEventListener("click", () => peekStudyBar(5000));
+    document.getElementById("studyTop")?.addEventListener("focusin", () => showStudyBar(true));
+    document.getElementById("studyMusicBtn")?.addEventListener("click", e => {
+      const on = document.getElementById("studyPlayer").classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", String(on));
+    });
+    document.getElementById("studyCols")?.addEventListener("change", e => {
+      if (!COL_CHOICES.includes(e.target.value)) return;
+      S.setItem(LS_COLS, e.target.value);
+      applyStudyLayout(true);
+      if (study.cols === 1 && e.target.value !== "1" && e.target.value !== "auto") showToast("Lo schermo è troppo stretto per le colonne: resto a una.", "info");
+      e.target.blur();
+    });
+    let rsz = null;
+    window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => applyStudyLayout(true), 150); });
+    document.addEventListener("keydown", e => {
+      if (!study.open || run.active || study.cols < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest?.("input, select, textarea, summary, button, a, [contenteditable]") && !["PageDown", "PageUp"].includes(e.key)) return;
+      if (document.querySelector(".modal-backdrop.active, .modal-backdrop.open")) return;
+      const last = pageCount(studyEls().sc) - 1;
+      const act = { ArrowRight: () => turnPage(1), PageDown: () => turnPage(1), ArrowDown: () => turnPage(1), " ": () => turnPage(e.shiftKey ? -1 : 1),
+        ArrowLeft: () => turnPage(-1), PageUp: () => turnPage(-1), ArrowUp: () => turnPage(-1), Home: () => goToPage(0), End: () => goToPage(last) }[e.key];
+      if (act) { e.preventDefault(); act(); }
+    });
     document.getElementById("studyToc")?.addEventListener("change", e => {
       const id = e.target.value;
       if (!id) return;
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) goToElement(el, true);
       e.target.value = "";
+      e.target.blur(); // altrimenti la barra resterebbe aperta
     });
     window.addEventListener("popstate", () => { if (study.open) closeStudy(true); });
     document.addEventListener("click", e => {
-      const t = e.target.closest("[data-lesson-link], [data-open-lesson], [data-study-tab], [data-sp-cmd], [data-act=study]");
+      const t = e.target.closest("[data-lesson-link], [data-open-lesson], [data-study-tab], [data-study-page], [data-sp-cmd], [data-act=study]");
       if (!t) return;
       if (t.dataset.lessonLink !== undefined) {
         e.preventDefault(); // href="#": niente cambio di hash (farebbe scattare popstate e chiudere lo studio)
@@ -8437,6 +8677,7 @@ window.SpotifyController = (() => {
         return;
       }
       if (t.dataset.openLesson) { openStudy([t.dataset.openLesson]); return; }
+      if (t.dataset.studyPage) { turnPage(Number(t.dataset.studyPage) || 0); return; }
       if (t.dataset.studyTab !== undefined) {
         saveStudyScroll();
         study.idx = Number(t.dataset.studyTab) || 0;
@@ -8721,7 +8962,12 @@ window.SpotifyController = (() => {
   }
 
   /** Banca e argomento di quiz che corrispondono a una lezione (stesso id). */
-  function quizForLesson(lessonId) {
+  // Le lezioni del giorno di CdM usano l'argomento di quiz del loro capitolo
+  const LESSON_TOPIC = { "cdm-1203": "cdm-a", "cdm-1204": "cdm-b", "cdm-1205": "cdm-e", "cdm-1207": "cdm-e", "cdm-1208": "cdm-f", "cdm-1209": "cdm-f",
+    "cdm-1210": "cdm-g", "cdm-1211": "cdm-g", "cdm-1212": "cdm-i", "cdm-1214": "cdm-m", "cdm-1215": "cdm-n", "cdm-1216": "cdm-o",
+    "cdm-1217": "cdm-p", "cdm-1218": "cdm-p", "cdm-1219": "cdm-p", "cdm-1221": "cdm-q", "cdm-1222": "cdm-r", "fmm-06b": "fmm-06", "fmm-07b": "fmm-07" };
+  function quizForLesson(id) {
+    const lessonId = LESSON_TOPIC[id] || id;
     for (const m of QUIZ_INDEX) if (m.topics.some(t => t.id === lessonId)) return { key: m.key, topic: lessonId };
     return null;
   }
