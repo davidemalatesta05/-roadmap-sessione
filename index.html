@@ -1450,6 +1450,18 @@ body[data-theme="midnight"] .quiz-opt { background: rgba(255,255,255,.07); }
 .quiz-key { flex-shrink: 0; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 900; background: rgba(99,102,241,.15); color: var(--accent-2); }
 @media (max-width: 600px) { .quiz-kpis { grid-template-columns: 1fr; } .quiz-prep-val { font-size: 32px; } }
 
+.quiz-opt.sel { border-color: var(--accent); background: rgba(99,102,241,.16); }
+.quiz-kind { font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-top: 8px; }
+.quiz-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--glass-border); background: rgba(255,255,255,.45); }
+body[data-theme="midnight"] .quiz-row { background: rgba(255,255,255,.06); }
+.quiz-row.right { border-color: #10b981; background: rgba(16,185,129,.16); }
+.quiz-row.wrong { border-color: #ef4444; background: rgba(239,68,68,.13); }
+.quiz-row > span:first-child { flex: 1 1 190px; }
+.quiz-row .glass-select { flex: 1 1 200px; width: auto; max-width: 100%; }
+.quiz-row .glass-input { width: 130px; }
+.quiz-row .quiz-sol { flex-basis: 100%; font-weight: 700; font-size: 13.5px; }
+.lesson.quiz-card .lesson-fig img { max-height: 46vh; }
+
 /* ---------- Figure nelle lezioni e sezioni della libreria ---------- */
 .lesson-sec { margin: 14px 2px 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; opacity: .7; }
 .lesson .lesson-fig { margin: 18px auto; padding: 12px 12px 8px; background: #fff; border-radius: 14px; border: 1px solid rgba(15,23,42,.10); box-shadow: 0 4px 14px rgba(15,23,42,.06); max-width: 760px; }
@@ -2192,7 +2204,7 @@ a.g-btn { text-decoration: none; }
       <button class="g-btn" onclick="window.RM.closeQuiz()" title="Chiudi (Esc)">← Esci</button>
       <div class="study-head">
         <div id="quizTitle" class="study-title">Quiz</div>
-        <div class="study-sub">Tasti: 1–6 per rispondere, Invio per andare avanti</div>
+        <div class="study-sub">Tasti: numeri per scegliere, Invio per andare avanti</div>
       </div>
       <div id="quizProgress" class="study-title">0 / 0</div>
       <div class="live-progress-wrap" style="width:100%;"><div id="quizProgressFill" class="live-progress-fill" style="width:0%;"></div></div>
@@ -5166,24 +5178,24 @@ window.Lessons = (() => {
   return { render, inline, typeset, getLesson, loadKatex };
 })();
 
-window.QUIZ_VERSION = "3aae4187ed";
+window.QUIZ_VERSION = "d0042b351e";
 window.QUIZ_INDEX = [
  {
   "key": "cdm",
   "title": "Costruzione di Macchine",
   "subject": "CdM",
   "bundle": "quiz-cdm",
-  "n": 103,
+  "n": 157,
   "topics": [
    {
     "id": "cdm-a",
     "title": "A · Teoria della trave",
-    "n": 8
+    "n": 9
    },
    {
     "id": "cdm-b",
     "title": "B · Teoria dell'elasticità",
-    "n": 8
+    "n": 9
    },
    {
     "id": "cdm-c",
@@ -5193,57 +5205,57 @@ window.QUIZ_INDEX = [
    {
     "id": "cdm-e",
     "title": "E · Fatica",
-    "n": 9
+    "n": 14
    },
    {
     "id": "cdm-f",
     "title": "F · Effetto intaglio",
-    "n": 9
+    "n": 12
    },
    {
     "id": "cdm-g",
     "title": "G · Tensione ideale",
-    "n": 8
+    "n": 11
    },
    {
     "id": "cdm-i",
     "title": "I · Problemi di contatto",
-    "n": 7
+    "n": 8
    },
    {
     "id": "cdm-l",
     "title": "L · Forcella e spinotto",
-    "n": 6
+    "n": 7
    },
    {
     "id": "cdm-m",
     "title": "M · Alberi di trasmissione",
-    "n": 7
+    "n": 20
    },
    {
     "id": "cdm-n",
     "title": "N · Travi curve",
-    "n": 6
+    "n": 8
    },
    {
     "id": "cdm-o",
     "title": "O · Molle ad elica",
-    "n": 6
+    "n": 8
    },
    {
     "id": "cdm-p",
     "title": "P · Tubi e forzamento",
-    "n": 8
+    "n": 28
    },
    {
     "id": "cdm-q",
     "title": "Q · Biella",
-    "n": 6
+    "n": 7
    },
    {
     "id": "cdm-r",
     "title": "R · Spinotto",
-    "n": 6
+    "n": 7
    },
    {
     "id": "cdm-scritto",
@@ -5257,27 +5269,27 @@ window.QUIZ_INDEX = [
   "title": "Macchine e Motori",
   "subject": "FMM",
   "bundle": "quiz-fmm",
-  "n": 194,
+  "n": 203,
   "topics": [
    {
     "id": "fmm-01",
     "title": "01 · Fondamenti e manovellismo",
-    "n": 11
+    "n": 12
    },
    {
     "id": "fmm-02",
     "title": "02 · Cicli e fasatura",
-    "n": 10
+    "n": 13
    },
    {
     "id": "fmm-03",
     "title": "03 · Prestazioni",
-    "n": 12
+    "n": 13
    },
    {
     "id": "fmm-04",
     "title": "04 · Riempimento e fasatura variabile",
-    "n": 9
+    "n": 10
    },
    {
     "id": "fmm-05",
@@ -5287,7 +5299,7 @@ window.QUIZ_INDEX = [
    {
     "id": "fmm-06",
     "title": "06 · Sovralimentazione",
-    "n": 11
+    "n": 12
    },
    {
     "id": "fmm-07",
@@ -5317,12 +5329,12 @@ window.QUIZ_INDEX = [
    {
     "id": "fmm-12",
     "title": "12 · Combustioni anomale",
-    "n": 11
+    "n": 12
    },
    {
     "id": "fmm-13",
     "title": "13 · Emissioni AS",
-    "n": 14
+    "n": 15
    },
    {
     "id": "fmm-14",
@@ -5518,6 +5530,7 @@ window.Quiz = (() => {
   function select(bank, stats, { mode = "mix", n = 10, topic = null, now = Date.now(), rnd = Math.random } = {}) {
     let pool = bank.filter(q => !topic || q.topic === topic);
     if (mode === "errori") pool = pool.filter(q => { const e = stats.q[q.id]; return e && e.a > 0 && e.w; }); // ultima risposta sbagliata
+    if (mode === "esercizi") pool = pool.filter(q => q.type === "steps");
     if (!pool.length) return [];
     if (mode === "esame") {
       // tutte le domande hanno la stessa probabilità, ma al massimo n/argomenti+1 per argomento
@@ -5534,7 +5547,7 @@ window.Quiz = (() => {
       else p = 4 + masteryOf(e);
       return { q, p: p + rnd() * 0.5 };
     }).sort((x, y) => x.p - y.p);
-    if (mode === "argomento" || mode === "errori") return scored.slice(0, n).map(x => x.q);
+    if (mode === "argomento" || mode === "errori" || mode === "esercizi") return scored.slice(0, n).map(x => x.q);
     // mix: varietà, al massimo 3 domande per argomento
     const out = [], perTopic = {};
     for (const { q } of scored) {
@@ -5558,17 +5571,40 @@ window.Quiz = (() => {
   }
 
   // ---------- correzione ----------
-  /** answer: indice dell'opzione (mc) oppure stringa digitata (num). */
-  function check(q, answer) {
-    if (q.type === "mc") return Number.isInteger(answer) && answer === q.answer;
-    if (q.type === "num") {
-      const v = Number(String(answer ?? "").trim().replace(",", "."));
-      if (!Number.isFinite(v) || String(answer).trim() === "") return false;
-      const tol = q.tolAbs != null ? q.tolAbs : Math.abs(q.value) * (q.tolPct ?? 2) / 100;
-      return Math.abs(v - q.value) <= tol + 1e-12;
-    }
-    return false;
+  /** Numero scritto a mano: "0,25", "0.25", "313 116", "-12". NaN se non è un numero. */
+  function parseNum(t) {
+    const x = String(t ?? "").replace(/[\s\u00a0\u202f]/g, "").replace(/\u2212/g, "-").replace(",", ".");
+    return x === "" ? NaN : Number(x);
   }
+  /** Una casella numerica ({ value, tolAbs | tolPct }) contro ciò che è stato scritto. */
+  function checkNum(f, text) {
+    const v = parseNum(text);
+    if (!Number.isFinite(v)) return false;
+    const tol = f.tolAbs != null ? f.tolAbs : Math.abs(f.value) * (f.tolPct ?? 2) / 100;
+    return Math.abs(v - f.value) <= tol + 1e-12;
+  }
+  /**
+   * Esito parte per parte (true/false): serve a colorare le righe. Tipi:
+   *  mc     answer = indice dell'opzione
+   *  num    answer = testo digitato
+   *  multi  answer = indici scelti;                 q.answers = tutti e soli quelli giusti
+   *  order  answer = indici nell'ordine scelto;     q.items è già nell'ordine giusto
+   *  match  answer[i] = indice della destra scelta; q.pairs[i] = [sinistra, destra giusta]
+   *  steps  answer[i] = testo della casella i;      q.fields[i] = { label, unit, value, tolPct }
+   */
+  function checkParts(q, answer) {
+    const a = Array.isArray(answer) ? answer : [];
+    switch (q.type) {
+      case "mc": return [Number.isInteger(answer) && answer === q.answer];
+      case "num": return [checkNum(q, answer)];
+      case "multi": return q.options.map((_, k) => a.includes(k) === q.answers.includes(k));
+      case "order": return q.items.map((_, k) => a[k] === k);
+      case "match": return q.pairs.map((_, k) => a[k] === k);
+      case "steps": return q.fields.map((f, k) => checkNum(f, a[k]));
+      default: return [false];
+    }
+  }
+  const check = (q, answer) => { const r = checkParts(q, answer); return r.length > 0 && r.every(Boolean); };
 
   // ---------- statistiche ----------
   function topicStats(bank, stats) {
@@ -5612,7 +5648,7 @@ window.Quiz = (() => {
     if (stats.sessions.length > MAX_SESSIONS) stats.sessions.splice(0, stats.sessions.length - MAX_SESSIONS);
   }
 
-  return { loadBank, normalizeStats, record, select, check, topicStats, subjectStats, streakDays, addSession, shuffle, masteryOf, isDue };
+  return { loadBank, normalizeStats, record, select, check, topicStats, subjectStats, streakDays, addSession, shuffle, masteryOf, isDue, checkParts };
 })();
 
 // ============================================================================
@@ -8698,7 +8734,7 @@ window.SpotifyController = (() => {
   // ==========================================================================
   const QUIZ_INDEX = Array.isArray(window.QUIZ_INDEX) ? window.QUIZ_INDEX : [];
   const QUIZ_BY_KEY = new Map(QUIZ_INDEX.map(b => [b.key, b]));
-  const QUIZ_MODES = { mix: "Ripasso", errori: "Errori", argomento: "Argomento", esame: "Simulazione" };
+  const QUIZ_MODES = { mix: "Ripasso", errori: "Errori", argomento: "Argomento", esercizi: "Esercizi a passi", esame: "Simulazione" };
   let quizSelectedKey = QUIZ_INDEX[0]?.key || null;
   let quizChart = null;
   const run = { active: false };
@@ -8752,6 +8788,7 @@ window.SpotifyController = (() => {
           <button class="g-btn g-btn-primary" data-quiz-start="${esc(meta.key)}" data-mode="mix">▶ Ripasso (10)</button>
           <button class="g-btn" data-quiz-start="${esc(meta.key)}" data-mode="errori" ${st.wrong ? "" : "disabled"}>✗ Errori (${st.wrong})</button>
           <button class="g-btn" data-quiz-start="${esc(meta.key)}" data-mode="esame">⏱ Simulazione (20)</button>
+          ${bank.some(q => q.type === "steps") ? `<button class="g-btn" data-quiz-start="${esc(meta.key)}" data-mode="esercizi" title="Una traccia, più risultati da calcolare: come allo scritto">🧮 Esercizi a passi (${bank.filter(q => q.type === "steps").length})</button>` : ""}
         </div>
       </div>`;
     }).join("");
@@ -8806,12 +8843,17 @@ window.SpotifyController = (() => {
     let bank;
     try { bank = await window.Quiz.loadBank(meta, window.QUIZ_VERSION); }
     catch (e) { showToast("Quiz non disponibile: " + e.message, "warn"); return; }
-    const n = mode === "esame" ? 20 : 10;
+    const n = mode === "esame" ? 20 : mode === "esercizi" ? 4 : 10;
     const list = window.Quiz.select(bank, appState.quiz, { mode, n, topic });
     if (!list.length) { showToast(mode === "errori" ? "Nessun errore da ripassare: ottimo!" : "Nessuna domanda disponibile.", "info"); return; }
     Object.assign(run, {
       active: true, ended: false, meta, bank, mode, topic, list, i: 0, answers: [],
-      order: list.map(q => (q.type === "mc" ? window.Quiz.shuffle(q.options.map((_, k) => k)) : null)),
+      order: list.map(q => {
+        const len = (q.options || q.items || q.pairs || []).length;
+        const idx = [...Array(len).keys()];
+        if (q.type === "mc" && q.options.every(o => /^([A-F]|Passo \d)$/.test(o))) return idx; // lettere della figura e passi restano in ordine
+        return len ? window.Quiz.shuffle(idx) : null;
+      }),
       start: Date.now(), revealed: false
     });
     const ov = document.getElementById("quizOverlay");
@@ -8828,18 +8870,64 @@ window.SpotifyController = (() => {
     document.getElementById("quizProgress").textContent = `${run.i + 1} / ${run.list.length}`;
     document.getElementById("quizProgressFill").style.width = `${(run.i / run.list.length) * 100}%`;
     run.revealed = false;
-    let body = `<div class="quiz-topic-tag">${esc(topicTitle(run.meta, q.topic))}</div><div class="quiz-q">${window.Lessons.render(q.q)}</div>`;
+    run.sel = []; // scelte in corso per multi e order
+    const inl = window.Lessons.inline, ord = run.order[run.i];
+    const fig = q.fig ? window.Lessons.render(`![](fig:${q.fig})`, 0, window.RM_QUIZ_FIGS || {}) : "";
+    const kind = { multi: "Più risposte giuste: selezionale tutte.", order: "Tocca le voci nell'ordine giusto (ritocca per togliere).", match: "Abbina ogni voce a sinistra con quella giusta.", steps: "Calcola tutti i risultati, come allo scritto. Punto o virgola vanno bene." }[q.type];
+    let body = `<div class="quiz-topic-tag">${esc(topicTitle(run.meta, q.topic))}</div><div class="quiz-q">${window.Lessons.render(q.q)}</div>${fig}${kind ? `<div class="quiz-kind">${kind}</div>` : ""}`;
+    const confirm = `<div class="flex-gap mt-12"><button class="g-btn g-btn-primary" data-qconfirm="1">Conferma</button></div>`;
     if (q.type === "mc") {
-      body += `<div class="quiz-opts">${run.order[run.i].map((k, pos) => `<button class="quiz-opt" data-qopt="${k}"><span class="quiz-key">${pos + 1}</span><span>${window.Lessons.inline(q.options[k])}</span></button>`).join("")}</div>`;
-    } else {
+      body += `<div class="quiz-opts">${ord.map((k, pos) => `<button class="quiz-opt" data-qopt="${k}"><span class="quiz-key">${pos + 1}</span><span>${inl(q.options[k])}</span></button>`).join("")}</div>`;
+    } else if (q.type === "multi" || q.type === "order") {
+      const list = q.type === "multi" ? q.options : q.items;
+      body += `<div class="quiz-opts">${ord.map(k => `<button class="quiz-opt" data-qpick="${k}" aria-pressed="false"><span class="quiz-key">${q.type === "multi" ? "☐" : "·"}</span><span>${inl(list[k])}</span></button>`).join("")}</div>${confirm}`;
+    } else if (q.type === "match") {
+      body += `<div class="quiz-opts">${q.pairs.map((p, i) => `<div class="quiz-row" data-qrow="${i}"><span>${inl(p[0])}</span><select class="glass-select" data-qmatch="${i}" aria-label="Abbinamento ${i + 1}"><option value="">scegli…</option>${ord.map(k => `<option value="${k}">${esc(q.pairs[k][1])}</option>`).join("")}</select></div>`).join("")}</div>${confirm}`;
+    } else if (q.type === "steps") {
+      body += `<div class="quiz-opts">${q.fields.map((f, i) => `<div class="quiz-row" data-qrow="${i}"><span>${inl(f.label)}</span><input class="glass-input" data-qfield="${i}" inputmode="decimal" autocomplete="off" aria-label="Risultato ${i + 1}"><span>${esc(f.unit || "")}</span></div>`).join("")}</div>${confirm}`;
+    } else if (q.type === "num") {
       body += `<div class="flex-gap mt-12"><input id="quizNum" class="glass-input" style="max-width:220px;" inputmode="decimal" autocomplete="off" placeholder="Risultato (es. 0,25)"><button class="g-btn g-btn-primary" data-qnum="1">Conferma</button></div>
         <div class="hint">Usa le unità indicate nella domanda. Sono accettati punto o virgola.</div>`;
-    }
+    } else body += `<div class="protocol-alert">Questo tipo di domanda richiede una versione più recente dell'app: ricarica la pagina.</div>`;
     body += `<div id="quizFeedback"></div>`;
     card.innerHTML = body;
     window.Lessons.typeset(card);
-    if (q.type === "num") setTimeout(() => document.getElementById("quizNum")?.focus(), 50);
+    if (q.type === "num" || q.type === "steps") setTimeout(() => card.querySelector("input")?.focus(), 50);
     document.getElementById("quizScroll").scrollTop = 0;
+  }
+
+  /** Selezione nelle domande a più scelte (multi) e di ordinamento (order). */
+  function pickOption(k) {
+    if (!run.active || run.revealed || run.ended) return;
+    const q = run.list[run.i], at = run.sel.indexOf(k);
+    if (at >= 0) run.sel.splice(at, 1); else run.sel.push(k);
+    document.querySelectorAll("#quizCard [data-qpick]").forEach(b => {
+      const pos = run.sel.indexOf(Number(b.dataset.qpick)), on = pos >= 0;
+      b.classList.toggle("sel", on);
+      b.setAttribute("aria-pressed", String(on));
+      b.firstElementChild.textContent = q.type === "multi" ? (on ? "☑" : "☐") : (on ? String(pos + 1) : "·");
+    });
+  }
+
+  /** Raccoglie la risposta delle domande con il pulsante Conferma; se manca qualcosa lo dice e non corregge. */
+  function confirmQuiz() {
+    if (!run.active || run.revealed || run.ended) return;
+    const q = run.list[run.i], card = document.getElementById("quizCard");
+    if (q.type === "multi") {
+      if (!run.sel.length) { showToast("Seleziona almeno una risposta.", "info"); return; }
+      answerQuiz(run.sel.slice().sort((a, b) => a - b));
+    } else if (q.type === "order") {
+      if (run.sel.length < q.items.length) { showToast(`Mancano ${q.items.length - run.sel.length} voci da ordinare.`, "info"); return; }
+      answerQuiz(run.sel.slice());
+    } else if (q.type === "match") {
+      const v = [...card.querySelectorAll("[data-qmatch]")].map(e => (e.value === "" ? null : Number(e.value)));
+      if (v.includes(null)) { showToast("Completa tutti gli abbinamenti.", "info"); return; }
+      answerQuiz(v);
+    } else if (q.type === "steps") {
+      const v = [...card.querySelectorAll("[data-qfield]")].map(e => e.value.trim());
+      if (v.every(x => x === "")) { showToast("Scrivi almeno un risultato.", "info"); return; }
+      answerQuiz(v); // le caselle vuote contano come sbagliate
+    }
   }
 
   function answerQuiz(given) {
@@ -8855,21 +8943,63 @@ window.SpotifyController = (() => {
     showFeedback(q, ok, given);
   }
 
+  const itNum = v => String(v).replace(".", ",");
   function correctText(q) {
-    return q.type === "mc" ? q.options[q.answer] : `${String(q.value).replace(".", ",")} (tolleranza ${q.tolAbs != null ? "±" + String(q.tolAbs).replace(".", ",") : "±" + q.tolPct + "%"})`;
+    switch (q.type) {
+      case "mc": return q.options[q.answer];
+      case "multi": return q.answers.map(k => q.options[k]).join(" · ");
+      case "order": return q.items.map((t, k) => `${k + 1}) ${t}`).join(" → ");
+      case "match": return q.pairs.map(p => `${p[0]} → ${p[1]}`).join(" · ");
+      case "steps": return q.fields.map(f => `${f.label} = ${itNum(f.value)} ${f.unit || ""}`.trim()).join(" · ");
+      default: return `${itNum(q.value)} (tolleranza ${q.tolAbs != null ? "±" + itNum(q.tolAbs) : "±" + (q.tolPct ?? 2) + "%"})`;
+    }
+  }
+  function givenText(q, given) {
+    const g = Array.isArray(given) ? given : [];
+    switch (q.type) {
+      case "mc": return q.options[given] ?? "—";
+      case "multi": return g.map(k => q.options[k]).join(" · ") || "—";
+      case "order": return g.map((k, i) => `${i + 1}) ${q.items[k]}`).join(" → ") || "—";
+      case "match": return q.pairs.map((p, i) => `${p[0]} → ${q.pairs[g[i]]?.[1] ?? "—"}`).join(" · ");
+      case "steps": return q.fields.map((f, i) => `${f.label} = ${g[i] || "—"}`).join(" · ");
+      default: return String(given);
+    }
   }
 
   function showFeedback(q, ok, given) {
+    const card = document.getElementById("quizCard"), parts = window.Quiz.checkParts(q, given);
+    card.querySelectorAll("[data-qconfirm], [data-qnum]").forEach(b => { b.disabled = true; });
     if (q.type === "mc") {
-      document.querySelectorAll(".quiz-opt").forEach(b => {
+      card.querySelectorAll(".quiz-opt").forEach(b => {
         const k = Number(b.dataset.qopt);
         b.disabled = true;
         if (k === q.answer) b.classList.add("right");
         else if (k === given) b.classList.add("wrong");
       });
-    } else document.getElementById("quizNum").disabled = true;
+    } else if (q.type === "multi" || q.type === "order") {
+      card.querySelectorAll("[data-qpick]").forEach(b => {
+        const k = Number(b.dataset.qpick);
+        b.disabled = true;
+        b.classList.remove("sel");
+        if (q.type === "multi") { if (q.answers.includes(k)) b.classList.add("right"); else if (given.includes(k)) b.classList.add("wrong"); }
+        else { b.classList.add(given[k] === k ? "right" : "wrong"); b.firstElementChild.textContent = String(k + 1); }
+      });
+    } else if (q.type === "match" || q.type === "steps") {
+      card.querySelectorAll("[data-qrow]").forEach(row => {
+        const i = Number(row.dataset.qrow);
+        row.classList.add(parts[i] ? "right" : "wrong");
+        row.querySelectorAll("select, input").forEach(e => { e.disabled = true; });
+        if (!parts[i]) {
+          const sol = document.createElement("span");
+          sol.className = "quiz-sol";
+          sol.textContent = `Giusto: ${q.type === "match" ? q.pairs[i][1] : `${itNum(q.fields[i].value)} ${q.fields[i].unit || ""}`}`;
+          row.appendChild(sol);
+        }
+      });
+    } else if (document.getElementById("quizNum")) document.getElementById("quizNum").disabled = true;
+    const nOk = parts.filter(Boolean).length, inline = q.type === "mc" || q.type === "num";
     const fb = document.getElementById("quizFeedback");
-    fb.innerHTML = `<div class="callout ${ok ? "callout-esempio" : "callout-attenzione"}"><div class="callout-title">${ok ? "✅ Giusto" : "❌ Sbagliato"}${ok ? "" : ` · risposta corretta: ${window.Lessons.inline(correctText(q))}`}</div><div class="callout-body">${window.Lessons.render(q.ex)}</div></div>
+    fb.innerHTML = `<div class="callout ${ok ? "callout-esempio" : "callout-attenzione"}"><div class="callout-title">${ok ? "✅ Giusto" : "❌ Sbagliato"}${ok ? "" : inline ? ` · risposta corretta: ${window.Lessons.inline(correctText(q))}` : ["match", "steps", "order"].includes(q.type) ? ` · ${nOk} su ${parts.length}` : ""}</div><div class="callout-body">${window.Lessons.render(q.ex)}</div></div>
       <div class="flex-gap mt-12" style="justify-content:flex-end;"><button class="g-btn g-btn-primary" data-qnext="1">${run.i + 1 < run.list.length ? "Avanti →" : "Vedi risultato"}</button></div>`;
     window.Lessons.typeset(fb);
   }
@@ -8908,7 +9038,7 @@ window.SpotifyController = (() => {
       <h3>Per argomento</h3>
       ${Object.entries(byTopic).map(([t, [o, m]]) => `<div class="quiz-topic"><div class="quiz-topic-name">${esc(topicTitle(run.meta, t))}</div><div class="quiz-bar quiz-bar-sm"><div style="width:${(o / m) * 100}%;"></div></div><span class="quiz-topic-pct">${o}/${m}</span></div>`).join("")}
       ${wrong.length ? `<h3>Da rivedere</h3>${wrong.map(({ a, q }) => `<details class="callout callout-soluzione"><summary>${window.Lessons.inline(q.q.split("\n")[0].slice(0, 140))}</summary><div class="callout-body">
-        <p><strong>Tua risposta:</strong> ${q.type === "mc" ? window.Lessons.inline(q.options[a.given] ?? "—") : esc(String(a.given))}<br><strong>Corretta:</strong> ${window.Lessons.inline(correctText(q))}</p>${window.Lessons.render(q.ex)}</div></details>`).join("")}` : `<p>Nessun errore. 🎉</p>`}
+        <p><strong>Tua risposta:</strong> ${window.Lessons.inline(givenText(q, a.given))}<br><strong>Corretta:</strong> ${window.Lessons.inline(correctText(q))}</p>${window.Lessons.render(q.ex)}</div></details>`).join("")}` : `<p>Nessun errore. 🎉</p>`}
       <div class="flex-gap mt-16">
         ${wrong.length ? `<button class="g-btn g-btn-primary" data-quiz-again="errori">✗ Rifai gli errori</button>` : ""}
         <button class="g-btn" data-quiz-again="mix">▶ Nuovo ripasso</button>
@@ -8930,11 +9060,13 @@ window.SpotifyController = (() => {
 
   function bindQuizEvents() {
     document.addEventListener("click", e => {
-      const t = e.target.closest("[data-quiz-start], [data-quiz-select], [data-qopt], [data-qnum], [data-qnext], [data-quiz-again], [data-quiz-close], [data-lesson-quiz]");
+      const t = e.target.closest("[data-quiz-start], [data-quiz-select], [data-qopt], [data-qpick], [data-qconfirm], [data-qnum], [data-qnext], [data-quiz-again], [data-quiz-close], [data-lesson-quiz]");
       if (!t) return;
       if (t.dataset.quizStart) { startQuiz(t.dataset.quizStart, t.dataset.mode, t.dataset.topic || null); return; }
       if (t.dataset.quizSelect) { quizSelectedKey = t.dataset.quizSelect; renderQuizView(); return; }
       if (t.dataset.qopt !== undefined) { answerQuiz(Number(t.dataset.qopt)); return; }
+      if (t.dataset.qpick !== undefined) { pickOption(Number(t.dataset.qpick)); return; }
+      if (t.dataset.qconfirm) { confirmQuiz(); return; }
       if (t.dataset.qnum) { answerQuiz(document.getElementById("quizNum")?.value); return; }
       if (t.dataset.qnext) { nextQuestion(); return; }
       if (t.dataset.quizAgain) { const { key } = run.meta; closeQuiz(); startQuiz(key, t.dataset.quizAgain); return; }
@@ -8951,11 +9083,20 @@ window.SpotifyController = (() => {
       if (e.key === "Enter") {
         if (run.revealed) { e.preventDefault(); nextQuestion(); }
         else if (q.type === "num" && document.activeElement?.id === "quizNum") { e.preventDefault(); answerQuiz(document.getElementById("quizNum").value); }
+        else if (q.type === "multi" || q.type === "order") { e.preventDefault(); confirmQuiz(); }
+        else if (q.type === "steps" && document.activeElement?.dataset?.qfield !== undefined) { // Invio passa alla casella dopo, sull'ultima conferma
+          e.preventDefault();
+          const all = [...document.querySelectorAll("#quizCard [data-qfield]")], i = all.indexOf(document.activeElement);
+          if (i < all.length - 1) all[i + 1].focus(); else confirmQuiz();
+        }
         return;
       }
       if (!run.revealed && q.type === "mc" && /^[1-6]$/.test(e.key) && document.activeElement?.tagName !== "INPUT") {
         const k = run.order[run.i][Number(e.key) - 1];
         if (k !== undefined) answerQuiz(k);
+      } else if (!run.revealed && ["multi", "order"].includes(q.type) && /^[1-9]$/.test(e.key)) {
+        const k = run.order[run.i][Number(e.key) - 1];
+        if (k !== undefined) pickOption(k);
       }
     });
     window.addEventListener("popstate", () => { if (run.active) closeQuiz(true); });
