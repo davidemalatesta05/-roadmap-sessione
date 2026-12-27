@@ -2569,7 +2569,7 @@ window.CAD_REMAP = (() => {
   return Object.freeze(R);
 })();
 
-window.LESSONS_VERSION = "2e2719a7eb";
+window.LESSONS_VERSION = "37b3b44e49";
 window.LESSON_INDEX = [
  {
   "id": "cdm-a",
@@ -5051,7 +5051,8 @@ window.Lessons = (() => {
     const ok = await loadKatex();
     for (const n of nodes) {
       if (!ok) { n.classList.add("math-raw"); continue; }
-      const tex = n.textContent;
+      // KaTeX non sa scrivere "·" dentro \text{...} (es. N·m): lo porto fuori come \cdot
+      const tex = n.textContent.replace(/\\text\{([^{}]*)\}/g, (all, t) => t.includes("·") ? t.split("·").map(x => `\\text{${x}}`).join("{\\cdot}") : all);
       try {
         n.innerHTML = window.katex.renderToString(tex, { displayMode: n.dataset.display === "1", throwOnError: false, strict: "ignore", trust: false });
         n.setAttribute("data-done", "1");
